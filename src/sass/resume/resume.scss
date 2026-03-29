@@ -313,7 +313,6 @@ main:has(#compact-toggle:checked) {
 }
 
 @media print {
-
   main>h1,
   header,
   footer,
@@ -327,5 +326,15 @@ main:has(#compact-toggle:checked) {
 
   [data-theme="dark"] {
     color-scheme: light;
+  }
+
+  #cv-content {
+    .cv-section {
+      flex-direction: column;
+
+      h2 {
+        text-align: left !important;
+      }
+    }
   }
 }
