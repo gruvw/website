@@ -27,6 +27,9 @@ error_on_missing_language = true
 # external sites (e.g. GitHub) sometimes time out or rate limit: warn instead of failing CI
 external_level = "warn"
 internal_level = "error"
+skip_prefixes = [
+  "https://medium.com/", # blocks bots (403 Forbidden)
+]
 
 [extra]
 title = "gruvw" # website pages title and subtitle suffix

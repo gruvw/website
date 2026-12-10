@@ -37,7 +37,7 @@ jobs:
       - name: Check links
         working-directory: src
         env:
-          RUST_LOG: warn # otherwise zola hides external link warnings
+          RUST_LOG: info # otherwise zola hides external link warnings
         run: |
           zola check $DRAFTS 2>&1 | tee "$RUNNER_TEMP/check.log"
           if grep -q WARN "$RUNNER_TEMP/check.log"; then
