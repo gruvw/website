@@ -16,11 +16,12 @@ include_description = false
 include_content = true
 
 [markdown]
-highlight_code = true
-highlight_theme = "one-dark"
-error_on_missing_highlight = true
-
 render_emoji = true
+external_links_target_blank = true
+
+[markdown.highlighting]
+theme = "one-dark-pro"
+error_on_missing_language = true
 
 [extra]
 title = "Gruvw" # website pages title and subtitle suffix

@@ -22,3 +22,21 @@ pre {
     }
   }
 }
+
+/* embedded youtube videos */
+.video-responsive {
+  overflow: hidden;
+  position: relative;
+  height: 57vw;
+  max-width: 900px;
+  max-height: 500px;
+  margin-bottom: 1.5rem;
+
+  iframe {
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 100%;
+    position: absolute;
+  }
+}

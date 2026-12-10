@@ -10,5 +10,5 @@ extra:
   tags:
     - C
     - Network
-    - Embeded
+    - Embedded
 ---

@@ -14,8 +14,12 @@
 
 {% block content %}
 <article>
-  <img src="main.jpg" alt="">
-  {{ page.extra.repository }}
+  {% for asset in page.assets %}
+  {% if "/images/main." in asset %}
+  <img src="{{ get_url(path=asset) }}" alt="">
+  {% endif %}
+  {% endfor %}
+  {% if page.extra.repository %}{{ page.extra.repository }}{% endif %}
   {{ page.extra.tags }}
   <h1>{{ page.title }}</h1>
   {{ page.date }}

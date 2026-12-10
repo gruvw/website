@@ -12,6 +12,9 @@
 - [X] Implement basic WEB user interface
 - [X] Support dark theme
 - [X] Resume html template
+- [ ] Draft project articles
+- [ ] Archived projects (at the end)
+- [ ] Blog posts vs projects posts
 - [ ] Search engine for all pages
 - [ ] SEO
 - [ ] Analytics
