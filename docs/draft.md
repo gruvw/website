@@ -1,4 +1,4 @@
-# Gruvw's Website Draft
+# gruvw's Website Draft
 
 ## Website content
 

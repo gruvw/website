@@ -1,4 +1,4 @@
-# Gruvw Zola website config
+# gruvw Zola website config
 
 # run debug: zola serve --drafts
 
@@ -24,6 +24,6 @@ theme = "one-dark-pro"
 error_on_missing_language = true
 
 [extra]
-title = "Gruvw" # website pages title and subtitle suffix
+title = "gruvw" # website pages title and subtitle suffix
 email = "gruvw.dev@gmail.com" # contact email
 github = "gruvw" # GitHub username

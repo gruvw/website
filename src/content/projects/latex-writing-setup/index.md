@@ -107,3 +107,5 @@ Two months into my Neovim config and I haven't been happier writing code and LaT
 Really the best improvement is **speed**, I am so much faster and proficient in Neovim. The startup time is below 100ms and the snippets are triggering instantly.
 
 Configuring Neovim was however pretty difficult to learn at first, but there are good tutorials and documentations out there.
+
+<!-- TODO add a typst update -->

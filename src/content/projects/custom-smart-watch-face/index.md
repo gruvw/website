@@ -77,7 +77,7 @@ It rotates between random hours and dates etc in order to show multiple configur
 
 ## 🚀 Publication
 
-Before publishing this watch face to make it available to anyone worldwide, I wanted to give it a simple name. I chose _Gruvw Rainbow_ because it has some kind of rainbow colors and I wanted my name in it.
+Before publishing this watch face to make it available to anyone worldwide, I wanted to give it a simple name. I chose _gruvw Rainbow_ because it has some kind of rainbow colors and I wanted my name in it.
 
 I decided to publish my work on the same platform/site I used in the beginning when I was downloading and testing watch faces done by other users: <https://amazfitwatchfaces.com/mi-band-4/view/3018>.
 

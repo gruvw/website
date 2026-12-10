@@ -1,4 +1,4 @@
-# Gruvw's Website Roadmap
+# gruvw's Website Roadmap
 
 - [X] Set up Zola generator with Hello World page
 - [X] Figure out every pages or content that I want on the website

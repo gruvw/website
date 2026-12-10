@@ -148,7 +148,7 @@ It was very easy.
 If you are interested in seeing my resume you can find it here:
 
 * The raw JSON data on [this GitHub Gist](https://gist.github.com/gruvw/510ea6adf8679429e6078282a87f782e)
-* On the JSON resume registry: [Gruvw](https://registry.jsonresume.org/gruvw)
+* On the JSON resume registry: [gruvw](https://registry.jsonresume.org/gruvw)
 
 #### Projects list
 

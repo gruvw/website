@@ -8,10 +8,10 @@
   <title>{% block title %}{% block subtitle %}Page{% endblock subtitle %} - {{ config.extra.title }}{% endblock title %}</title>
 
   <meta name="author" content="Lucas Jung (@gruvw)">
-  <meta name="description" content="{% block description %}Explore the website of Lucas Jung, aka Gruvw, a passionate software engineer and avid learner.{% endblock description %}">
+  <meta name="description" content="{% block description %}Explore the website of Lucas Jung, aka gruvw, a passionate software engineer and avid learner.{% endblock description %}">
 
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Gruvw">
+  <meta property="og:site_name" content="gruvw">
   <link rel="canonical" href="{% if current_url is defined %}{{ current_url }}{% else %}{{ get_url(path="404.html") }}{% endif %}">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,7 +30,7 @@
     <div id="top-bar">
       <a id="top-home" href="/">
         <img src="{{ get_url(path="assets/img/lucas_jung-min.jpg") }}" alt="Lucas Jung profile picture">
-        <span>Gruvw</span>
+        <span>gruvw</span>
       </a>
 
       <label id="menu-icon">
