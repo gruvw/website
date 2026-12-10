@@ -23,6 +23,11 @@ external_links_target_blank = true
 theme = "one-dark-pro"
 error_on_missing_language = true
 
+[link_checker]
+# external sites (e.g. GitHub) sometimes time out or rate limit: warn instead of failing CI
+external_level = "warn"
+internal_level = "error"
+
 [extra]
 title = "gruvw" # website pages title and subtitle suffix
 email = "gruvw.dev@gmail.com" # contact email

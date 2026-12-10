@@ -102,7 +102,7 @@ At this point the hosting part was finished and I was ready to start creating my
 
 Jekyll allowed me to build and update my static website with the theme I wanted.
 I stared with looking for a theme I liked on a [theme collection website](http://jekyllthemes.org/).
-There are a ton of them and I was surprised when I discovered that the [Read The Docs theme](https://github.com/rundocs/jekyll-rtd-theme) was available (I might use it if I need to create a documentation for a futur project).
+There are a ton of them and I was surprised when I discovered that the [Read The Docs theme](https://github.com/readthedocs/sphinx_rtd_theme) was available (I might use it if I need to create a documentation for a futur project).
 I went with the [Basically Basic theme](https://github.com/mmistakes/jekyll-theme-basically-basic) because I wanted something simple and straightforward.
 
 Jekyll was designed for building blog websites but I wanted something a bit different so I modified the template to interpret a blog post as a projet.
