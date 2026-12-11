@@ -6,10 +6,15 @@ $breakpoint: 40rem;
 $nav-breakpoint: 50rem;
 // the small screens navigation menu goes from 2 to 3 columns above this width
 $menu-three-columns: 28rem;
-// project articles show their table of contents as a side column above this width
-$toc-breakpoint: 64rem;
+// two columns layouts above this width (project articles' side column, home page featured projects)
+$wide-breakpoint: 64rem;
 // project cards are at least this wide, unless the screen is narrower
 $card-min-width: 26rem;
 // cards squeezed below their min width (small screens) show a short date to leave more room for the title
 // compared to the card's content width (container query): min width minus its padding and borders, with some margin
 $card-compact-width: $card-min-width - 3rem;
+
+// sizes
+
+// maximum width of long texts (articles, home page intro), keeps lines readable
+$text-width: 45rem;

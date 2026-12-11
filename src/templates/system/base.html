@@ -5,18 +5,31 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <title>{% block title %}{% block subtitle %}Page{% endblock subtitle %} - {{ config.extra.title }}{% endblock title %}</title>
+  {#- title and description from the page or section front matter (no page or section: 404 page),
+      the home page title is the author's name and handle #}
+  {%- set author_handle = config.extra.author ~ " (@" ~ config.extra.github ~ ")" %}
+  {%- set is_home = section is defined and section.path == "/" %}
+  {%- set name = page.title if page is defined else (section.title if section is defined else "Page not found") %}
+  {%- set title = author_handle if is_home else name ~ " - " ~ config.extra.title %}
+  {%- set description = (page.description if page is defined else (section.description if section is defined else "")) or config.description %}
+  {%- set url = current_url if current_url is defined else get_url(path="404.html") %}
+  <title>{{ title }}</title>
 
-  <meta name="author" content="{{ config.extra.author }} (@{{ config.extra.github }})">
-  <meta name="description" content="{% block description %}Explore the website of Lucas Jung, aka gruvw, a passionate software engineer and avid learner.{% endblock description %}">
+  <meta name="author" content="{{ author_handle }}">
+  <meta name="description" content="{{ description }}">
+  <link rel="canonical" href="{{ url }}">
 
+  {#- link previews when shared #}
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="{{ config.extra.title }}">
-  <link rel="canonical" href="{% if current_url is defined %}{{ current_url }}{% else %}{{ get_url(path="404.html") }}{% endif %}">
+  <meta property="og:title" content="{{ author_handle if is_home else name }}">
+  <meta property="og:description" content="{{ description }}">
+  <meta property="og:url" content="{{ url }}">
 
   <link rel="icon" href="/favicon.svg">
   <link rel="stylesheet" href="{{ get_url(path="base.css") }}">
   {% block style %}{% endblock style %}
+  {% block head %}{% endblock head %}
 
   <script src="{{ get_url(path="js/theme-switcher.js") }}"></script>
 </head>
@@ -24,15 +37,13 @@
 <body>
   {#- main navigation, current_url is undefined on the 404 page #}
   {%- set home_url = get_url(path="/", trailing_slash=true) %}
-  {#- placeholder links point to the resume until their page exists, they are never marked as current #}
-  {%- set placeholder_url = get_url(path="@/resume/index.md") %}
   {%- set nav_links = [
     {"name": "Home", "url": home_url},
     {"name": "Resume", "url": get_url(path="@/resume/index.md")},
     {"name": "Projects", "url": get_url(path="@/projects/_index.md")},
-    {"name": "Documents", "url": placeholder_url, "placeholder": true},
-    {"name": "About Me", "url": placeholder_url, "placeholder": true},
-    {"name": "Contact", "url": placeholder_url, "placeholder": true},
+    {"name": "Documents", "url": get_url(path="@/documents/index.md")},
+    {"name": "About Me", "url": get_url(path="@/about/index.md")},
+    {"name": "Find Me", "url": get_url(path="@/find-me/index.md")},
   ] %}
   {%- set page_url = current_url or "" %}
   <header>
@@ -48,7 +59,7 @@
     <nav id="menu" popover>
       <ul>
         {%- for link in nav_links %}
-        {%- set active = not link.placeholder and (page_url == link.url or (link.url != home_url and page_url is starting_with(pat=link.url))) %}
+        {%- set active = page_url == link.url or (link.url != home_url and page_url is starting_with(pat=link.url)) %}
         <li><a href="{{ link.url }}"{% if active %} aria-current="page"{% endif %}>{{ link.name }}</a></li>
         {%- endfor %}
       </ul>
@@ -61,13 +72,12 @@
   </main>
 
   <footer>
-    <div id="copyright">
-      <p>© {{ now() | date(format="%Y") }} {{ config.extra.author }} (@{{ config.extra.github }}), All Rights Reserved.</p>
-    </div>
-    <label class="theme-picker-container">
-      <input type="checkbox" id="theme-picker"/>
-      Switch theme
-    </label>
+    <p>© {{ now() | date(format="%Y") }} {{ config.extra.author }} (@{{ config.extra.github }}), All Rights Reserved.</p>
+    {#- shown and labeled by js/theme-switcher.js (does nothing without JS) #}
+    <button id="theme-switcher" type="button" hidden>
+      <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7"/><path d="M8 1a7 7 0 0 1 0 14z"/></svg>
+      <span>Switch theme</span>
+    </button>
   </footer>
 
   {% block script %}

@@ -4,14 +4,6 @@
 <link rel="stylesheet" href="{{ get_url(path="projects/project.css") }}">
 {%- endblock style -%}
 
-{%- block subtitle -%}
-{{ page.title }}
-{%- endblock subtitle -%}
-
-{%- block description -%}
-{{ page.description }}
-{%- endblock description -%}
-
 {% block content %}
 {%- set tech = page.extra?.tech or [] -%}
 {%- set topics = page.extra?.topics or [] -%}
@@ -41,10 +33,6 @@
       <dt>Status</dt>
       <dd>Archived</dd>
       {%- endif %}
-      {%- if page.extra?.repository %}
-      <dt>Source</dt>
-      <dd><a href="{{ page.extra.repository }}">{{ "GitHub" if "github.com" in page.extra.repository else "Repository" }} <span aria-label="(external link)">↗</span></a></dd>
-      {%- endif %}
       {%- if topics %}
       <dt>Topics</dt>
       <dd class="tags">{% for name in topics %}{{<project.tag name={name} kind="topic" link={true} />}}{% endfor %}</dd>
@@ -54,6 +42,10 @@
       <dd class="tags">{% for name in tech %}{{<project.tag name={name} kind="tech" link={true} />}}{% endfor %}</dd>
       {%- endif %}
     </dl>
+
+    {%- if page.extra?.repository %}
+    <a class="button" href="{{ page.extra.repository }}">View {{ "on GitHub" if "github.com" in page.extra.repository else "repository" }} <span aria-label="(external link)">↗</span></a>
+    {%- endif %}
 
     {%- if page.toc %}
     <nav class="project-toc" aria-label="Table of contents">

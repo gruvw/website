@@ -1,0 +1,11 @@
+@import "../system/vars";
+
+// simple text page (templates/standard/page.html)
+
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+
+  max-width: $text-width;
+}

@@ -21,12 +21,20 @@
     - [x] Maybe add a "back" button to go to the projects page? (decided against)
     - [x] Show the additionnal info from the article tags, like updated date, archived article, and the link to the github repository
     - [x] Clicking on images should open them full screen and let the user zoom in. Also have a x button at the top right to close it, and close on esc too.
-- [ ] Rework the color palette and dark/light themes
-    - [ ] Fix light mode contrast (WCAG target 4.5:1 for text): accent `#00bc4f` on white is 2.5:1 (resume links), yellow `#f1c40f` on white is 1.7:1 (resume section titles, quote border), grey `#95a5a6` on white is 2.6:1 (resume prefixes)
-- [ ] Home page
+- [x] Home page
     - [x] Featured projects on home page
-    - [ ] Link GitHub
-    - [ ] Home page description
+    - [x] Link GitHub (and email, other socials go on the Contact page)
+    - [x] Home page description (intro text in `content/_index.md`)
+    - [x] Check the content of the previous website's home page (https://gruvw.com/), I don't want a random image anymore so no need for that, and also I'm 24 now (born in 2002/06) so adapt my age automatically please.
+    - [x] Not specific to the home page but where to put the theme switcher button? (kept in the footer, restyled as a button)
+- [ ] Rework the color palette and dark/light themes
+    - [ ] Use a standard color palette, colors from the material theme palette
+    - [ ] Define a clear palette for both light and dark mode
+    - [ ] Think about contrast ratios, especially regarding colored texts (like on the resume page)
+    - [ ] Remember to keep the design and look & feel simple, keep using black on white (light theme) for things like navigation etc etc; you can rework the resume's design (colors and texts sizes) but try to keep the current layout and features (reworking that will be done at a later stage).
+    - [ ] Important to keep the light and dark theme coherent and consistent
+    - [ ] Don't use full white background, even for light theme, because it's too aggressive on the eyes
+    - [ ] Fix light mode contrast (WCAG target 4.5:1 for text): accent `#00bc4f` on white is 2.5:1 (resume links), yellow `#f1c40f` on white is 1.7:1 (resume section titles, quote border), grey `#95a5a6` on white is 2.6:1 (resume prefixes)
 - [ ] Resume page (maybe rework?)
     - [ ] Printable resume
     - [ ] Rework UI
@@ -37,7 +45,7 @@
     - [ ] Laser gun project link points to the old website URL (`gruvw.com/2020/09/01/...`)
 - [ ] Documents page
 - [ ] Remove slides page
-- [ ] Contact/Socials page
+- [ ] Find Me page (contact/socials, stub at `content/find-me/`)
     - [ ] GitHub
     - [ ] Thingyverse
     - [ ] E-mail
@@ -52,6 +60,11 @@
 - [ ] Check and fix lighthouse score / https://pagespeed.web.dev/
 - [ ] SEO
 - [ ] Analytics
+- [ ] 404 page
+
+## Notes
+
+- [x] "Source GitHub ↗" is not emphasized enough currently. Put it as a button under the tags list. (on the project page)
 
 ## Later
 

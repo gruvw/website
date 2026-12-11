@@ -3,6 +3,8 @@
 # run debug: zola serve --drafts
 
 base_url = "https://beta.gruvw.com"
+# default page description (pages and sections set their own in their front matter)
+description = "Explore the website of Lucas Jung, aka gruvw, a passionate software engineer and avid learner."
 
 compile_sass = true
 minify_html = true

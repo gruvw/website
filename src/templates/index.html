@@ -1,22 +1,59 @@
 {% extends "system/base.html" %}
 
-{%- block title -%}
-{{ config.extra.title }}
-{%- endblock title -%}
+{%- block style -%}
+<link rel="stylesheet" href="{{ get_url(path="home/home.css") }}">
+{%- endblock style -%}
 
-{%- block description -%}
-Explore the website of Lucas Jung, aka gruvw, a passionate software engineer and avid learner. Discover innovative projects in Python, robotics, web development, IoT, and many more projects, alongside other documents and academic cheat sheets.
-{%- endblock description -%}
+{#- tells search engines the site name and who it's about (schema.org structured data) #}
+{%- block head -%}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": "{{ config.extra.title }}",
+      "alternateName": "{{ config.extra.author }}",
+      "url": "{{ get_url(path="/", trailing_slash=true) | safe }}"
+    },
+    {
+      "@type": "Person",
+      "name": "{{ config.extra.author }}",
+      "alternateName": "{{ config.extra.github }}",
+      "url": "{{ get_url(path="/", trailing_slash=true) | safe }}",
+      "sameAs": ["https://github.com/{{ config.extra.github }}"]
+    }
+  ]
+}
+</script>
+{%- endblock head -%}
 
 {% block content %}
-Hello World from @gruvw using Zola :)
+{#- small screens: intro then featured projects, large screens: side by side (see home.scss) #}
+<div class="home">
+{#- intro text in content/_index.md #}
+<section class="home-intro">
+  <header>
+    <h1>{{ section.title }}</h1>
+    <p class="home-tagline">{{ section.extra.tagline }}</p>
+  </header>
+
+  {{ section.content | safe }}
+
+  <ul class="buttons">
+    <li><a class="button" href="https://github.com/{{ config.extra.github }}">GitHub <span aria-label="(external link)">↗</span></a></li>
+    <li><a class="button" href="mailto:{{ config.extra.email }}">Email</a></li>
+    <li><a class="button" href="{{ get_url(path="@/find-me/index.md") }}">Find me →</a></li>
+  </ul>
+</section>
 
 {% set projects_section = get_section(path="projects/_index.md") %}
-<section id="featured-projects">
+<section class="home-featured">
   <h2>Featured projects</h2>
   <div class="project-grid">
     {% for page in projects_section.pages %}{% if page.extra.featured and not page.extra.archived %}{{<project.card page={page} />}}{% endif %}{% endfor %}
   </div>
-  <a href="{{ get_url(path="@/projects/_index.md") }}">All projects</a>
+  <a class="button" href="{{ get_url(path="@/projects/_index.md") }}">All projects →</a>
 </section>
+</div>
 {% endblock content %}

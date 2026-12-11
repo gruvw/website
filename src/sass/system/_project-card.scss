@@ -18,7 +18,8 @@
   gap: var(--space-s);
 
   padding: var(--space-m);
-  border: var(--border-width) solid var(--text-color);
+  // thin, lighter than the header/footer lines (same as framed images and image viewer buttons)
+  border: var(--border-width-thin) solid var(--text-color);
   transition: border-color var(--animation-speed) var(--animation-type);
 
   &:has(.project-card-link:hover) {
@@ -122,11 +123,4 @@ button.tag {
   position: relative;
   z-index: 1;
   cursor: pointer;
-}
-
-#featured-projects {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-m);
-  margin-top: var(--space-xl);
 }

@@ -1,8 +1,44 @@
-// only the site footer
+// only the site footer: copyright and theme switcher, side by side (stacked when there is not enough room)
 body > footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-xs) var(--space-m);
+
+  padding: var(--space-s) var(--page-gutter);
   border-top: var(--border-width) solid var(--text-color);
 
-  #copyright {
-    padding: var(--space-s) var(--page-gutter);
+  font-size: var(--font-size-s);
+}
+
+#theme-switcher {
+  display: flex;
+  align-items: center;
+  gap: var(--space-s);
+
+  // the text lines up with the footer's edge, the padding only shows on hover
+  margin-inline: calc(-1 * var(--space-s));
+  padding: var(--space-xs) var(--space-s);
+  border: none;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+
+  &:hover {
+    background-color: var(--bg-hover-color);
+  }
+
+  // half filled circle
+  svg {
+    width: var(--font-size-m);
+    height: var(--font-size-m);
+    fill: currentColor;
+    stroke: currentColor;
+    stroke-width: 2;
+
+    circle {
+      fill: none;
+    }
   }
 }

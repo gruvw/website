@@ -4,10 +4,12 @@
 // small screens: main image, header, side (info, table of contents) and content stacked in one column
 // large screens: main image on top, then a sticky side column on the left next to the header and content
 
-$content-width: 45rem;
+$content-width: $text-width;
 $side-width: 15rem;
 // space on both sides of the article text on large screens (to the side column and to the main image edge)
 $article-padding: var(--space-xl);
+// extra space between the side column and the article text (added to the article padding)
+$side-gap: var(--space-s);
 
 .project {
   display: flex;
@@ -23,7 +25,7 @@ $article-padding: var(--space-xl);
   width: 100%;
 }
 
-@media (min-width: $toc-breakpoint) {
+@media (min-width: $wide-breakpoint) {
   .project {
     display: grid;
     grid-template-columns: $side-width minmax(0, 1fr);
@@ -33,9 +35,9 @@ $article-padding: var(--space-xl);
       "side header"
       "side content";
     align-items: start;
-    gap: var(--space-l) 0;
+    gap: var(--space-l) $side-gap;
 
-    max-width: calc(#{$side-width} + #{$content-width} + 2 * #{$article-padding});
+    max-width: calc(#{$side-width} + #{$side-gap} + #{$content-width} + 2 * #{$article-padding});
   }
 
   .project-main-image {
@@ -108,7 +110,7 @@ $separator: var(--border-width-thin) solid var(--separator-color);
   padding-block: var(--space-m);
   border-block: $separator;
 
-  @media (min-width: $toc-breakpoint) {
+  @media (min-width: $wide-breakpoint) {
     padding-block: 0;
     border-block: none;
   }

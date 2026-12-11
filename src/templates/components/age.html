@@ -1,0 +1,7 @@
+{# current age from a birth date (YYYY-MM): computed at build time, kept up to date by js/base.js #}
+{% component age(birth_date: string) %}
+{%- set birth = birth_date | split(pat="-") -%}
+{%- set age = (now() | date(format="%Y") | int) - (birth[0] | int) -%}
+{%- if (now() | date(format="%m") | int) < (birth[1] | int) %}{% set age = age - 1 %}{% endif -%}
+<span data-birth-date="{{ birth_date }}">{{ age }}</span>
+{%- endcomponent age %}

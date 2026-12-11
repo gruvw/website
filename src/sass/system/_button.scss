@@ -1,0 +1,31 @@
+// rounded outline button, for links (<a class="button">) and buttons that stand out as actions
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  // only as wide as its text, also in flex columns
+  align-self: start;
+
+  padding: var(--space-xs) var(--space-m);
+  border: var(--border-width-thin) solid var(--text-color);
+  border-radius: var(--radius-round);
+  background: none;
+
+  color: var(--text-color);
+  text-decoration: none;
+  cursor: pointer;
+
+  transition: background-color var(--animation-speed) var(--animation-type);
+
+  &:hover {
+    background-color: var(--bg-hover-color);
+  }
+}
+
+// a row of buttons
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s);
+  list-style: none;
+}
