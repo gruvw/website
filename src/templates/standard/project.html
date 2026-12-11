@@ -13,39 +13,78 @@
 {%- endblock description -%}
 
 {% block content %}
-<article>
-  {% for asset in page.assets %}
-  {% if "/images/main." in asset %}
-  <img src="{{ get_url(path=asset) }}" alt="">
-  {% endif %}
-  {% endfor %}
-  {% if page.extra.repository %}{{ page.extra.repository }}{% endif %}
-  {{ page.extra.technologies | default(value=[]) | join(sep=", ") }}
-  {{ page.extra.topics | default(value=[]) | join(sep=", ") }}
-  <h1>{% if page.extra.emoji %}{{ page.extra.emoji }} {% endif %}{{ page.title }}</h1>
-  {{ page.date }}
-  <section>
-    {% if page.toc %}
-    <ul>
-      {% for h1 in page.toc %}
-      <li>
-        <a href="{{ h1.permalink | safe }}">{{ h1.title }}</a>
-        {% if h1.children %}
+{%- set tech = page.extra?.tech or [] -%}
+{%- set topics = page.extra?.topics or [] -%}
+{#- small screens: everything stacked in this order, large screens: see the grid in project.scss #}
+<article class="project" data-image-viewer>
+  {%- for asset in page.assets %}{% if "/images/main." in asset %}
+  <img class="project-main-image" src="{{ get_url(path=asset) }}" alt="">
+  {%- endif %}{% endfor %}
+
+  <header class="project-header">
+    <h1>
+      {%- if page.extra?.emoji %}<span aria-hidden="true">{{ page.extra.emoji }}</span> {% endif -%}
+      {{ page.title }}
+    </h1>
+    <p class="project-description">{{ page.description }}</p>
+  </header>
+
+  <aside class="project-side">
+    <dl class="project-info">
+      <dt>Published</dt>
+      <dd><time datetime="{{ page.date }}">{{ page.date | date(format="%b %Y") }}</time></dd>
+      {%- if page.updated %}
+      <dt>Updated</dt>
+      <dd><time datetime="{{ page.updated }}">{{ page.updated | date(format="%b %Y") }}</time></dd>
+      {%- endif %}
+      {%- if page.extra?.archived %}
+      <dt>Status</dt>
+      <dd>Archived</dd>
+      {%- endif %}
+      {%- if page.extra?.repository %}
+      <dt>Source</dt>
+      <dd><a href="{{ page.extra.repository }}">{{ "GitHub" if "github.com" in page.extra.repository else "Repository" }} <span aria-label="(external link)">↗</span></a></dd>
+      {%- endif %}
+      {%- if topics %}
+      <dt>Topics</dt>
+      <dd class="tags">{% for name in topics %}{{<project.tag name={name} kind="topic" link={true} />}}{% endfor %}</dd>
+      {%- endif %}
+      {%- if tech %}
+      <dt>Tech</dt>
+      <dd class="tags">{% for name in tech %}{{<project.tag name={name} kind="tech" link={true} />}}{% endfor %}</dd>
+      {%- endif %}
+    </dl>
+
+    {%- if page.toc %}
+    <nav class="project-toc" aria-label="Table of contents">
+      <details open>
+        <summary>Contents</summary>
         <ul>
-          {% for h2 in h1.children %}
+          {%- for section in page.toc %}
           <li>
-            <a href="{{ h2.permalink | safe }}">{{ h2.title }}</a>
+            <a href="{{ section.permalink | safe }}">{{ section.title }}</a>
+            {%- if section.children %}
+            <ul>
+              {%- for subsection in section.children %}
+              <li><a href="{{ subsection.permalink | safe }}">{{ subsection.title }}</a></li>
+              {%- endfor %}
+            </ul>
+            {%- endif %}
           </li>
-          {% endfor %}
+          {%- endfor %}
         </ul>
-        {% endif %}
-      </li>
-      {% endfor %}
-    </ul>
-    {% endif %}
-  </section>
-  <section>
+      </details>
+    </nav>
+    {%- endif %}
+  </aside>
+
+  <div class="project-content">
     {{ page.content | safe }}
-  </section>
+  </div>
 </article>
 {% endblock content %}
+
+{% block script %}
+<script src="{{ get_url(path="js/image-viewer.js") }}"></script>
+<script src="{{ get_url(path="js/gallery.js") }}"></script>
+{% endblock script %}

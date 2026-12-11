@@ -14,10 +14,10 @@ Projects
 
 {% block content %}
 {# collect every tag used by the projects #}
-{%- set_global technologies = [] -%}
+{%- set_global tech = [] -%}
 {%- set_global topics = [] -%}
 {%- for page in section.pages -%}
-  {%- set_global technologies = [...technologies, ...(page.extra?.technologies or [])] -%}
+  {%- set_global tech = [...tech, ...(page.extra?.tech or [])] -%}
   {%- set_global topics = [...topics, ...(page.extra?.topics or [])] -%}
 {%- endfor -%}
 {%- set has_archived = [page for page in section.pages if page.extra?.archived] | length > 0 -%}
@@ -29,7 +29,7 @@ Projects
     {% for name in topics | unique | sort %}{{<project.tag name={name} kind="topic" interactive={true} />}}{% endfor %}
   </div>
   <div class="tags">
-    {% for name in technologies | unique | sort %}{{<project.tag name={name} kind="technology" interactive={true} />}}{% endfor %}
+    {% for name in tech | unique | sort %}{{<project.tag name={name} kind="tech" interactive={true} />}}{% endfor %}
   </div>
 </div>
 

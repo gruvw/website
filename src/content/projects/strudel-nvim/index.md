@@ -7,7 +7,7 @@ extra:
   featured: true
   repository: https://github.com/gruvw/strudel.nvim
   repository_redirect: true
-  technologies:
+  tech:
     - JavaScript
   topics:
     - Tool

@@ -6,7 +6,7 @@ extra:
   emoji: ⏪
   repository: https://github.com/gruvw/pireplay
   repository_redirect: true
-  technologies:
+  tech:
     - Python
   topics:
     - Web

@@ -1,8 +1,8 @@
 // filter project cards by tags
-// a card is shown when it matches any selected topic and any selected technology
-// the selection is kept in the URL (eg ?topics=Music&technologies=Rust,C) so it survives going back
-const selectedTags = { topic: new Set(), technology: new Set() };
-const URL_PARAMS = { topic: "topics", technology: "technologies" };
+// a card is shown when it matches any selected topic and any selected tech
+// the selection is kept in the URL (eg ?topics=Music&tech=Rust,C) so it survives going back
+const selectedTags = { topic: new Set(), tech: new Set() };
+const URL_PARAMS = { topic: "topics", tech: "tech" };
 const URL_SEPARATOR = ",";
 
 const tagButtons = document.querySelectorAll("button.tag");

@@ -1,13 +1,12 @@
 h1 {
-  margin-bottom: 1rem;
-  font-weight: 500;
+  margin-bottom: var(--space-m);
 }
 
 #tag-filter {
   display: flex;
   flex-direction: column;
-  gap: 0.6rem;
-  margin-bottom: 1.5rem;
+  gap: var(--space-s);
+  margin-bottom: var(--space-l);
 }
 
 // while filtering, unselected tags are greyed out
@@ -16,11 +15,9 @@ h1 {
 }
 
 #archived {
-  margin-top: 2rem;
+  margin-top: var(--space-xl);
 
   h2 {
-    margin-bottom: 1rem;
-    font-size: 1.2rem;
-    font-weight: 500;
+    margin-bottom: var(--space-m);
   }
 }

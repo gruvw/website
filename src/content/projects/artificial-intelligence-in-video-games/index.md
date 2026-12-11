@@ -5,7 +5,7 @@ date: 2019-10-25
 extra:
   emoji: 🐍
   repository: https://github.com/gruvw/TM-AI-video-games
-  technologies:
+  tech:
     - Python
 ---
 

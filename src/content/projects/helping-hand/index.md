@@ -7,7 +7,7 @@ extra:
   featured: true
   repository: https://github.com/gruvw/helping-hand
   repository_redirect: true
-  technologies:
+  tech:
     - Flutter
     - Rust
     - 3D print

@@ -1,7 +1,237 @@
+@import "../system/vars";
+
+// project article page
+// small screens: main image, header, side (info, table of contents) and content stacked in one column
+// large screens: main image on top, then a sticky side column on the left next to the header and content
+
+$content-width: 45rem;
+$side-width: 15rem;
+// space on both sides of the article text on large screens (to the side column and to the main image edge)
+$article-padding: var(--space-xl);
+
+.project {
+  display: flex;
+  flex-direction: column;
+  // same as the spacing inside the side block, so that its separator lines are centered
+  gap: var(--space-m);
+
+  max-width: $content-width;
+  margin: 0 auto;
+}
+
+.project-main-image {
+  width: 100%;
+}
+
+@media (min-width: $toc-breakpoint) {
+  .project {
+    display: grid;
+    grid-template-columns: $side-width minmax(0, 1fr);
+    grid-template-rows: auto auto 1fr;
+    grid-template-areas:
+      "image image"
+      "side header"
+      "side content";
+    align-items: start;
+    gap: var(--space-l) 0;
+
+    max-width: calc(#{$side-width} + #{$content-width} + 2 * #{$article-padding});
+  }
+
+  .project-main-image {
+    grid-area: image;
+  }
+
+  .project-header {
+    grid-area: header;
+  }
+
+  .project-content {
+    grid-area: content;
+  }
+
+  .project-header,
+  .project-content {
+    padding-inline: $article-padding;
+  }
+
+  .project-side {
+    grid-area: side;
+
+    position: sticky;
+    top: calc(var(--header-height) + var(--space-l));
+    max-height: calc(100vh - var(--header-height) - 2 * var(--space-l));
+    overflow-y: auto;
+  }
+
+  // the table of contents always stays open (browsers without ::details-content keep it collapsible)
+  @supports selector(::details-content) {
+    .project-toc details::details-content {
+      content-visibility: visible;
+    }
+
+    .project-toc summary {
+      pointer-events: none;
+      list-style: none;
+
+      &::-webkit-details-marker {
+        display: none;
+      }
+    }
+  }
+}
+
+/* header */
+
+.project-header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+}
+
+.project-description {
+  font-size: var(--font-size-l);
+}
+
+/* side: info and table of contents */
+
+$separator: var(--border-width-thin) solid var(--separator-color);
+
+// separator lines centered in the spacing around the blocks
+// small screens: before the info, between the info and the table of contents, and after the table of contents
+// large screens (side column): only between the info and the table of contents
+.project-side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+
+  padding-block: var(--space-m);
+  border-block: $separator;
+
+  @media (min-width: $toc-breakpoint) {
+    padding-block: 0;
+    border-block: none;
+  }
+}
+
+// label / value pairs
+.project-info {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: baseline;
+  gap: var(--space-s) var(--space-m);
+
+  font-size: var(--font-size-s);
+
+  dt {
+    opacity: var(--muted-opacity);
+  }
+}
+
+// sections in medium weight, subsections in normal weight with dashes
+.project-toc {
+  padding-top: var(--space-m);
+  border-top: $separator;
+
+  font-size: var(--font-size-s);
+
+  summary {
+    font-weight: var(--font-weight-medium);
+    opacity: var(--muted-opacity);
+    cursor: pointer;
+  }
+
+  ul {
+    list-style: none;
+  }
+
+  details > ul {
+    margin-top: var(--space-s);
+  }
+
+  li + li,
+  li > ul {
+    margin-top: var(--space-xs);
+  }
+
+  a {
+    font-weight: var(--font-weight-medium);
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+
+  // subsections: indented dashes, the dash hangs left so wrapped titles stay aligned with the text
+  li > ul {
+    padding-left: var(--space-l);
+    list-style: "- " outside;
+
+    a {
+      font-weight: var(--font-weight-normal);
+    }
+  }
+}
+
+/* article content (rendered markdown) */
+
+.project-content {
+  // vertical rhythm between blocks
+  & > * + * {
+    margin-top: var(--space-m);
+  }
+
+  h2 {
+    margin-top: var(--space-xl);
+  }
+
+  // headings stay close to what they introduce
+  :is(h2, h3, h4) + * {
+    margin-top: var(--space-sm);
+  }
+
+  h3 {
+    margin-top: var(--space-l);
+  }
+
+  h4 {
+    margin-top: var(--space-l);
+    font-size: var(--font-size-m);
+    font-weight: var(--font-weight-medium);
+  }
+
+  ul, ol {
+    padding-left: var(--space-l);
+  }
+
+  li + li,
+  li > ul,
+  li > ol {
+    margin-top: var(--space-xs);
+  }
+
+  blockquote {
+    padding-left: var(--space-m);
+    border-left: var(--border-width) solid var(--yellow-color);
+  }
+
+  :not(pre) > code {
+    padding: 0 var(--space-xs);
+    background-color: var(--bg-hover-color);
+    font-size: var(--font-size-s);
+  }
+
+  img {
+    height: auto;
+  }
+}
+
 /* code blocks */
 pre {
-  padding: 0.5rem;
+  padding: var(--space-s);
   overflow: auto;
+  font-size: var(--font-size-s);
 
   mark {
     display: block;
@@ -17,26 +247,41 @@ pre {
         text-align: center;
         vertical-align: top;
         user-select: none;
-        padding-right: 0.5rem;
+        padding-right: var(--space-s);
       }
     }
   }
 }
 
-/* embedded youtube videos */
-.video-responsive {
-  overflow: hidden;
-  position: relative;
-  height: 57vw;
-  max-width: 900px;
-  max-height: 500px;
-  margin-bottom: 1.5rem;
+/* image galleries: <div class="images"><img ...><img ...></div> */
+// justified rows laid out by js/gallery.js (it sets each image's size), here: the normal row height and the
+// layout without JS (images at the normal row height), rows that don't fill the width are left aligned
+.images {
+  --gallery-row-height: 8rem;
 
-  iframe {
-    left: 0;
-    top: 0;
-    height: 100%;
-    width: 100%;
-    position: absolute;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s);
+
+  @media (min-width: $breakpoint) {
+    --gallery-row-height: 12rem;
   }
+
+  img {
+    height: var(--gallery-row-height);
+    object-fit: cover;
+  }
+}
+
+/* outlined images, for images with a background close to the page one: <img class="framed" ...> */
+.framed {
+  border: var(--border-width-thin) solid var(--text-color);
+}
+
+/* embedded youtube videos */
+.video-responsive iframe {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: none;
 }

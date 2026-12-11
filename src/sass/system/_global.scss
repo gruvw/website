@@ -12,7 +12,39 @@ html {
 
   color-scheme: light dark;
 
+  // shared design values: reuse these instead of hardcoding new ones
+
+  --font-family: system-ui, sans-serif;
+
+  --font-size-xs: 0.8rem;
+  --font-size-s: 0.9rem;
+  --font-size-m: 1rem;
+  --font-size-l: 1.1rem;
+  --font-size-xl: 1.2rem;
+  --font-size-2xl: 1.4rem;
+  --font-size-3xl: 2rem;
+
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+
+  --space-2xs: 0.125rem;
+  --space-xs: 0.25rem;
+  --space-s: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-m: 1rem;
+  --space-l: 1.5rem;
+  --space-xl: 2rem;
+
+  // horizontal space between the screen edges and the content
+  --page-gutter: clamp(var(--space-m), 3%, 3rem);
+
   --border-width: 0.2rem;
+  --border-width-thin: 2px;
+  --radius-round: 1rem;
+
+  // secondary information (dates, meta data)
+  --muted-opacity: 0.7;
+
   --animation-speed: .2s;
   --animation-type: ease-out;
 
@@ -21,8 +53,16 @@ html {
   --bg-hover-color: light-dark(#e0e0e0, #2a2a2a);
   --bg-light: light-dark(#95a5a6, #95a5a6);
   --text-color: light-dark(black, white);
+  // unavailable controls (disabled buttons): faded text color, but opaque
+  --disabled-color: color-mix(in srgb, var(--text-color) 30%, var(--bg-color));
+  // discreet lines separating blocks of content
+  --separator-color: color-mix(in srgb, var(--text-color) 25%, var(--bg-color));
   --accent-color: light-dark(#00bc4f, #00bc4f);
   --yellow-color: light-dark(#f1c40f, #f1c40f);
+  // text on top of the accent and yellow colors
+  --on-color-text-color: black;
+  // darkens the page behind full screen elements (same in both themes)
+  --overlay-color: rgb(0 0 0 / 80%);
 }
 
 [hidden] {
@@ -50,8 +90,8 @@ body {
 
   background-color: var(--bg-color);
 
-  font-size: 1rem;
-  font-family: "Roboto", sans-serif;
+  font-size: var(--font-size-m);
+  font-family: var(--font-family);
   line-height: 1.5;
   color: var(--text-color);
 }
@@ -72,15 +112,27 @@ h1, h2, h3, h4, h5, h6 {
   text-wrap: balance;
 }
 
+h1, h2, h3 {
+  font-weight: var(--font-weight-medium);
+}
+
+h1 {
+  font-size: var(--font-size-3xl);
+}
+
+h2 {
+  font-size: var(--font-size-xl);
+}
+
+h3 {
+  font-size: var(--font-size-l);
+}
+
 a {
   color: inherit;
 }
 
 main {
   flex-grow: 1;
-  margin: 1.2rem 1.2rem;
-}
-
-footer {
-  width: 100%;
+  margin: var(--space-l) var(--page-gutter);
 }

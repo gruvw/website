@@ -5,28 +5,12 @@ date: 2024-04-01
 extra:
   emoji: ✏️
   repository: https://github.com/gruvw/2d_plotter
-  technologies:
+  tech:
     - C
   topics:
     - Hardware
     - Firmware
 ---
-
-<style>
-    .process {
-        height: 250px;
-        margin: 3px;
-    }
-
-    .draw {
-        height: 170px;
-        margin: 3px;
-    }
-
-    .images {
-        margin: 5px;
-    }
-</style>
 
 Most of the project is already explained on the [README](https://github.com/gruvw/2d_plotter) of the project on GitHub.
 
@@ -44,13 +28,13 @@ I build a 2D Plotter Robot: a device that can draw user defined drawings on a sm
 Here are a few pictures demonstrating the whole process of building this robot:
 
 <div class="images">
-    <img src="./images/process/process_1.png" class="process">
-    <img src="./images/process/process_2.png" class="process">
-    <img src="./images/process/process_3.png" class="process">
-    <img src="./images/process/process_4.png" class="process">
-    <img src="./images/process/process_5.png" class="process">
-    <img src="./images/process/process_6.png" class="process">
-    <img src="./images/process/process_7.png" class="process">
+    <img src="./images/process/process_1.png" alt="Laser cut wooden parts and electronic components laid out on a table before assembly">
+    <img src="./images/process/process_2.png" alt="3D printer printing a part for the plotter">
+    <img src="./images/process/process_3.png" alt="Assembled plotter structure with its rails, stepper motors and Arduino, seen from above">
+    <img src="./images/process/process_4.png" alt="Plotter powered on with a static pen holder, its LEDs lit">
+    <img src="./images/process/process_5.png" alt="Plotter drawing a shape in green ink on a yellow sheet">
+    <img src="./images/process/process_6.png" alt="Close up of the dynamic pen holder drawing a dotted line on a green sheet">
+    <img src="./images/process/process_7.png" alt="3D model of the dynamic pen holder that lifts the pen up and down">
 </div>
 
 I started by laser cutting all the parts for the core structure.
@@ -85,10 +69,10 @@ I wrote the code that manages the servo and the steppers from scratch (see `2d_p
 Here are a few pictures showing the final plotter from different angles:
 
 <div class="images">
-    <img src="./images/result/plotter_top.png" class="process">
-    <img src="./images/result/plotter_side.png" class="process">
-    <img src="./images/result/plotter_iso_front.png" class="process">
-</div><br>
+    <img src="./images/result/plotter_top.png" alt="Final plotter seen from the top">
+    <img src="./images/result/plotter_side.png" alt="Final plotter seen from the side">
+    <img src="./images/result/plotter_iso_front.png" alt="Final plotter seen from the front at an angle">
+</div>
 
 Here is a short video demonstrating the result:
 
@@ -101,11 +85,11 @@ The quality of the video is not perfect, but we can see the plotter drawing a do
 Here are a few pictures of example drawings that the robot made:
 
 <div class="images">
-    <img src="./images/drawings/heart.png" class="draw">
-    <img src="./images/drawings/hilbert.png" class="draw">
-    <img src="./images/drawings/magic_s.png" class="draw">
-    <img src="./images/drawings/rose.png" class="draw">
-    <img src="./images/drawings/sun.png" class="draw">
+    <img src="./images/drawings/heart.png" alt="Heart drawn by the plotter">
+    <img src="./images/drawings/hilbert.png" alt="Hilbert curve drawn by the plotter">
+    <img src="./images/drawings/magic_s.png" alt="Interlocking S shaped figure drawn by the plotter">
+    <img src="./images/drawings/rose.png" alt="Rose pattern of overlapping circles drawn by the plotter">
+    <img src="./images/drawings/sun.png" alt="Sun with rays drawn by the plotter">
 </div>
 
 I had a lot of fun building this robot and programming the software for it.

@@ -1,20 +1,24 @@
 @import "vars";
 
-// links are shown in the bar only above this width (they need more room than $breakpoint gives)
-$nav-breakpoint: 50rem;
-// the small screens menu goes from 2 to 3 columns above this width
-$menu-three-columns: 28rem;
-
 // main navigation bar
 // small screens: the links are in a popover menu opened by the menu button (no JS needed,
 // the browser handles escape, clicking outside and keyboard focus)
 // large screens: the links are shown directly in the bar
 
+// the bar height follows the profile picture size, with the same space above and below it
 :root {
-  --header-height: 5.2rem;
+  --profile-picture-size: 2.5rem;
+  --profile-picture-margin: var(--space-sm);
+  --header-height: calc(var(--profile-picture-size) + 2 * var(--profile-picture-margin));
+
+  @media (min-width: $breakpoint) {
+    --profile-picture-size: 3rem;
+    --profile-picture-margin: var(--space-m);
+  }
 }
 
-header {
+// only the site header (articles can have their own <header>)
+body > header {
   position: sticky;
   top: 0;
   z-index: 100;
@@ -22,10 +26,10 @@ header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 1rem;
+  gap: var(--space-m);
 
   height: var(--header-height);
-  padding: 0 clamp(1rem, 3%, 3rem);
+  padding: 0 var(--page-gutter);
   border-bottom: var(--border-width) solid var(--text-color);
   background-color: var(--bg-color);
 
@@ -37,20 +41,20 @@ header {
 #home-link {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: var(--space-m);
 
   img {
-    width: 3rem;
+    width: var(--profile-picture-size);
     border-radius: 50%;
   }
 
   span {
-    font-size: 1.2rem;
+    font-size: var(--font-size-xl);
   }
 }
 
 #menu-button {
-  padding: 1rem 0.4rem;
+  padding: var(--space-m) var(--space-s);
   border: none;
   background: none;
   cursor: pointer;
@@ -60,7 +64,7 @@ header {
   span::before,
   span::after {
     display: block;
-    width: 1.5rem;
+    width: var(--space-l);
     height: var(--border-width);
     background-color: var(--text-color);
     transition: all var(--animation-speed) var(--animation-type);
@@ -77,15 +81,15 @@ header {
   }
 
   span::before {
-    top: -0.5rem;
+    top: calc(-1 * var(--space-s));
   }
 
   span::after {
-    top: 0.5rem;
+    top: var(--space-s);
   }
 }
 
-header:has(#menu:popover-open) #menu-button {
+body > header:has(#menu:popover-open) #menu-button {
   span {
     background-color: transparent;
   }
@@ -126,7 +130,7 @@ header:has(#menu:popover-open) #menu-button {
 
   a {
     display: block;
-    padding: 1rem;
+    padding: var(--space-m);
     text-align: center;
     white-space: nowrap;
 
@@ -139,7 +143,7 @@ header:has(#menu:popover-open) #menu-button {
 // current page
 #menu a[aria-current="page"] {
   text-decoration: underline var(--border-width);
-  text-underline-offset: 0.4rem;
+  text-underline-offset: var(--space-s);
 }
 
 @media (min-width: $nav-breakpoint) {
@@ -153,7 +157,7 @@ header:has(#menu:popover-open) #menu-button {
     position: static;
     width: auto;
     // the last link's text lines up with the bar's edge
-    margin-right: -0.75rem;
+    margin-right: calc(-1 * var(--space-s));
     border: none;
     background: none;
     // popovers scroll their content by default
@@ -162,23 +166,24 @@ header:has(#menu:popover-open) #menu-button {
     // menu left open while the window grew past the breakpoint: keep it where the links are
     &:popover-open {
       position: fixed;
-      inset: 0 clamp(1rem, 3%, 3rem) auto auto;
+      inset: 0 var(--page-gutter) auto auto;
       height: calc(var(--header-height) - var(--border-width));
       align-content: center;
     }
 
     ul {
       display: flex;
-      gap: 0.25rem;
+      gap: var(--space-xs);
     }
 
     // hover keeps the background highlight, the underline is only for the current page
     a {
-      padding: 0.5rem 0.75rem;
+      padding: var(--space-s);
     }
   }
 }
 
+// headings reached by a link (e.g. table of contents) stop below the sticky bar, with a few lines of context above them
 h1, h2, h3, h4, h5, h6 {
-  scroll-margin-top: calc(var(--header-height) + 0.5rem);
+  scroll-margin-top: calc(var(--header-height) + var(--space-xl) + var(--space-m));
 }

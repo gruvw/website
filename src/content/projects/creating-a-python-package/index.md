@@ -6,7 +6,7 @@ extra:
   emoji: 📦
   repository: https://github.com/gruvw/printbetter
   archived: true
-  technologies:
+  tech:
     - Python
 ---
 

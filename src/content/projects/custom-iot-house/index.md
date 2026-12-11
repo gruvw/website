@@ -6,7 +6,7 @@ draft: true
 extra:
   emoji: 🏠
   repository: https://github.com/gruvw/maison-jung
-  technologies:
+  tech:
     - Python
   topics:
     - Web

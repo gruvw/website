@@ -6,3 +6,8 @@ document.querySelectorAll("a[href]").forEach(link => {
     link.setAttribute("rel", "noopener noreferrer");
   }
 });
+
+// images show their alt text as a hover tooltip, unless they already have a title (decorative images have an empty alt)
+document.querySelectorAll("img[alt]:not([alt='']):not([title])").forEach(image => {
+  image.title = image.alt;
+});

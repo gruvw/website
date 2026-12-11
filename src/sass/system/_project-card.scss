@@ -1,18 +1,23 @@
+@import "vars";
+
 // project cards, used on the projects page and the home page
 
 .project-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
-  gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, #{$card-min-width}), 1fr));
+  gap: var(--space-m);
 }
 
 .project-card {
+  // its content adapts to the card width (container queries)
+  container-type: inline-size;
+
   position: relative;
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: var(--space-s);
 
-  padding: 1rem;
+  padding: var(--space-m);
   border: var(--border-width) solid var(--text-color);
   transition: border-color var(--animation-speed) var(--animation-type);
 
@@ -24,12 +29,7 @@
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    gap: 1rem;
-  }
-
-  h3 {
-    font-size: 1.1rem;
-    font-weight: 500;
+    gap: var(--space-m);
   }
 
   // the whole card is clickable
@@ -46,16 +46,31 @@
   .project-card-meta {
     display: flex;
     align-items: center;
-    gap: 0.4rem;
+    gap: var(--space-s);
     flex-shrink: 0;
 
-    font-size: 0.9rem;
-    opacity: 0.7;
+    font-size: var(--font-size-s);
+    opacity: var(--muted-opacity);
+  }
+
+  // "Sep 2020", or "09/2020" on narrow cards
+  .date-short {
+    display: none;
+  }
+
+  @container (max-width: #{$card-compact-width}) {
+    .date-long {
+      display: none;
+    }
+
+    .date-short {
+      display: inline;
+    }
   }
 
   .pin {
-    width: 1rem;
-    height: 1rem;
+    width: var(--font-size-m);
+    height: var(--font-size-m);
     fill: none;
     stroke: currentColor;
     stroke-width: 2;
@@ -63,34 +78,43 @@
     stroke-linecap: round;
   }
 
+  // description vertically centered in the space left between the title and the tags
   p {
-    flex-grow: 1;
+    margin-block: auto;
   }
 }
 
 .tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
+  gap: var(--space-s);
 }
 
 .tag {
-  padding: 0.1rem 0.6rem;
+  padding: var(--space-2xs) var(--space-s);
   border: none;
-  border-radius: 1rem;
+  border-radius: var(--radius-round);
 
-  font-size: 0.8rem;
-  color: black;
+  font-size: var(--font-size-xs);
+  color: var(--on-color-text-color);
 
   transition: background-color var(--animation-speed) var(--animation-type);
 }
 
-.tag-technology {
+.tag-tech {
   background-color: var(--accent-color);
 }
 
 .tag-topic {
   background-color: var(--yellow-color);
+}
+
+a.tag {
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
 }
 
 // tag buttons stay clickable above the card link
@@ -103,11 +127,6 @@ button.tag {
 #featured-projects {
   display: flex;
   flex-direction: column;
-  gap: 1rem;
-  margin-top: 2rem;
-
-  h2 {
-    font-size: 1.2rem;
-    font-weight: 500;
-  }
+  gap: var(--space-m);
+  margin-top: var(--space-xl);
 }

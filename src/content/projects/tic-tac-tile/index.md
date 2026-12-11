@@ -7,7 +7,7 @@ extra:
   emoji: 🎮
   repository: https://github.com/gruvw/tic-tac-tile
   repository_redirect: true
-  technologies:
+  tech:
     - C
   topics:
     - Network

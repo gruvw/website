@@ -4,7 +4,7 @@ description: A target projected on the wall that you can shoot on using a laser 
 date: 2020-09-01
 extra:
   emoji: 🎯
-  technologies:
+  tech:
     - Python
   topics:
     - Hardware
@@ -184,8 +184,10 @@ The proof of concept was done, so I moved on to building the final application.
 I started by designing the multiple targets that we can choose from before starting a game.
 Below are two examples of targets:
 
-<img width="250px" alt="Real impact picture" src="./images/documentation/cible_dots.png" style="border: 2px solid black;">
-<img width="250px" alt="Real impact picture" src="./images/documentation/cible_cercle.png" style="border: 2px solid black;">
+<div class="images">
+    <img class="framed" alt="Target with ten numbered circles" src="./images/documentation/cible_dots.png">
+    <img class="framed" alt="Target with a single large circle" src="./images/documentation/cible_cercle.png">
+</div>
 
 I used a [Tkinter](https://docs.python.org/fr/3/library/tkinter.html) window in full screen mode sent as video output to the projector and built the user interface.
 On the main menu, I added some configuration buttons that can be used to select things like which target we want or how far from it we want to be standing.
@@ -215,7 +217,7 @@ Once the game is finished, the results are displayed on the screen:
 
 This is an example of a result page:
 
-<img width="800px" alt="Real impact picture" src="./images/documentation/score.png"  style="border: 2px solid black;">
+<img class="framed" alt="Result page showing the numbered shots on a silhouette target, the time between shots and the game settings" src="./images/documentation/score.png">
 
 After seeing their results, the player is taken back to the home screen.
 

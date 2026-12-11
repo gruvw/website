@@ -12,19 +12,29 @@
     - [x] Order latest to oldest (date descending)
     - [x] Option to filter by tags
 - [x] Rework the navigation menu
-- [ ] Polish the project view page
-    - [ ] TOC
-    - [ ] Tags
-    - [ ] GitHub repository link
+- [x] Polish the project view page
+    - [x] TOC (open by default, in a sticky left side column with the project info on wide screens)
+    - [x] Tags (link to the projects page filtered by that tag)
+    - [x] GitHub repository link
+    - [x] Content and spacing
+    - [x] Full width main image on top of the article
+    - [x] Maybe add a "back" button to go to the projects page? (decided against)
+    - [x] Show the additionnal info from the article tags, like updated date, archived article, and the link to the github repository
+    - [x] Clicking on images should open them full screen and let the user zoom in. Also have a x button at the top right to close it, and close on esc too.
 - [ ] Rework the color palette and dark/light themes
+    - [ ] Fix light mode contrast (WCAG target 4.5:1 for text): accent `#00bc4f` on white is 2.5:1 (resume links), yellow `#f1c40f` on white is 1.7:1 (resume section titles, quote border), grey `#95a5a6` on white is 2.6:1 (resume prefixes)
 - [ ] Home page
     - [x] Featured projects on home page
     - [ ] Link GitHub
     - [ ] Home page description
 - [ ] Resume page (maybe rework?)
     - [ ] Printable resume
+    - [ ] Rework UI
     - [ ] Default on the non detailed view
     - [ ] Make a system where its easier for me to edit instead of changing the html with all the tags
+    - [ ] Compact view details only expand on hover: not usable on touch screens or with the keyboard
+    - [ ] Use the shared design values (spacings, font sizes) in `resume.scss` instead of hardcoded ones
+    - [ ] Laser gun project link points to the old website URL (`gruvw.com/2020/09/01/...`)
 - [ ] Documents page
 - [ ] Remove slides page
 - [ ] Contact/Socials page
@@ -39,6 +49,7 @@
 - [ ] Blog posts vs projects posts
 - [ ] Search feature accross all pages of website
 - [ ] Light/Dark theme
+- [ ] Check and fix lighthouse score / https://pagespeed.web.dev/
 - [ ] SEO
 - [ ] Analytics
 
