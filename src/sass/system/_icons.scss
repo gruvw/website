@@ -1,0 +1,39 @@
+// small icons inside text (templates/components/icons.html)
+
+// centered on the middle of capital letters (about 0.35em above the baseline),
+// so they're vertically centered with the text next to them whatever their size and the font size
+.icon {
+  --icon-size: 0.7em;
+
+  display: inline-block;
+  width: var(--icon-size);
+  height: var(--icon-size);
+  vertical-align: calc(0.35em - var(--icon-size) / 2);
+
+  // line icons
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+// a bit more space from the text before them
+.icon-logo,
+.icon-arrow,
+.icon-external {
+  margin-left: 0.15em;
+}
+
+// after a site logo, the external arrow is already apart from the text
+.icon-logo + .icon-external {
+  margin-left: 0;
+}
+
+// site logos: filled, a bit bigger than the line icons
+.icon-logo {
+  --icon-size: 0.9em;
+
+  fill: currentColor;
+  stroke: none;
+}

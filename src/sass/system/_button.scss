@@ -1,8 +1,7 @@
 // rounded outline button, for links (<a class="button">) and buttons that stand out as actions
 .button {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-xs);
+  // text and icons spaced like normal text (icons align themselves, see .icon)
+  display: inline-block;
   // only as wide as its text, also in flex columns
   align-self: start;
 

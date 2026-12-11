@@ -41,9 +41,10 @@
   {{ section.content | safe }}
 
   <ul class="buttons">
-    <li><a class="button" href="https://github.com/{{ config.extra.github }}">GitHub <span aria-label="(external link)">↗</span></a></li>
+    {%- set github_url = "https://github.com/" ~ config.extra.github %}
+    <li><a class="button" href="{{ github_url }}">GitHub {{<icon.external url={github_url}/>}}</a></li>
     <li><a class="button" href="mailto:{{ config.extra.email }}">Email</a></li>
-    <li><a class="button" href="{{ get_url(path="@/find-me/index.md") }}">Find me →</a></li>
+    <li><a class="button" href="{{ get_url(path="@/find-me/index.md") }}">Find me {{<icon.arrow/>}}</a></li>
   </ul>
 </section>
 
@@ -53,7 +54,7 @@
   <div class="project-grid">
     {% for page in projects_section.pages %}{% if page.extra.featured and not page.extra.archived %}{{<project.card page={page} />}}{% endif %}{% endfor %}
   </div>
-  <a class="button" href="{{ get_url(path="@/projects/_index.md") }}">All projects →</a>
+  <a class="button" href="{{ get_url(path="@/projects/_index.md") }}">All projects {{<icon.arrow/>}}</a>
 </section>
 </div>
 {% endblock content %}

@@ -44,7 +44,7 @@
     </dl>
 
     {%- if page.extra?.repository %}
-    <a class="button" href="{{ page.extra.repository }}">View {{ "on GitHub" if "github.com" in page.extra.repository else "repository" }} <span aria-label="(external link)">↗</span></a>
+    <a class="button" href="{{ page.extra.repository }}">View {{ "on GitHub" if "github.com" in page.extra.repository else "repository" }} {{<icon.external url={page.extra.repository}/>}}</a>
     {%- endif %}
 
     {%- if page.toc %}

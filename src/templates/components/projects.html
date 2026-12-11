@@ -22,7 +22,8 @@
       <a class="project-card-link" href="{{ page.extra.repository if external else page.permalink }}">
         {%- if page.extra?.emoji %}<span aria-hidden="true">{{ page.extra.emoji }}</span> {% endif -%}
         {{ page.title }}
-        {%- if external %} <span aria-label="(external link)">↗</span>{% endif -%}
+        {#- arrow only, no site logo: it would be repeated on many cards #}
+        {%- if external %} {{<icon.external/>}}{% endif -%}
       </a>
     </h3>
     <div class="project-card-meta">

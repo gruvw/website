@@ -37,10 +37,12 @@
   .project-card-link {
     text-decoration: none;
 
+    // above the card content (elements with opacity, like the date, would otherwise be painted on top of it)
     &::after {
       content: "";
       position: absolute;
       inset: 0;
+      z-index: 1;
     }
   }
 
@@ -121,6 +123,6 @@ a.tag {
 // tag buttons stay clickable above the card link
 button.tag {
   position: relative;
-  z-index: 1;
+  z-index: 2;
   cursor: pointer;
 }

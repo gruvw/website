@@ -44,8 +44,8 @@
     - [ ] Use the shared design values (spacings, font sizes) in `resume.scss` instead of hardcoded ones
     - [ ] Laser gun project link points to the old website URL (`gruvw.com/2020/09/01/...`)
 - [ ] Documents page
-- [ ] Remove slides page
-- [ ] Find Me page (contact/socials, stub at `content/find-me/`)
+- [x] Remove slides page
+- [ ] Find me page (contact/socials, stub at `content/find-me/`)
     - [ ] GitHub
     - [ ] Thingyverse
     - [ ] E-mail
@@ -65,7 +65,10 @@
 ## Notes
 
 - [x] "Source GitHub ↗" is not emphasized enough currently. Put it as a button under the tags list. (on the project page)
+- [x] The nav bar should be "Home" "Projects" "Resume" "Document" "About me" "Find me".
+- [x] Mention of the about me page should go at the end of the home page description, in the same paragraph and right after documents (same order as nav bar)
 
 ## Later
 
 - [ ] Publish: move old website to `old.gruvw.com` and move this from `beta.gruvw.com` to `gruvw.com`
+- [ ] Maybe a blog page where I could share thoughts that aren't projects (like prepping, opnions on things, or advice etc)

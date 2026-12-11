@@ -1,5 +1,5 @@
 ---
-title: About Me
+title: About me
 description: More about Lucas Jung, aka gruvw.
 template: "standard/page.html"
 ---

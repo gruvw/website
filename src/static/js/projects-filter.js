@@ -53,7 +53,67 @@ function updateFilter() {
     archivedSection.hidden = !archivedSection.querySelector(".project-card:not([hidden])");
   }
   noMatch.hidden = Boolean(document.querySelector(".project-card:not([hidden])"));
+
+  // a selected tag could be hidden in a collapsed row
+  tagRows.forEach(row => row.showSelected());
 }
+
+// filter rows at the top: only the tags that fit on one line (the most used, see projects.html),
+// the others behind a "+N more" button, a row opens when one of its hidden tags gets selected
+// without JS: all the tags are shown
+const tagRows = [...document.querySelectorAll("#tag-filter .tags")].map(row => {
+  const tags = [...row.querySelectorAll("button.tag")];
+  const more = document.createElement("button");
+  more.type = "button";
+  more.className = "tag-more";
+  row.append(more);
+
+  let expanded = false;
+  more.addEventListener("click", () => {
+    expanded = !expanded;
+    layout();
+  });
+
+  const isLower = element => element.offsetTop > tags[0].offsetTop;
+  function layout() {
+    tags.forEach(tag => tag.hidden = false);
+    more.hidden = true;
+    // everything fits on one line
+    if (!isLower(tags.at(-1))) return;
+
+    more.hidden = false;
+    more.setAttribute("aria-expanded", expanded);
+    more.textContent = "Show less";
+    if (expanded) return;
+
+    // hide the last tags until the button fits on the first line with the others
+    let hidden = 0;
+    do {
+      tags[tags.length - 1 - hidden].hidden = true;
+      hidden++;
+      more.textContent = `+${hidden} more`;
+    } while (isLower(more) && hidden < tags.length - 1);
+  }
+
+  // after the selection or the width changed: open the row if a selected tag is hidden
+  function showSelected() {
+    layout();
+    if (tags.some(tag => tag.hidden && tag.getAttribute("aria-pressed") === "true")) {
+      expanded = true;
+      layout();
+    }
+  }
+
+  return { showSelected };
+});
+
+// the number of tags fitting on one line depends on the width
+let filterWidth = null;
+new ResizeObserver(([entry]) => {
+  if (entry.contentRect.width === filterWidth) return;
+  filterWidth = entry.contentRect.width;
+  tagRows.forEach(row => row.showSelected());
+}).observe(document.getElementById("tag-filter"));
 
 // tags at the top and on the cards both toggle the filter
 tagButtons.forEach(button => {

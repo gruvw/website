@@ -5,7 +5,7 @@
 {%- endblock style -%}
 
 {% block content %}
-{# collect every tag used by the projects #}
+{# collect every tag used by the projects (with repetitions, to count them) #}
 {%- set_global tech = [] -%}
 {%- set_global topics = [] -%}
 {%- for page in section.pages -%}
@@ -16,13 +16,20 @@
 
 <h1>Projects</h1>
 
+{#- one row per kind, most used tags first (then alphabetically)
+    js/projects-filter.js keeps each row on one line, the other tags behind a "+N more" button #}
 <div id="tag-filter">
+  {%- for row in [{"kind": "topic", "names": topics}, {"kind": "tech", "names": tech}] %}
+  {%- set_global counted = [] %}
+  {%- for name in row.names | unique | sort %}
+    {%- set_global count = 0 %}
+    {%- for other in row.names %}{% if other == name %}{% set_global count = count + 1 %}{% endif %}{% endfor %}
+    {%- set_global counted = [...counted, {"name": name, "order": 0 - count}] %}
+  {%- endfor %}
   <div class="tags">
-    {% for name in topics | unique | sort %}{{<project.tag name={name} kind="topic" interactive={true} />}}{% endfor %}
+    {% for tag in counted | sort(attribute="order") %}{{<project.tag name={tag.name} kind={row.kind} interactive={true} />}}{% endfor %}
   </div>
-  <div class="tags">
-    {% for name in tech | unique | sort %}{{<project.tag name={name} kind="tech" interactive={true} />}}{% endfor %}
-  </div>
+  {%- endfor %}
 </div>
 
 {# featured projects are pinned first, then newest to oldest #}

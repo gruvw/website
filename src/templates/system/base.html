@@ -39,11 +39,11 @@
   {%- set home_url = get_url(path="/", trailing_slash=true) %}
   {%- set nav_links = [
     {"name": "Home", "url": home_url},
-    {"name": "Resume", "url": get_url(path="@/resume/index.md")},
     {"name": "Projects", "url": get_url(path="@/projects/_index.md")},
+    {"name": "Resume", "url": get_url(path="@/resume/index.md")},
     {"name": "Documents", "url": get_url(path="@/documents/index.md")},
-    {"name": "About Me", "url": get_url(path="@/about/index.md")},
-    {"name": "Find Me", "url": get_url(path="@/find-me/index.md")},
+    {"name": "About me", "url": get_url(path="@/about/index.md")},
+    {"name": "Find me", "url": get_url(path="@/find-me/index.md")},
   ] %}
   {%- set page_url = current_url or "" %}
   <header>
