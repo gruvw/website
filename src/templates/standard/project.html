@@ -20,8 +20,9 @@
   {% endif %}
   {% endfor %}
   {% if page.extra.repository %}{{ page.extra.repository }}{% endif %}
-  {{ page.extra.tags }}
-  <h1>{{ page.title }}</h1>
+  {{ page.extra.technologies | default(value=[]) | join(sep=", ") }}
+  {{ page.extra.topics | default(value=[]) | join(sep=", ") }}
+  <h1>{% if page.extra.emoji %}{{ page.extra.emoji }} {% endif %}{{ page.title }}</h1>
   {{ page.date }}
   <section>
     {% if page.toc %}

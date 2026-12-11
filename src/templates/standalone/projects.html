@@ -13,9 +13,44 @@ Projects
 {%- endblock description -%}
 
 {% block content %}
-Projects page
+{# collect every tag used by the projects #}
+{%- set_global technologies = [] -%}
+{%- set_global topics = [] -%}
+{%- for page in section.pages -%}
+  {%- set_global technologies = [...technologies, ...(page.extra?.technologies or [])] -%}
+  {%- set_global topics = [...topics, ...(page.extra?.topics or [])] -%}
+{%- endfor -%}
+{%- set has_archived = [page for page in section.pages if page.extra?.archived] | length > 0 -%}
 
-{% for page in section.pages %}
-  <h1><a href="{% if page.extra.repository_redirect %}{{ page.extra.repository }}{% else %}{{ page.permalink }}{% endif %}">{{ page.title }}</a></h1>
-{% endfor %}
+<h1>Projects</h1>
+
+<div id="tag-filter">
+  <div class="tags">
+    {% for name in topics | unique | sort %}{{<project.tag name={name} kind="topic" interactive={true} />}}{% endfor %}
+  </div>
+  <div class="tags">
+    {% for name in technologies | unique | sort %}{{<project.tag name={name} kind="technology" interactive={true} />}}{% endfor %}
+  </div>
+</div>
+
+{# featured projects are pinned first, then newest to oldest #}
+<div class="project-grid">
+  {% for page in section.pages %}{% if page.extra.featured and not page.extra.archived %}{{<project.card page={page} interactive={true} pinned={true} />}}{% endif %}{% endfor %}
+  {% for page in section.pages %}{% if not page.extra.featured and not page.extra.archived %}{{<project.card page={page} interactive={true} />}}{% endif %}{% endfor %}
+</div>
+
+<p id="no-match" hidden>No project matches the selected tags.</p>
+
+{% if has_archived %}
+<section id="archived">
+  <h2>Archived</h2>
+  <div class="project-grid">
+    {% for page in section.pages %}{% if page.extra.archived %}{{<project.card page={page} interactive={true} />}}{% endif %}{% endfor %}
+  </div>
+</section>
+{% endif %}
 {% endblock content %}
+
+{% block script %}
+<script src="{{ get_url(path="js/projects-filter.js") }}"></script>
+{% endblock script %}

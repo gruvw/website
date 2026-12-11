@@ -3,10 +3,13 @@ title: 2D Plotter Robot
 description: Building a robot that can draw shapes on paper using a regular pen.
 date: 2024-04-01
 extra:
+  emoji: ✏️
   repository: https://github.com/gruvw/2d_plotter
-  tags:
+  technologies:
     - C
+  topics:
     - Hardware
+    - Firmware
 ---
 
 <style>

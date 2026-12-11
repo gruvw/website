@@ -4,8 +4,9 @@ description: Setting up a LaTeX writing environment designed to write LaTeX fast
 date: 2021-05-17
 updated: 2023-09-01
 extra:
+  emoji: 📝
   repository: https://github.com/gruvw/latex-setup
-  tags:
+  topics:
     - Side project
 ---
 

@@ -3,9 +3,10 @@ title: Creating a python package
 description: The creation of my first python package called PrintBetter.
 date: 2020-04-10
 extra:
+  emoji: 📦
   repository: https://github.com/gruvw/printbetter
   archived: true
-  tags:
+  technologies:
     - Python
 ---
 

@@ -3,8 +3,9 @@ title: AI in video games
 description: Making a computer learn how to play Snake.
 date: 2019-10-25
 extra:
+  emoji: 🐍
   repository: https://github.com/gruvw/TM-AI-video-games
-  tags:
+  technologies:
     - Python
 ---
 

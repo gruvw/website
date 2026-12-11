@@ -1,0 +1,70 @@
+// filter project cards by tags
+// a card is shown when it matches any selected topic and any selected technology
+// the selection is kept in the URL (eg ?topics=Music&technologies=Rust,C) so it survives going back
+const selectedTags = { topic: new Set(), technology: new Set() };
+const URL_PARAMS = { topic: "topics", technology: "technologies" };
+const URL_SEPARATOR = ",";
+
+const tagButtons = document.querySelectorAll("button.tag");
+const projectCards = document.querySelectorAll(".project-card");
+const archivedSection = document.getElementById("archived");
+const noMatch = document.getElementById("no-match");
+
+function cardMatches(card) {
+  return Object.entries(selectedTags).every(([kind, tags]) => {
+    if (tags.size === 0) return true;
+    const cardTags = card.dataset[kind].split("|");
+    return cardTags.some(tag => tags.has(tag));
+  });
+}
+
+function readUrl() {
+  const params = new URLSearchParams(window.location.search);
+  const existingTags = new Set([...tagButtons].map(button => button.dataset.tag));
+
+  for (const [kind, param] of Object.entries(URL_PARAMS)) {
+    const tags = params.get(param)?.split(URL_SEPARATOR) ?? [];
+    tags.filter(tag => existingTags.has(tag)).forEach(tag => selectedTags[kind].add(tag));
+  }
+}
+
+function writeUrl() {
+  // built by hand, URLSearchParams would encode the separator
+  const query = Object.entries(URL_PARAMS)
+    .filter(([kind]) => selectedTags[kind].size > 0)
+    .map(([kind, param]) => param + "=" + [...selectedTags[kind]].map(encodeURIComponent).join(URL_SEPARATOR))
+    .join("&");
+  // replace (not push) so that the back button leaves the page instead of undoing clicks
+  history.replaceState(null, "", window.location.pathname + (query ? "?" + query : ""));
+}
+
+function updateFilter() {
+  const filtering = Object.values(selectedTags).some(tags => tags.size > 0);
+  document.body.classList.toggle("filtering", filtering);
+
+  tagButtons.forEach(button => {
+    const pressed = selectedTags[button.dataset.kind].has(button.dataset.tag);
+    button.setAttribute("aria-pressed", pressed);
+  });
+
+  projectCards.forEach(card => card.hidden = !cardMatches(card));
+
+  if (archivedSection) {
+    archivedSection.hidden = !archivedSection.querySelector(".project-card:not([hidden])");
+  }
+  noMatch.hidden = Boolean(document.querySelector(".project-card:not([hidden])"));
+}
+
+// tags at the top and on the cards both toggle the filter
+tagButtons.forEach(button => {
+  button.addEventListener("click", () => {
+    const tags = selectedTags[button.dataset.kind];
+    const tag = button.dataset.tag;
+    tags.has(tag) ? tags.delete(tag) : tags.add(tag);
+    writeUrl();
+    updateFilter();
+  });
+});
+
+readUrl();
+updateFilter();

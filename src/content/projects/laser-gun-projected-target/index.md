@@ -3,8 +3,10 @@ title: Laser gun projected target
 description: A target projected on the wall that you can shoot on using a laser gun.
 date: 2020-09-01
 extra:
-  tags:
+  emoji: 🎯
+  technologies:
     - Python
+  topics:
     - Hardware
 ---
 

@@ -10,4 +10,13 @@ Explore the website of Lucas Jung, aka gruvw, a passionate software engineer and
 
 {% block content %}
 Hello World from @gruvw using Zola :)
+
+{% set projects_section = get_section(path="projects/_index.md") %}
+<section id="featured-projects">
+  <h2>Featured projects</h2>
+  <div class="project-grid">
+    {% for page in projects_section.pages %}{% if page.extra.featured and not page.extra.archived %}{{<project.card page={page} />}}{% endif %}{% endfor %}
+  </div>
+  <a href="{{ get_url(path="@/projects/_index.md") }}">All projects</a>
+</section>
 {% endblock content %}

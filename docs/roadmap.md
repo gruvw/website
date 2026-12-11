@@ -7,14 +7,22 @@
 - [X] Implement basic WEB user interface
 - [X] Support dark theme
 - [X] Resume html template
+- [X] Proper CI deploy and check pipeline
 - [ ] Show project cards (how to handle project picture?)
     - [ ] Order latest to oldest (date descending)
     - [ ] Option to filter by tags
+- [ ] Polish the project view page
+    - [ ] TOC
+    - [ ] Tags
+    - [ ] GitHub repository link
+- [ ] Rework the color palette and dark/light themes
 - [ ] Home page
     - [ ] Featured projects on home page
     - [ ] Link GitHub
 - [ ] Resume page (maybe rework?)
     - [ ] Printable resume
+    - [ ] Default on the non detailed view
+    - [ ] Make a system where its easier for me to edit instead of changing the html with all the tags
 - [ ] Documents page
 - [ ] Remove slides page
 - [ ] Contact/Socials page

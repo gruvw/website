@@ -1,0 +1,26 @@
+h1 {
+  margin-bottom: 1rem;
+  font-weight: 500;
+}
+
+#tag-filter {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-bottom: 1.5rem;
+}
+
+// while filtering, unselected tags are greyed out
+.filtering .tag[aria-pressed="false"] {
+  background-color: var(--bg-light);
+}
+
+#archived {
+  margin-top: 2rem;
+
+  h2 {
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+    font-weight: 500;
+  }
+}

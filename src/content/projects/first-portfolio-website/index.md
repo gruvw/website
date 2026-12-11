@@ -1,11 +1,12 @@
 ---
-title: My first portfolio website 💻
+title: My first portfolio website
 description: The creation of my first website, built with Jekyll, used to share and keep track of my coding projects.
 date: 2020-07-01
 extra:
+  emoji: 💻
   repository: https://github.com/gruvw/portfolio
   archived: true
-  tags:
+  topics:
     - Web
 ---
 

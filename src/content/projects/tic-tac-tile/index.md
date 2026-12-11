@@ -4,10 +4,12 @@ description: The Tic-Tac-Toe game clone I wrote for the Nintendo DS in C, with m
 date: 2024-07-10
 updated: 2025-04-01
 extra:
+  emoji: 🎮
   repository: https://github.com/gruvw/tic-tac-tile
   repository_redirect: true
-  tags:
+  technologies:
     - C
+  topics:
     - Network
-    - Embedded
+    - Firmware
 ---

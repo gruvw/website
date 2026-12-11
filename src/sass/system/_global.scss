@@ -25,6 +25,10 @@ html {
   --yellow-color: light-dark(#f1c40f, #f1c40f);
 }
 
+[hidden] {
+  display: none !important;
+}
+
 img, picture, video, canvas, svg {
   display: block;
   max-width: 100%;

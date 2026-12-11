@@ -1,0 +1,39 @@
+{# a project tag, as a filter toggle button when interactive #}
+{% component project.tag(name: string, kind: string, interactive: bool = false) %}
+{%- if interactive -%}
+<button type="button" class="tag tag-{{ kind }}" data-kind="{{ kind }}" data-tag="{{ name }}" aria-pressed="false">{{ name }}</button>
+{%- else -%}
+<span class="tag tag-{{ kind }}">{{ name }}</span>
+{%- endif -%}
+{% endcomponent project.tag %}
+
+{# a project card, links to the article or directly to the repository #}
+{% component project.card(page, interactive: bool = false, pinned: bool = false) %}
+{%- set technologies = page.extra?.technologies or [] -%}
+{%- set topics = page.extra?.topics or [] -%}
+{%- set external = page.extra?.repository_redirect and page.extra?.repository -%}
+<article class="project-card" data-technology="{{ technologies | join(sep='|') }}" data-topic="{{ topics | join(sep='|') }}">
+  <div class="project-card-head">
+    <h3>
+      <a class="project-card-link" href="{{ page.extra.repository if external else page.permalink }}">
+        {%- if page.extra?.emoji %}<span aria-hidden="true">{{ page.extra.emoji }}</span> {% endif -%}
+        {{ page.title }}
+        {%- if external %} <span aria-label="(external link)">↗</span>{% endif -%}
+      </a>
+    </h3>
+    <div class="project-card-meta">
+      {%- if pinned %}
+      <svg class="pin" viewBox="0 0 24 24" role="img" aria-label="Pinned"><title>Pinned</title><path d="M8 3h8l-1.5 6.5L18 13v1.5H6V13l3.5-3.5z M12 14.5V21"/></svg>
+      {%- endif %}
+      <time datetime="{{ page.date }}">{{ page.date | date(format="%b %Y") }}</time>
+    </div>
+  </div>
+  <p>{{ page.description }}</p>
+  {% if technologies or topics %}
+  <div class="tags">
+    {% for name in topics %}{{<project.tag name={name} kind="topic" interactive={interactive} />}}{% endfor %}
+    {% for name in technologies %}{{<project.tag name={name} kind="technology" interactive={interactive} />}}{% endfor %}
+  </div>
+  {% endif %}
+</article>
+{% endcomponent project.card %}
