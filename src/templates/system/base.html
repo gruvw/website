@@ -26,28 +26,35 @@
 </head>
 
 <body>
+  {#- main navigation, current_url is undefined on the 404 page #}
+  {%- set home_url = get_url(path="/", trailing_slash=true) %}
+  {#- placeholder links point to the resume until their page exists, they are never marked as current #}
+  {%- set placeholder_url = get_url(path="@/resume/index.md") %}
+  {%- set nav_links = [
+    {"name": "Home", "url": home_url},
+    {"name": "Resume", "url": get_url(path="@/resume/index.md")},
+    {"name": "Projects", "url": get_url(path="@/projects/_index.md")},
+    {"name": "Documents", "url": placeholder_url, "placeholder": true},
+    {"name": "About Me", "url": placeholder_url, "placeholder": true},
+    {"name": "Contact", "url": placeholder_url, "placeholder": true},
+  ] %}
+  {%- set page_url = current_url or "" %}
   <header>
-    <div id="top-bar">
-      <a id="top-home" href="/">
-        <img src="{{ get_url(path="assets/img/lucas_jung-min.jpg") }}" alt="Lucas Jung profile picture">
-        <span>gruvw</span>
-      </a>
+    <a id="home-link" href="{{ home_url }}">
+      <img src="{{ get_url(path="assets/img/lucas_jung-min.jpg") }}" alt="Lucas Jung profile picture">
+      <span>gruvw</span>
+    </a>
 
-      <label id="menu-icon">
-        <input type="checkbox" id="menu-btn"/>
-        <span id="navicon"></span>
-      </label>
-    </div>
+    <button id="menu-button" type="button" popovertarget="menu" aria-label="Menu">
+      <span></span>
+    </button>
 
-    <nav id="nav-unfold">
+    <nav id="menu" popover>
       <ul>
-        <li><a href="/">Home</a></li>
-        <li><a href="{{ get_url(path="@/resume/index.md") }}">Resume</a></li>
-        <li><a href="{{ get_url(path="@/projects/_index.md") }}">Projects</a></li>
-        <li><a href="{{ get_url(path="@/resume/index.md") }}">Documents</a></li>
-        <li><a href="{{ get_url(path="@/resume/index.md") }}">Slides</a></li>
-        <li><a href="{{ get_url(path="@/resume/index.md") }}">About Me</a></li>
-        <li><a href="{{ get_url(path="@/resume/index.md") }}">Contact</a></li>
+        {%- for link in nav_links %}
+        {%- set active = not link.placeholder and (page_url == link.url or (link.url != home_url and page_url is starting_with(pat=link.url))) %}
+        <li><a href="{{ link.url }}"{% if active %} aria-current="page"{% endif %}>{{ link.name }}</a></li>
+        {%- endfor %}
       </ul>
     </nav>
   </header>

@@ -8,17 +8,19 @@
 - [X] Support dark theme
 - [X] Resume html template
 - [X] Proper CI deploy and check pipeline
-- [ ] Show project cards (how to handle project picture?)
-    - [ ] Order latest to oldest (date descending)
-    - [ ] Option to filter by tags
+- [x] Show project cards
+    - [x] Order latest to oldest (date descending)
+    - [x] Option to filter by tags
+- [x] Rework the navigation menu
 - [ ] Polish the project view page
     - [ ] TOC
     - [ ] Tags
     - [ ] GitHub repository link
 - [ ] Rework the color palette and dark/light themes
 - [ ] Home page
-    - [ ] Featured projects on home page
+    - [x] Featured projects on home page
     - [ ] Link GitHub
+    - [ ] Home page description
 - [ ] Resume page (maybe rework?)
     - [ ] Printable resume
     - [ ] Default on the non detailed view
@@ -30,6 +32,7 @@
     - [ ] Thingyverse
     - [ ] E-mail
     - [ ] Linkedin
+- [ ] How to handle project main picture?
 - [ ] About me page
 - [ ] Draft project articles handling
 - [ ] Archived projects handling (at the end)

@@ -1,137 +1,184 @@
+@import "vars";
+
+// links are shown in the bar only above this width (they need more room than $breakpoint gives)
+$nav-breakpoint: 50rem;
+// the small screens menu goes from 2 to 3 columns above this width
+$menu-three-columns: 28rem;
+
+// main navigation bar
+// small screens: the links are in a popover menu opened by the menu button (no JS needed,
+// the browser handles escape, clicking outside and keyboard focus)
+// large screens: the links are shown directly in the bar
+
+:root {
+  --header-height: 5.2rem;
+}
+
 header {
   position: sticky;
-  width: 100%;
   top: 0;
-  background-color: var(--bg-color);
   z-index: 100;
 
-  #top-bar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
 
-    padding: 1rem clamp(1rem, 3%, 3rem);
-    border-bottom: var(--border-width) solid var(--text-color);
-  }
+  height: var(--header-height);
+  padding: 0 clamp(1rem, 3%, 3rem);
+  border-bottom: var(--border-width) solid var(--text-color);
+  background-color: var(--bg-color);
 
   a {
     text-decoration: none;
   }
+}
 
-  #top-home {
-    display: flex;
-    align-items: center;
+#home-link {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
 
-    width: fit-content;
+  img {
+    width: 3rem;
+    border-radius: 50%;
+  }
 
-    img {
-      width: 3rem;
-      border-radius: 50%;
-    }
+  span {
+    font-size: 1.2rem;
+  }
+}
 
-    span {
-      margin-left: 1rem;
-      font-size: 1.2rem;
+#menu-button {
+  padding: 1rem 0.4rem;
+  border: none;
+  background: none;
+  cursor: pointer;
+
+  // hamburger icon, turns into a cross when the menu is open
+  span,
+  span::before,
+  span::after {
+    display: block;
+    width: 1.5rem;
+    height: var(--border-width);
+    background-color: var(--text-color);
+    transition: all var(--animation-speed) var(--animation-type);
+  }
+
+  span {
+    position: relative;
+  }
+
+  span::before,
+  span::after {
+    content: "";
+    position: absolute;
+  }
+
+  span::before {
+    top: -0.5rem;
+  }
+
+  span::after {
+    top: 0.5rem;
+  }
+}
+
+header:has(#menu:popover-open) #menu-button {
+  span {
+    background-color: transparent;
+  }
+
+  span::before {
+    top: 0;
+    transform: rotate(45deg);
+  }
+
+  span::after {
+    top: 0;
+    transform: rotate(-45deg);
+  }
+}
+
+#menu {
+  // dropdown below the bar (overrides the default centered popover)
+  position: fixed;
+  inset: var(--header-height) 0 auto 0;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: none;
+  border-bottom: var(--border-width) solid var(--text-color);
+  background-color: var(--bg-color);
+  color: var(--text-color);
+
+  // the column counts divide the number of links (6) so that rows are always full
+  ul {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    list-style: none;
+
+    @media (min-width: $menu-three-columns) {
+      grid-template-columns: repeat(3, 1fr);
     }
   }
 
-  #menu-icon {
-    cursor: pointer;
-    padding: 1rem .4rem;
+  a {
+    display: block;
+    padding: 1rem;
+    text-align: center;
+    white-space: nowrap;
 
-    #menu-btn {
-      display: none;
-    }
-
-    #navicon {
-      display: block;
-      width: 1.5rem;
-      height: var(--border-width);
-      background: var(--text-color);
-      position: relative;
-      transition: background var(--animation-speed) var(--animation-type);
-    }
-
-    #navicon::before,
-    #navicon::after {
-      display: block;
-      content: '';
-      width: 100%;
-      height: 100%;
-      background: var(--text-color);
-      position: absolute;
-      transition: all var(--animation-speed) var(--animation-type);
-    }
-
-    #navicon::before {
-      top: -0.5rem;
-    }
-
-    #navicon::after {
-      top: 0.5rem;
-    }
-
-    #menu-btn:checked~#navicon {
-      background: transparent;
-    }
-
-    #menu-btn:checked~#navicon::before,
-    #menu-btn:checked~#navicon::after {
-      top: 0;
-    }
-
-    #menu-btn:checked~#navicon::before {
-      transform: rotate(45deg);
-    }
-
-    #menu-btn:checked~#navicon::after {
-      transform: rotate(-45deg);
+    &:hover {
+      background-color: var(--bg-hover-color);
     }
   }
+}
 
-  #nav-unfold {
-    height: 0;
-    opacity: 0;
-    overflow-y: hidden;
-    transition: opacity var(--animation-speed) var(--animation-type);
+// current page
+#menu a[aria-current="page"] {
+  text-decoration: underline var(--border-width);
+  text-underline-offset: 0.4rem;
+}
+
+@media (min-width: $nav-breakpoint) {
+  #menu-button {
+    display: none;
   }
 
-  &:has(#menu-btn:checked) #nav-unfold {
-    height: auto;
-    opacity: 1;
-    border-bottom: var(--border-width) solid var(--text-color);
-  }
+  #menu {
+    // always visible, inline in the bar
+    display: block;
+    position: static;
+    width: auto;
+    // the last link's text lines up with the bar's edge
+    margin-right: -0.75rem;
+    border: none;
+    background: none;
+    // popovers scroll their content by default
+    overflow: visible;
 
-  nav {
-    width: 100%;
+    // menu left open while the window grew past the breakpoint: keep it where the links are
+    &:popover-open {
+      position: fixed;
+      inset: 0 clamp(1rem, 3%, 3rem) auto auto;
+      height: calc(var(--header-height) - var(--border-width));
+      align-content: center;
+    }
 
     ul {
       display: flex;
-      flex-wrap: wrap;
-      background-color: var(--text-color);
-      gap: var(--border-width);
-      list-style: none;
+      gap: 0.25rem;
+    }
 
-      li {
-        flex: 1 1 9rem;
-        background-color: var(--bg-color);
-
-        a {
-          display: block;
-          padding: 1rem 1rem;
-
-          text-align: center;
-          white-space: nowrap
-        }
-
-        a:hover {
-          background-color: var(--bg-hover-color);
-        }
-      }
+    // hover keeps the background highlight, the underline is only for the current page
+    a {
+      padding: 0.5rem 0.75rem;
     }
   }
 }
 
 h1, h2, h3, h4, h5, h6 {
-    scroll-margin-top: 5rem;
+  scroll-margin-top: calc(var(--header-height) + 0.5rem);
 }
