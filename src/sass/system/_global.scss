@@ -12,6 +12,11 @@ html {
 
   color-scheme: light dark;
 
+  // thin scrollbar in the page's colors (track: page background, discreet handle), blends in with the page
+  // (classic scrollbars only, overlay ones are drawn by the system)
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-color) var(--bg-color);
+
   // shared design values: reuse these instead of hardcoding new ones
 
   --font-family: system-ui, sans-serif;
@@ -40,27 +45,56 @@ html {
 
   --border-width: 3px;
   --border-width-thin: 2px;
+  // corners: tags, buttons and cards / code blocks (images stay square)
   --radius-round: 1rem;
-
-  // secondary information (dates, meta data)
-  --muted-opacity: 0.7;
+  --radius-small: 0.5rem;
 
   --animation-speed: .2s;
+  // small, quick feedback (tag hover)
+  --animation-speed-fast: .1s;
   --animation-type: ease-out;
 
-  // TODO colors (light and dark mode)
-  --bg-color: light-dark(white, black);
-  --bg-hover-color: light-dark(#e0e0e0, #2a2a2a);
-  --bg-light: light-dark(#95a5a6, #95a5a6);
-  --text-color: light-dark(black, white);
+  // colors, from the Material Design color palette (https://m2.material.io/design/color/the-color-system.html)
+  // palette: the raw colors, only used to define the semantic colors below
+  --grey-100: #F5F5F5;
+  --grey-400: #BDBDBD;
+  --grey-900: #212121;
+  --blue-300: #64B5F6;
+  --blue-700: #1976D2;
+  --blue-800: #1565C0;
+  --amber-a400: #FFC400;
+
+  // semantic colors: use these in the styles
+  // the dark theme swaps the light theme's background and text colors, the other neutrals are mixed from them,
+  // so both themes stay consistent (contrast: text 14.8:1, muted text 5.7:1 light and 7.9:1 dark)
+  --bg-color: light-dark(var(--grey-100), var(--grey-900));
+  --text-color: light-dark(var(--grey-900), var(--grey-100));
+  // secondary information (dates, meta data, labels)
+  --muted-text-color: color-mix(in srgb, var(--text-color) 70%, var(--bg-color));
+  --bg-hover-color: color-mix(in srgb, var(--text-color) 10%, var(--bg-color));
+  // discreet lines separating blocks of content (and quote bars)
+  --separator-color: color-mix(in srgb, var(--text-color) 25%, var(--bg-color));
+  // scrollbar handle, a bit more visible than the separators
+  --scrollbar-color: color-mix(in srgb, var(--text-color) 35%, var(--bg-color));
   // unavailable controls (disabled buttons): faded text color, but opaque
   --disabled-color: color-mix(in srgb, var(--text-color) 30%, var(--bg-color));
-  // discreet lines separating blocks of content
-  --separator-color: color-mix(in srgb, var(--text-color) 25%, var(--bg-color));
-  --accent-color: light-dark(#00bc4f, #00bc4f);
-  --yellow-color: light-dark(#f1c40f, #f1c40f);
-  // text on top of the accent and yellow colors
-  --on-color-text-color: black;
+
+  // the site stays black on white: colors only fill small elements (tags, toggles), and mark a few
+  // texts and icons (resume section titles, icons and link underlines)
+  // main color, blue: topic tags, toggles, resume section titles and icons
+  // fill: the same deep shade in both themes, with light text on it (contrast 5.3:1)
+  --primary-color: var(--blue-800);
+  --on-primary-text-color: var(--grey-100);
+  // as large text (24px or more, e.g. --font-size-2xl) and icons only, where 3:1 is enough: a brighter shade in light
+  // theme (contrast 4.2:1, a deeper one would look dull), a lighter tint in dark theme (7.3:1)
+  --primary-large-text-color: light-dark(var(--blue-700), var(--blue-300));
+  // second color, amber: tech tags, resume link underlines
+  // fill: the same in both themes, with dark text on it (contrast 10.1:1), never used as text (1.5:1 on light background)
+  --secondary-color: var(--amber-a400);
+  --on-secondary-text-color: var(--grey-900);
+  // greyed out fills (unselected tags while filtering, toggles off) and the text on them (contrast 8.6:1)
+  --inactive-color: var(--grey-400);
+  --on-inactive-text-color: var(--grey-900);
   // darkens the page behind full screen elements (same in both themes)
   --overlay-color: rgb(0 0 0 / 80%);
 }
@@ -80,6 +114,21 @@ img, picture, video, canvas, svg {
 
 [data-theme="dark"] {
   color-scheme: dark;
+}
+
+// in-page links (e.g. table of contents) glide to their target, except for visitors who asked for reduced motion
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+// view transitions (theme switch, image viewer, projects filter): quick, like the other animations
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: var(--animation-speed);
+  animation-timing-function: var(--animation-type);
 }
 
 body {

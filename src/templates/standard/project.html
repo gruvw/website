@@ -35,11 +35,11 @@
       {%- endif %}
       {%- if topics %}
       <dt>Topics</dt>
-      <dd class="tags">{% for name in topics %}{{<project.tag name={name} kind="topic" link={true} />}}{% endfor %}</dd>
+      <dd class="tags">{% for name in topics %}{{<project.tag name={name} kind="topic" />}}{% endfor %}</dd>
       {%- endif %}
       {%- if tech %}
       <dt>Tech</dt>
-      <dd class="tags">{% for name in tech %}{{<project.tag name={name} kind="tech" link={true} />}}{% endfor %}</dd>
+      <dd class="tags">{% for name in tech %}{{<project.tag name={name} kind="tech" />}}{% endfor %}</dd>
       {%- endif %}
     </dl>
 

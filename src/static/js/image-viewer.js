@@ -47,8 +47,6 @@ if (viewableImages.length > 0) {
   }
 
   function show(index) {
-    if (index < 0 || index >= viewableImages.length) return;
-
     zoomOut();
     currentIndex = index;
     const image = viewableImages[index];
@@ -58,18 +56,45 @@ if (viewableImages.length > 0) {
     nextButton.disabled = index === viewableImages.length - 1;
   }
 
+  // previous / next: cross-fade, a copy of the current image fades out on top of the new one fading in
+  // (same speed and easing as the other animations, see --animation-speed in _global.scss)
+  const rootStyle = getComputedStyle(document.documentElement);
+  const speed = rootStyle.getPropertyValue("--animation-speed").trim();
+  const fade = {
+    duration: speed.endsWith("ms") ? parseFloat(speed) : parseFloat(speed) * 1000,
+    easing: rootStyle.getPropertyValue("--animation-type").trim(),
+  };
+
+  function navigate(index) {
+    if (index < 0 || index >= viewableImages.length) return;
+
+    zoomOut();
+    const bounds = viewerImage.getBoundingClientRect();
+    const previousImage = viewerImage.cloneNode();
+    previousImage.classList.add("image-viewer-previous-image");
+    Object.assign(previousImage.style, {
+      left: bounds.left + "px", top: bounds.top + "px", width: bounds.width + "px", height: bounds.height + "px",
+    });
+    viewer.append(previousImage);
+    previousImage.animate([{ opacity: 1 }, { opacity: 0 }], fade).finished.then(() => previousImage.remove());
+
+    // (the images are already loaded in the page)
+    show(index);
+    viewerImage.animate([{ opacity: 0 }, { opacity: 1 }], fade);
+  }
+
   viewerImage.addEventListener("click", event => {
     viewer.classList.contains("zoomed") ? zoomOut() : zoomIn(event);
   });
 
-  previousButton.addEventListener("click", () => show(currentIndex - 1));
-  nextButton.addEventListener("click", () => show(currentIndex + 1));
+  previousButton.addEventListener("click", () => navigate(currentIndex - 1));
+  nextButton.addEventListener("click", () => navigate(currentIndex + 1));
 
   // on the document: a button that just got disabled loses the focus, the keys must keep working
   document.addEventListener("keydown", event => {
     if (!viewer.open) return;
-    if (event.key === "ArrowLeft") show(currentIndex - 1);
-    if (event.key === "ArrowRight") show(currentIndex + 1);
+    if (event.key === "ArrowLeft") navigate(currentIndex - 1);
+    if (event.key === "ArrowRight") navigate(currentIndex + 1);
   });
 
   // click outside the image (on the dialog itself)

@@ -18,12 +18,22 @@
   gap: var(--space-s);
 
   padding: var(--space-m);
-  // thin, lighter than the header/footer lines (same as framed images and image viewer buttons)
+  // thin, lighter than the header/footer lines (same as framed images and image viewer buttons),
+  // rounded like the tags and buttons
   border: var(--border-width-thin) solid var(--text-color);
-  transition: border-color var(--animation-speed) var(--animation-type);
+  border-radius: var(--radius-round);
 
-  &:has(.project-card-link:hover) {
-    border-color: var(--accent-color);
+  // hover (anywhere on the card, the link covers it: pointer cursor): only the title underlined like a link
+  // (only the title text, not the emoji and the space before the arrow), no background: the cards are too big for it
+  // on the whole card, tags included, so it doesn't flicker when the cursor moves between the tags
+  .project-card-title {
+    @include fading-underline;
+  }
+
+  @include hover {
+    .project-card-title {
+      text-decoration-color: currentColor;
+    }
   }
 
   .project-card-head {
@@ -37,7 +47,7 @@
   .project-card-link {
     text-decoration: none;
 
-    // above the card content (elements with opacity, like the date, would otherwise be painted on top of it)
+    // above the card content (positioned elements would otherwise be painted on top of it)
     &::after {
       content: "";
       position: absolute;
@@ -53,7 +63,7 @@
     flex-shrink: 0;
 
     font-size: var(--font-size-s);
-    opacity: var(--muted-opacity);
+    color: var(--muted-text-color);
   }
 
   // "Sep 2020", or "09/2020" on narrow cards
@@ -93,36 +103,52 @@
   gap: var(--space-s);
 }
 
+// the fill color comes from --tag-color (set by the kind, or greyed out while filtering, see projects.scss)
 .tag {
   padding: var(--space-2xs) var(--space-s);
   border: none;
   border-radius: var(--radius-round);
+  background-color: var(--tag-color);
 
   font-size: var(--font-size-xs);
-  color: var(--on-color-text-color);
-
-  transition: background-color var(--animation-speed) var(--animation-type);
-}
-
-.tag-tech {
-  background-color: var(--accent-color);
-}
-
-.tag-topic {
-  background-color: var(--yellow-color);
-}
-
-a.tag {
   text-decoration: none;
 
-  &:hover {
-    text-decoration: underline;
+  // fill and text change together (greyed out while filtering)
+  transition:
+    background-color var(--animation-speed) var(--animation-type),
+    color var(--animation-speed) var(--animation-type),
+    box-shadow var(--animation-speed-fast) var(--animation-type);
+
+  // hover: a halo in the tag's own color, apart from it (like the focus ring, which is in the text color)
+  @include hover {
+    box-shadow:
+      0 0 0 var(--space-2xs) var(--bg-color),
+      0 0 0 calc(var(--space-2xs) + var(--border-width-thin)) var(--tag-color);
+  }
+
+  // keyboard focus: discreet ring in the text color, apart from the chip so it shows whatever the chip's color
+  &:focus-visible {
+    outline: var(--border-width-thin) solid var(--text-color);
+    outline-offset: var(--space-2xs);
   }
 }
 
-// tag buttons stay clickable above the card link
-button.tag {
+.tag-topic {
+  --tag-color: var(--primary-color);
+  color: var(--on-primary-text-color);
+}
+
+.tag-tech {
+  --tag-color: var(--secondary-color);
+  color: var(--on-secondary-text-color);
+}
+
+// tags in cards (filter buttons or links to the filtered projects page) stay clickable above the card link
+.project-card .tag {
   position: relative;
   z-index: 2;
+}
+
+button.tag {
   cursor: pointer;
 }

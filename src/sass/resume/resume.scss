@@ -47,7 +47,7 @@ main {
       left: 0;
       right: 0;
       bottom: 0;
-      background-color: var(--bg-light);
+      background-color: var(--inactive-color);
       transition: var(--animation-speed) var(--animation-type);
       border-radius: var(--radius-round);
     }
@@ -65,7 +65,7 @@ main {
     }
 
     input:checked+.slider {
-      background-color: var(--accent-color);
+      background-color: var(--primary-color);
     }
 
     input:checked+.slider:before {
@@ -137,8 +137,18 @@ main {
       width: 12ch;
 
       margin-right: 1.2rem;
+      // large text (24px or more): needed for the brighter blue below
+      font-size: var(--font-size-2xl);
       font-weight: var(--font-weight-normal);
-      color: var(--yellow-color);
+      // section titles and icons in the main color group the content at a glance, links underlined in the
+      // second color (amber can't be text), the rest of the text stays neutral
+      color: var(--primary-large-text-color);
+    }
+
+    a {
+      text-decoration-color: var(--secondary-color);
+      text-decoration-thickness: var(--border-width-thin);
+      text-underline-offset: var(--space-2xs);
     }
 
     h5 {
@@ -152,10 +162,6 @@ main {
 
     div {
       width: 100%;
-    }
-
-    a {
-      color: var(--accent-color);
     }
 
     &>div {
@@ -210,13 +216,13 @@ main {
   q {
     display: block;
     padding-left: 0.5rem;
-    border-left: var(--border-width) solid var(--yellow-color);
+    border-left: var(--border-width) solid var(--separator-color);
     font-style: italic;
   }
 
   .prefix {
     padding-right: 0.6ch;
-    color: var(--bg-light)
+    color: var(--muted-text-color);
   }
 
   .edu::before {
@@ -250,7 +256,7 @@ main {
     vertical-align: text-top;
 
     content: "";
-    background-color: var(--text-color);
+    background-color: var(--primary-large-text-color);
     mask-size: cover;
     mask-repeat: no-repeat;
 

@@ -30,13 +30,19 @@ document.addEventListener("DOMContentLoaded", () => {
   update();
   button.hidden = false;
 
-  button.addEventListener("click", () => {
+  const switchTheme = () => {
     const theme = currentTheme() === THEME_VALUE_DARK ? THEME_VALUE_LIGHT : THEME_VALUE_DARK;
     THEME_OWNER.dataset[THEME_STORAGE_KEY] = theme;
     try {
       localStorage.setItem(THEME_STORAGE_KEY, theme);
     } catch {}
     update();
+  };
+
+  // the whole page cross-fades from one theme to the other (view transition), instant without support
+  button.addEventListener("click", () => {
+    if (document.startViewTransition) document.startViewTransition(switchTheme);
+    else switchTheme();
   });
 
   // system theme changed while no theme was chosen

@@ -27,14 +27,15 @@
     - [x] Home page description (intro text in `content/_index.md`)
     - [x] Check the content of the previous website's home page (https://gruvw.com/), I don't want a random image anymore so no need for that, and also I'm 24 now (born in 2002/06) so adapt my age automatically please.
     - [x] Not specific to the home page but where to put the theme switcher button? (kept in the footer, restyled as a button)
-- [ ] Rework the color palette and dark/light themes
-    - [ ] Use a standard color palette, colors from the material theme palette
-    - [ ] Define a clear palette for both light and dark mode
-    - [ ] Think about contrast ratios, especially regarding colored texts (like on the resume page)
-    - [ ] Remember to keep the design and look & feel simple, keep using black on white (light theme) for things like navigation etc etc; you can rework the resume's design (colors and texts sizes) but try to keep the current layout and features (reworking that will be done at a later stage).
-    - [ ] Important to keep the light and dark theme coherent and consistent
-    - [ ] Don't use full white background, even for light theme, because it's too aggressive on the eyes
-    - [ ] Fix light mode contrast (WCAG target 4.5:1 for text): accent `#00bc4f` on white is 2.5:1 (resume links), yellow `#f1c40f` on white is 1.7:1 (resume section titles, quote border), grey `#95a5a6` on white is 2.6:1 (resume prefixes)
+- [x] Rework the color palette and dark/light themes (Material greys swapped between themes, blue + amber, see `sass/system/_global.scss`)
+    - [x] Use a standard color palette, colors from the material theme palette
+    - [x] Define a palette for both light and dark mode
+    - [x] Think about contrast ratios, especially regarding colored texts (like on the resume page)
+    - [x] Remember to keep the design and look & feel simple, keep using black on white (light theme) for things like navigation etc etc; you can rework the resume's design (colors and texts sizes) but try to keep the current layout and features (reworking that will be done at a later stage).
+    - [x] Important to keep the light and dark theme coherent and consistent
+    - [x] Don't use full white background, even for light theme, because it's too aggressive on the eyes
+    - [x] Fix light mode contrast (WCAG target 4.5:1 for text): accent `#00bc4f` on white is 2.5:1 (resume links), yellow `#f1c40f` on white is 1.7:1 (resume section titles, quote border), grey `#95a5a6` on white is 2.6:1 (resume prefixes); this should be fixed by the new palette anyway.
+    - [x] Make sure the accessibily selected ring is visible on filled colored chips
 - [ ] Resume page (maybe rework?)
     - [ ] Printable resume
     - [ ] Rework UI
@@ -43,6 +44,7 @@
     - [ ] Compact view details only expand on hover: not usable on touch screens or with the keyboard
     - [ ] Use the shared design values (spacings, font sizes) in `resume.scss` instead of hardcoded ones
     - [ ] Laser gun project link points to the old website URL (`gruvw.com/2020/09/01/...`)
+    - [ ] Animate the Detailed / Compact toggle: the content morphs smoothly between both layouts (e.g. view transitions, like the projects filter)
 - [ ] Documents page
 - [x] Remove slides page
 - [ ] Find me page (contact/socials, stub at `content/find-me/`)
@@ -59,14 +61,21 @@
 - [ ] Light/Dark theme
 - [ ] Check and fix lighthouse score / https://pagespeed.web.dev/
 - [ ] SEO
-- [ ] Analytics
+- [ ] Analytics (goatcounter)
 - [ ] 404 page
+- [ ] Static favion (not svg)
 
 ## Notes
 
 - [x] "Source GitHub ↗" is not emphasized enough currently. Put it as a button under the tags list. (on the project page)
 - [x] The nav bar should be "Home" "Projects" "Resume" "Document" "About me" "Find me".
 - [x] Mention of the about me page should go at the end of the home page description, in the same paragraph and right after documents (same order as nav bar)
+- [x] Clicking on tags on the home page's featured project's card should go to filtered projects page directly instead of opening that project
+- [x] Maybe thinking the project card being square are clashing a bit with the rest which is mostly rounded (tags and outlined buttons). Not sure what to do. (cards rounded like the buttons, 1rem)
+- [x] Don't darken the project cards on hover, underlining the title along with the pointer cursor should be enough, because the cards are so big darkening it feels a bit too much. Also don't underline tags on hover because that feels weird, find other solutions for hover effect on tags. (tags: halo in their own color)
+- [x] Any other things that should be very slightly animated like the tag hovel halo? (hover fades, underline fades, mobile menu, image viewer, projects filter view transitions)
+- [x] The nav hover effect on targets aren't rounded but they should be.
+- [x] The nav hover effect on targets is now rounded which is good, however on narrow layout nav the hover effect probably shouldn't apply to the whole containing div because that's too large, have something comparable to the wide screen layouts hover effect rounded background size.
 
 ## Later
 

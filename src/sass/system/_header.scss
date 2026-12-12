@@ -22,6 +22,8 @@ body > header {
   position: sticky;
   top: 0;
   z-index: 100;
+  // its own layer during view transitions (projects filter), so the animated cards stay below it
+  view-transition-name: site-header;
 
   display: flex;
   justify-content: space-between;
@@ -117,24 +119,59 @@ body > header:has(#menu:popover-open) #menu-button {
   background-color: var(--bg-color);
   color: var(--text-color);
 
+  // fades in and slides down a little when opening (and back when closing): the open state is the end of the
+  // transition, @starting-style its beginning, display and overlay stay until the end of the closing (allow-discrete)
+  // browsers without @starting-style just show it
+  $open: var(--animation-speed) var(--animation-type);
+  $closed-offset: 0 calc(-1 * var(--space-s));
+  opacity: 0;
+  translate: $closed-offset;
+  transition: opacity $open, translate $open, display $open allow-discrete, overlay $open allow-discrete;
+
+  &:popover-open {
+    opacity: 1;
+    translate: none;
+  }
+
+  @starting-style {
+    &:popover-open {
+      opacity: 0;
+      translate: $closed-offset;
+    }
+  }
+
+  // no movement for visitors who asked for reduced motion, only the fade
+  @media (prefers-reduced-motion: reduce) {
+    transition: opacity $open, display $open allow-discrete, overlay $open allow-discrete;
+  }
+
   // the column counts divide the number of links (6) so that rows are always full
   ul {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     list-style: none;
+    text-align: center;
 
     @media (min-width: $menu-three-columns) {
       grid-template-columns: repeat(3, 1fr);
     }
   }
 
-  a {
-    display: block;
-    padding: var(--space-m);
-    text-align: center;
-    white-space: nowrap;
+  // the cell's padding plus the link's one give the same spacing as before,
+  // the link (and its hover background) only around its text, like in the wide screens bar
+  li {
+    padding: var(--space-s);
+  }
 
-    &:hover {
+  // hover background rounded and fading in like the buttons
+  a {
+    display: inline-block;
+    padding: var(--space-s);
+    border-radius: var(--radius-round);
+    white-space: nowrap;
+    transition: background-color var(--animation-speed) var(--animation-type);
+
+    @include hover {
       background-color: var(--bg-hover-color);
     }
   }
@@ -152,10 +189,13 @@ body > header:has(#menu:popover-open) #menu-button {
   }
 
   #menu {
-    // always visible, inline in the bar
+    // always visible, inline in the bar (no opening animation)
     display: block;
     position: static;
     width: auto;
+    opacity: 1;
+    translate: none;
+    transition: none;
     // the last link's text lines up with the bar's edge
     margin-right: calc(-1 * var(--space-s));
     border: none;
@@ -176,9 +216,8 @@ body > header:has(#menu:popover-open) #menu-button {
       gap: var(--space-xs);
     }
 
-    // hover keeps the background highlight, the underline is only for the current page
-    a {
-      padding: var(--space-s);
+    li {
+      padding: 0;
     }
   }
 }

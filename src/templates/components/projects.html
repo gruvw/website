@@ -1,13 +1,11 @@
-{# a project tag: a filter toggle button when interactive, a link to the projects page filtered by this tag when link #}
-{% component project.tag(name: string, kind: string, interactive: bool = false, link: bool = false) %}
+{# a project tag: a filter toggle button when interactive (projects page), otherwise a link to the projects page filtered by this tag #}
+{% component project.tag(name: string, kind: string, interactive: bool = false) %}
 {%- if interactive -%}
 <button type="button" class="tag tag-{{ kind }}" data-kind="{{ kind }}" data-tag="{{ name }}" aria-pressed="false">{{ name }}</button>
-{%- elif link -%}
+{%- else -%}
 {#- same URL format as the projects filter (see URL_PARAMS in js/projects-filter.js) #}
 {%- set param = "topics" if kind == "topic" else "tech" -%}
 <a class="tag tag-{{ kind }}" href="{{ get_url(path="@/projects/_index.md") }}?{{ param }}={{ name | urlencode_strict }}">{{ name }}</a>
-{%- else -%}
-<span class="tag tag-{{ kind }}">{{ name }}</span>
 {%- endif -%}
 {% endcomponent project.tag %}
 
@@ -21,7 +19,7 @@
     <h3>
       <a class="project-card-link" href="{{ page.extra.repository if external else page.permalink }}">
         {%- if page.extra?.emoji %}<span aria-hidden="true">{{ page.extra.emoji }}</span> {% endif -%}
-        {{ page.title }}
+        <span class="project-card-title">{{ page.title }}</span>
         {#- arrow only, no site logo: it would be repeated on many cards #}
         {%- if external %} {{<icon.external/>}}{% endif -%}
       </a>

@@ -10,6 +10,26 @@ const projectCards = document.querySelectorAll(".project-card");
 const archivedSection = document.getElementById("archived");
 const noMatch = document.getElementById("no-match");
 
+// animated changes (filter clicks, "+N more"): view transitions, the browser animates each named element (cards,
+// filter tags) from its old place to its new one, appearing and disappearing ones fade in and out (see projects.scss)
+// instant without view transitions support, for visitors who asked for reduced motion, and on page load and resize
+// the elements are named only during these animations: other view transitions (page changes, theme switch)
+// must not animate them on their own
+// also named: the elements that move because of the change, so they slide instead of cross-fading (navigation links
+// when the scrollbar appears or disappears, the archived title and the footer when the list gets longer or shorter)
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+function animate(change) {
+  if (!document.startViewTransition || reducedMotion.matches) return change();
+
+  const elements = [
+    ...projectCards,
+    ...document.querySelectorAll("#tag-filter .tag, .tag-more, #menu, #archived > h2, body > footer"),
+  ];
+  const setNames = named => elements.forEach((element, i) => element.style.viewTransitionName = named ? `filter-${i}` : "");
+  setNames(true);
+  document.startViewTransition(change).finished.finally(() => setNames(false));
+}
+
 function cardMatches(card) {
   return Object.entries(selectedTags).every(([kind, tags]) => {
     if (tags.size === 0) return true;
@@ -69,10 +89,10 @@ const tagRows = [...document.querySelectorAll("#tag-filter .tags")].map(row => {
   row.append(more);
 
   let expanded = false;
-  more.addEventListener("click", () => {
+  more.addEventListener("click", () => animate(() => {
     expanded = !expanded;
     layout();
-  });
+  }));
 
   const isLower = element => element.offsetTop > tags[0].offsetTop;
   function layout() {
@@ -117,13 +137,13 @@ new ResizeObserver(([entry]) => {
 
 // tags at the top and on the cards both toggle the filter
 tagButtons.forEach(button => {
-  button.addEventListener("click", () => {
+  button.addEventListener("click", () => animate(() => {
     const tags = selectedTags[button.dataset.kind];
     const tag = button.dataset.tag;
     tags.has(tag) ? tags.delete(tag) : tags.add(tag);
     writeUrl();
     updateFilter();
-  });
+  }));
 });
 
 readUrl();

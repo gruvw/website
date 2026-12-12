@@ -126,7 +126,7 @@ $separator: var(--border-width-thin) solid var(--separator-color);
   font-size: var(--font-size-s);
 
   dt {
-    opacity: var(--muted-opacity);
+    color: var(--muted-text-color);
   }
 }
 
@@ -139,8 +139,30 @@ $separator: var(--border-width-thin) solid var(--separator-color);
 
   summary {
     font-weight: var(--font-weight-medium);
-    opacity: var(--muted-opacity);
+    color: var(--muted-text-color);
     cursor: pointer;
+  }
+
+  // small screens: the contents open and close smoothly (browsers that can animate to a height: auto,
+  // others just snap), no animation for visitors who asked for reduced motion
+  details {
+    interpolate-size: allow-keywords;
+
+    &::details-content {
+      height: 0;
+      overflow: clip;
+      transition:
+        height var(--animation-speed) var(--animation-type),
+        content-visibility var(--animation-speed) allow-discrete;
+
+      @media (prefers-reduced-motion: reduce) {
+        transition: none;
+      }
+    }
+
+    &[open]::details-content {
+      height: auto;
+    }
   }
 
   ul {
@@ -158,10 +180,10 @@ $separator: var(--border-width-thin) solid var(--separator-color);
 
   a {
     font-weight: var(--font-weight-medium);
-    text-decoration: none;
+    @include fading-underline;
 
-    &:hover {
-      text-decoration: underline;
+    @include hover {
+      text-decoration-color: currentColor;
     }
   }
 
@@ -215,7 +237,7 @@ $separator: var(--border-width-thin) solid var(--separator-color);
 
   blockquote {
     padding-left: var(--space-m);
-    border-left: var(--border-width) solid var(--yellow-color);
+    border-left: var(--border-width) solid var(--separator-color);
   }
 
   :not(pre) > code {
@@ -232,7 +254,10 @@ $separator: var(--border-width-thin) solid var(--separator-color);
 /* code blocks */
 pre {
   padding: var(--space-s);
+  border-radius: var(--radius-small);
   overflow: auto;
+  // default scrollbar colors: the page's ones (inherited) don't fit the dark code background
+  scrollbar-color: auto;
   font-size: var(--font-size-s);
 
   mark {

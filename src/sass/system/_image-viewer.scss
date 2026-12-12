@@ -31,13 +31,23 @@ html:has(.image-viewer[open]) {
   background: none;
   color: var(--text-color);
   overflow: auto;
+  // default scrollbar colors (zoomed image): the page's ones (inherited) don't fit the dark backdrop
+  scrollbar-color: auto;
 
   @media (min-width: $breakpoint) {
     padding: var(--space-m) var(--viewer-buttons-space);
   }
 
+  // fades in when opening and out when closing (with its backdrop): the open state is the end of the transition,
+  // @starting-style its beginning, display and overlay stay until the end of the fade out (allow-discrete)
+  // browsers without @starting-style just open it without fading
+  $fade: var(--animation-speed) var(--animation-type);
+  opacity: 0;
+  transition: opacity $fade, display $fade allow-discrete, overlay $fade allow-discrete;
+
   &::backdrop {
-    background-color: var(--overlay-color);
+    background-color: transparent;
+    transition: background-color $fade, display $fade allow-discrete, overlay $fade allow-discrete;
   }
 
   // the dialog is focused when opened, no ring around the whole screen
@@ -47,6 +57,21 @@ html:has(.image-viewer[open]) {
 
   &[open] {
     display: flex;
+    opacity: 1;
+
+    &::backdrop {
+      background-color: var(--overlay-color);
+    }
+  }
+
+  @starting-style {
+    &[open] {
+      opacity: 0;
+
+      &::backdrop {
+        background-color: transparent;
+      }
+    }
   }
 
   img {
@@ -62,6 +87,16 @@ html:has(.image-viewer[open]) {
     max-width: none;
     max-height: none;
     cursor: zoom-out;
+  }
+
+  // copy of the previous image fading out while the next one fades in (placed by js/image-viewer.js),
+  // below the buttons
+  .image-viewer-previous-image {
+    position: fixed;
+    margin: 0;
+    max-width: none;
+    max-height: none;
+    pointer-events: none;
   }
 }
 
@@ -81,7 +116,7 @@ html:has(.image-viewer[open]) {
   cursor: pointer;
   transition: background-color var(--animation-speed) var(--animation-type);
 
-  &:hover:enabled {
+  @include hover(":enabled") {
     background-color: var(--bg-hover-color);
   }
 

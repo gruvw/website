@@ -1,3 +1,5 @@
+@import "vars";
+
 // rounded outline button, for links (<a class="button">) and buttons that stand out as actions
 .button {
   // text and icons spaced like normal text (icons align themselves, see .icon)
@@ -16,7 +18,7 @@
 
   transition: background-color var(--animation-speed) var(--animation-type);
 
-  &:hover {
+  @include hover {
     background-color: var(--bg-hover-color);
   }
 }

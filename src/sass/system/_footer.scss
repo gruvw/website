@@ -1,3 +1,5 @@
+@import "vars";
+
 // only the site footer: copyright and theme switcher, side by side (stacked when there is not enough room)
 body > footer {
   display: flex;
@@ -21,11 +23,14 @@ body > footer {
   margin-inline: calc(-1 * var(--space-s));
   padding: var(--space-xs) var(--space-s);
   border: none;
+  // hover background rounded and fading in like the buttons
+  border-radius: var(--radius-round);
   background: none;
   color: inherit;
   cursor: pointer;
+  transition: background-color var(--animation-speed) var(--animation-type);
 
-  &:hover {
+  @include hover {
     background-color: var(--bg-hover-color);
   }
 

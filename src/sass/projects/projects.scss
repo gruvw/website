@@ -1,12 +1,21 @@
+@import "../system/vars";
+
 h1 {
   margin-bottom: var(--space-m);
 }
 
+// label / tags rows (labels styled like the project page info labels)
 #tag-filter {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-s);
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: baseline;
+  gap: var(--space-s) var(--space-m);
   margin-bottom: var(--space-l);
+}
+
+.tag-filter-label {
+  font-size: var(--font-size-s);
+  color: var(--muted-text-color);
 }
 
 // "+N more" / "Show less" button at the end of a collapsed filter row (js/projects-filter.js):
@@ -22,15 +31,23 @@ h1 {
   color: var(--text-color);
   white-space: nowrap;
   cursor: pointer;
+  transition: background-color var(--animation-speed) var(--animation-type);
 
-  &:hover {
+  @include hover {
     background-color: var(--bg-hover-color);
+  }
+
+  // same keyboard focus ring as the tags next to it
+  &:focus-visible {
+    outline: var(--border-width-thin) solid var(--text-color);
+    outline-offset: var(--space-2xs);
   }
 }
 
 // while filtering, unselected tags are greyed out
 .filtering .tag[aria-pressed="false"] {
-  background-color: var(--bg-light);
+  --tag-color: var(--inactive-color);
+  color: var(--on-inactive-text-color);
 }
 
 #archived {
@@ -38,5 +55,67 @@ h1 {
 
   h2 {
     margin-bottom: var(--space-m);
+  }
+}
+
+/* animated filter changes: view transitions started by js/projects-filter.js (which also names the elements) */
+// every named element moves from its old place to its new one, cards that appear grow in and the ones that
+// disappear shrink out, filter tags slide in and out from the left ("+N more" / "Show less")
+
+// how small cards are when they start to appear (or end disappearing)
+$card-appear-scale: 0.96;
+$tag-appear-offset: calc(-1 * var(--space-s)) 0;
+
+.project-card {
+  view-transition-class: project-card;
+}
+
+#tag-filter .tag,
+.tag-more {
+  view-transition-class: filter-tag;
+}
+
+// only-child: the element has no counterpart before (appears) or after (disappears) the change
+::view-transition-new(*.project-card):only-child {
+  animation-name: card-in;
+}
+
+::view-transition-old(*.project-card):only-child {
+  animation-name: card-out;
+}
+
+::view-transition-new(*.filter-tag):only-child {
+  animation-name: filter-tag-in;
+}
+
+::view-transition-old(*.filter-tag):only-child {
+  animation-name: filter-tag-out;
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    scale: $card-appear-scale;
+  }
+}
+
+@keyframes card-out {
+  to {
+    opacity: 0;
+    scale: $card-appear-scale;
+  }
+}
+
+@keyframes filter-tag-in {
+  from {
+    opacity: 0;
+    translate: $tag-appear-offset;
+  }
+}
+
+@keyframes filter-tag-out {
+  to {
+    opacity: 0;
+    translate: $tag-appear-offset;
   }
 }

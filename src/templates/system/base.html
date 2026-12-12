@@ -75,7 +75,8 @@
     <p>© {{ now() | date(format="%Y") }} {{ config.extra.author }} (@{{ config.extra.github }}), All Rights Reserved.</p>
     {#- shown and labeled by js/theme-switcher.js (does nothing without JS) #}
     <button id="theme-switcher" type="button" hidden>
-      <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7"/><path d="M8 1a7 7 0 0 1 0 14z"/></svg>
+      {#- half filled circle, its outline (stroke 2) stays inside the 16x16 box, not cut at the edges #}
+      <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z"/></svg>
       <span>Switch theme</span>
     </button>
   </footer>

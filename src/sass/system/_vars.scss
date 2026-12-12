@@ -18,3 +18,21 @@ $card-compact-width: $card-min-width - 3rem;
 
 // maximum width of long texts (articles, home page intro), keeps lines readable
 $text-width: 45rem;
+
+// mixins
+
+// hover effects, only with a real pointer (mouse, trackpad): on touch screens a tap would leave them stuck
+// usage: @include hover { background-color: ...; }, or @include hover(":enabled") for &:hover:enabled
+@mixin hover($state: "") {
+  @media (hover: hover) {
+    &:hover#{$state} {
+      @content;
+    }
+  }
+}
+
+// underline that fades in on hover: always there but transparent, shown with `text-decoration-color: currentColor`
+@mixin fading-underline {
+  text-decoration: underline transparent;
+  transition: text-decoration-color var(--animation-speed) var(--animation-type);
+}
