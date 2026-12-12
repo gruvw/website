@@ -1,6 +1,7 @@
 <svg  viewBox="0 0 444 444" fill="none" xmlns="http://www.w3.org/2000/svg">
   <style>
-    :root { --light: #0d0d0d; --dark: #f2f2f2; }
+    /* the site's text colors (--grey-900 and --grey-300 in sass/system/_global.scss) */
+    :root { --light: #212121; --dark: #E0E0E0; }
 
     path { stroke: var(--light); }
     circle { fill: var(--light); }
@@ -11,8 +12,8 @@
     }
   </style>
 
-  <circle cx="368" cy="287" r="75" fill="#f2f2f2"/>
-  <circle cx="75" cy="369" r="75" fill="#f2f2f2"/>
-  <circle cx="150" cy="75" r="75" fill="#f2f2f2"/>
-  <path d="M370 287 75 368l74-292" stroke-width="50" stroke="#f2f2f2"/>
+  <circle cx="368" cy="287" r="75" fill="#E0E0E0"/>
+  <circle cx="75" cy="369" r="75" fill="#E0E0E0"/>
+  <circle cx="150" cy="75" r="75" fill="#E0E0E0"/>
+  <path d="M370 287 75 368l74-292" stroke-width="50" stroke="#E0E0E0"/>
 </svg>

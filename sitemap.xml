@@ -4,6 +4,15 @@
         <loc>https://beta.gruvw.com/</loc>
     </url>
     <url>
+        <loc>https://beta.gruvw.com/about/</loc>
+    </url>
+    <url>
+        <loc>https://beta.gruvw.com/documents/</loc>
+    </url>
+    <url>
+        <loc>https://beta.gruvw.com/find-me/</loc>
+    </url>
+    <url>
         <loc>https://beta.gruvw.com/projects/</loc>
     </url>
     <url>
@@ -17,6 +26,10 @@
     <url>
         <loc>https://beta.gruvw.com/projects/creating-a-python-package/</loc>
         <lastmod>2020-04-10</lastmod>
+    </url>
+    <url>
+        <loc>https://beta.gruvw.com/projects/custom-smart-watch-face/</loc>
+        <lastmod>2021-02-28</lastmod>
     </url>
     <url>
         <loc>https://beta.gruvw.com/projects/first-portfolio-website/</loc>
