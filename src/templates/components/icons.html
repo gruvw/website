@@ -9,6 +9,11 @@
 <svg class="icon icon-external" viewBox="0 0 16 16" role="img" aria-label="(external link)"><path d="M3 13 13 3M5 3h8v8"/></svg>
 {%- endcomponent icon.external %}
 
+{# chevron pointing down (decorative), e.g. open collapsible sections (rotated by the styles when closed) #}
+{% component icon.chevron() %}
+<svg class="icon icon-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6l5 5 5-5"/></svg>
+{%- endcomponent icon.chevron %}
+
 {# arrow to another page of the website (decorative, the link text says where it goes) #}
 {% component icon.arrow() %}
 <svg class="icon icon-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg>

@@ -37,7 +37,7 @@
 
   @include hover {
     .project-card-title {
-      text-decoration-color: var(--secondary-color);
+      text-decoration-color: var(--link-hover-color);
     }
   }
 

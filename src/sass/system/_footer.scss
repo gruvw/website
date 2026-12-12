@@ -28,7 +28,7 @@ body > footer {
   background: none;
   color: inherit;
   cursor: pointer;
-  transition: background-color var(--animation-speed) var(--animation-type);
+  transition: background-color var(--animation-speed-fast) var(--animation-type);
 
   @include hover {
     background-color: var(--bg-hover-color);

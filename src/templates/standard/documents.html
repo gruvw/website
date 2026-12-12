@@ -1,0 +1,48 @@
+{% extends "system/base.html" %}
+
+{#- documents page: the PDFs in static/docs, listed in the page's front matter (extra.sections), in collapsible sections
+   (open by default); a section lists documents (title, date and context) or groups of them (e.g. a semester)
+   the PDFs open in a new tab, the list stays open behind them #}
+
+{%- block style -%}
+<link rel="stylesheet" href="{{ get_url(path="documents/documents.css") }}">
+{%- endblock style -%}
+
+{% block content %}
+<article class="documents">
+  <h1>{{ page.title }}</h1>
+  {{ page.content | safe }}
+
+  {%- for section in page.extra.sections %}
+  <details class="documents-section" open>
+    <summary><h2>{{<icon.chevron/>}}{{ section.title }}</h2></summary>
+
+    {%- if section?.documents %}
+    <ul class="documents-columns">
+      {%- for document in section.documents %}
+      <li>
+        <a href="{{ get_url(path=document.file) }}" target="_blank">{{ document.title }}</a>
+        <p class="documents-meta"><time datetime="{{ document.date }}">{{ document.date | date(format="%b %Y") }}</time>, {{ document.context }}</p>
+      </li>
+      {%- endfor %}
+    </ul>
+    {%- endif %}
+
+    {%- if section?.groups %}
+    <div class="documents-columns">
+    {%- for group in section.groups %}
+    <section class="documents-group">
+      <h3>{{ group.title }}, <time datetime="{{ group.date }}">{{ group.date | date(format="%b %Y") }}</time></h3>
+      <ul>
+        {%- for document in group.documents %}
+        <li><a href="{{ get_url(path=document.file) }}" target="_blank">{{ document.title }}</a> <span class="documents-meta">{{ document.kind }}</span></li>
+        {%- endfor %}
+      </ul>
+    </section>
+    {%- endfor %}
+    </div>
+    {%- endif %}
+  </details>
+  {%- endfor %}
+</article>
+{% endblock content %}

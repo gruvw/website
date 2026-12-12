@@ -36,9 +36,11 @@
     - [x] Don't use full white background, even for light theme, because it's too aggressive on the eyes
     - [x] Fix light mode contrast (WCAG target 4.5:1 for text): accent `#00bc4f` on white is 2.5:1 (resume links), yellow `#f1c40f` on white is 1.7:1 (resume section titles, quote border), grey `#95a5a6` on white is 2.6:1 (resume prefixes); this should be fixed by the new palette anyway.
     - [x] Make sure the accessibily selected ring is visible on filled colored chips
-- [ ] Documents page
-    - [ ] Today I have my documents on a separate site (docs.gruvw.com) hosted on github at https://github.com/gruvw/documents, I want them on the regular site now, in the documents tab, the documents should live in the src/static/docs directory
-    - [ ] Like the previous website, I still want the two main collapsible sections (Projects and EPFL courses), however apart from that the style shouldn't be the same as the old site, the style should be the one from this new site; so think about it first how to show them properly
+- [x] Documents page
+    - [x] Today I have my documents on a separate site (docs.gruvw.com) hosted on github at https://github.com/gruvw/documents, I want them on the regular site now, in the documents tab, the documents should live in the src/static/docs directory
+    - [x] Like the previous website, I still want the two main collapsible sections (Projects and EPFL courses), however apart from that the style shouldn't be the same as the old site, the style should be the one from this new site; so think about it first how to show them properly
+- [x] Remove slides page
+- [x] Light/Dark theme
 - [ ] Resume page (maybe rework?)
     - [ ] Printable resume
     - [ ] Rework UI
@@ -49,27 +51,24 @@
     - [ ] Laser gun project link points to the old website URL (`gruvw.com/2020/09/01/...`)
     - [ ] Use the site's medium weight (500) instead of full bold (role titles like "Student Assistant" and the `<b>` in the compact intro)
     - [ ] Animate the Detailed / Compact toggle: the content morphs smoothly between both layouts (e.g. Web Animations FLIP, like the projects filter, not view transitions: they flashed white in Chromium)
-- [x] Remove slides page
+    - [ ] Find a way to integrate the yellow secondary color (currently mostly blue primary color used)
 - [ ] Find me page (contact/socials, stub at `content/find-me/`)
     - [ ] GitHub
     - [ ] Thingyverse
     - [ ] E-mail
     - [ ] Youtube
-    - [ ] Linkedin
-- [ ] How to handle project main picture?
+    - [ ] (Linkedin)
 - [ ] About me page
-- [ ] Draft project articles handling
-- [ ] Archived projects handling (at the end)
-- [ ] Blog posts vs projects posts
 - [ ] Search feature accross all pages of website
-- [ ] Light/Dark theme
-- [ ] Check and fix lighthouse score / https://pagespeed.web.dev/
 - [ ] SEO
 - [ ] Analytics (goatcounter)
 - [ ] 404 page
 - [ ] Static favion (not svg, not color theme dependant, might need to use a colored blue icon so it shows good on light and dark themed browser bars)
+- [ ] Check and fix lighthouse score https://pagespeed.web.dev/
 
 ## Notes
+
+- [ ] XXX
 
 ## Later
 

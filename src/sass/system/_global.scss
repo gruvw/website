@@ -66,8 +66,9 @@ html {
   --radius-round: 1rem;
   --radius-small: 0.5rem;
 
+  // changes explained by an animation (opening, closing, moving, cross-fading)
   --animation-speed: .2s;
-  // small, quick feedback (tag hover)
+  // hover feedback (backgrounds, underlines, halos): should feel instant
   --animation-speed-fast: .1s;
   --animation-type: ease-out;
 
@@ -81,6 +82,7 @@ html {
   --blue-700: #1976D2;
   --blue-800: #1565C0;
   --amber-a400: #FFC400;
+  --amber-a700: #FFAB00;
 
   // semantic colors: use these in the styles
   // the dark theme swaps the light theme's background and text colors, with a softer text (light text on a dark
@@ -109,10 +111,13 @@ html {
   // as large text (24px or more, e.g. --font-size-2xl) and icons only, where 3:1 is enough: a brighter shade in light
   // theme (contrast 4.2:1, a deeper one would look dull), a lighter tint in dark theme (7.3:1)
   --primary-large-text-color: light-dark(var(--blue-700), var(--blue-300));
-  // second color, amber: tech tags, resume link underlines
+  // second color, amber: tech tags, quote bars, resume link underlines, link underlines on hover
   // fill: the same in both themes, with dark text on it (contrast 10.1:1), never used as text (1.5:1 on light background)
   --secondary-color: var(--amber-a400);
   --on-secondary-text-color: var(--grey-900);
+  // underline of hovered links (content links, card titles, table of contents, documents): amber, a deeper shade in
+  // light theme so the thin line shows on the light background (blue was tried: too close to the black text)
+  --link-hover-color: light-dark(var(--amber-a700), var(--amber-a400));
   // greyed out fills (unselected tags while filtering, toggles off) and the text on them (contrast 8.6:1)
   --inactive-color: var(--grey-400);
   --on-inactive-text-color: var(--grey-900);
@@ -255,16 +260,15 @@ a {
 }
 
 // links in the content: their underline turns amber and a bit thicker on hover (fading), like the card titles and
-// the table of contents; the resume's links already have an amber underline, links without underline (buttons,
+// the table of contents; the resume's links keep their amber underline, links without underline (buttons,
 // tags, cards) don't change, navigation links (outside main) have their own hover
 main a {
   transition:
-    text-decoration-color var(--animation-speed) var(--animation-type),
-    text-decoration-thickness var(--animation-speed) var(--animation-type);
+    text-decoration-color var(--animation-speed-fast) var(--animation-type),
+    text-decoration-thickness var(--animation-speed-fast) var(--animation-type);
 
   @include hover {
-    text-decoration-color: var(--secondary-color);
-    text-decoration-thickness: var(--border-width-thin);
+    @include link-underline;
   }
 }
 

@@ -39,6 +39,9 @@ $text-width: 45rem;
   outline-offset: var(--space-2xs);
 }
 
+// how far the focus ring reaches outside its element: room to keep around elements in clipping containers
+$focus-ring-reach: calc(var(--border-width-thin) + var(--space-2xs));
+
 // quotes (articles' blockquotes, resume's quotes): amber bar on a subtle background, rounded on the other side
 @mixin quote {
   // as wide as their text (up to the full width)
@@ -49,10 +52,42 @@ $text-width: 45rem;
   background-color: var(--bg-subtle-color);
 }
 
+// the underline of a highlighted link: hovered links in the content, the resume's links (always)
+@mixin link-underline {
+  text-decoration-color: var(--link-hover-color);
+  text-decoration-thickness: var(--border-width-thin);
+}
+
 // underline that fades in on hover: always there but transparent, shown with
-// `text-decoration-color: var(--secondary-color)` (amber, like the hover of the links in the content)
+// `text-decoration-color: var(--link-hover-color)` (amber, like the hover of the links in the content)
 @mixin fading-underline {
   text-decoration: underline transparent;
   text-decoration-thickness: var(--border-width-thin);
-  transition: text-decoration-color var(--animation-speed) var(--animation-type);
+  transition: text-decoration-color var(--animation-speed-fast) var(--animation-type);
+}
+
+// collapsible <details> opening and closing smoothly (browsers that can animate to a height: auto, others just snap),
+// no animation for visitors who asked for reduced motion (table of contents, documents sections)
+// spacing inside the content is padding, never a margin at its top or bottom: such a margin goes through the animated
+// box (margin collapsing), it would jump at the end of the closing (or the start of the opening) instead of animating
+@mixin smooth-details {
+  interpolate-size: allow-keywords;
+
+  // the content is clipped while its height changes, with room around it for the focus rings of the elements at its
+  // edges: clip-path (painting only) instead of overflow: clip, whose overflow-clip-margin Chromium ignored here
+  &::details-content {
+    height: 0;
+    clip-path: inset(calc(-1 * #{$focus-ring-reach}));
+    transition:
+      height var(--animation-speed) var(--animation-type),
+      content-visibility var(--animation-speed) allow-discrete;
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none;
+    }
+  }
+
+  &[open]::details-content {
+    height: auto;
+  }
 }

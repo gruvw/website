@@ -156,34 +156,18 @@ $separator: var(--border-width-thin) solid var(--separator-color);
     cursor: pointer;
   }
 
-  // small screens: the contents open and close smoothly (browsers that can animate to a height: auto,
-  // others just snap), no animation for visitors who asked for reduced motion
+  // small screens: the contents open and close smoothly
   details {
-    interpolate-size: allow-keywords;
-
-    &::details-content {
-      height: 0;
-      overflow: clip;
-      transition:
-        height var(--animation-speed) var(--animation-type),
-        content-visibility var(--animation-speed) allow-discrete;
-
-      @media (prefers-reduced-motion: reduce) {
-        transition: none;
-      }
-    }
-
-    &[open]::details-content {
-      height: auto;
-    }
+    @include smooth-details;
   }
 
   ul {
     list-style: none;
   }
 
+  // padding (not margin): stays inside the animated content (see smooth-details)
   details > ul {
-    margin-top: var(--space-s);
+    padding-top: var(--space-s);
   }
 
   li + li,
@@ -196,7 +180,7 @@ $separator: var(--border-width-thin) solid var(--separator-color);
     @include fading-underline;
 
     @include hover {
-      text-decoration-color: var(--secondary-color);
+      text-decoration-color: var(--link-hover-color);
     }
   }
 

@@ -1,0 +1,110 @@
+@import "../system/vars";
+
+// documents page (templates/standard/documents.html): collapsible sections of links to PDFs, in columns using the
+// page's width (projects, semester groups), one column on small screens
+
+$column-min-width: 18rem;
+
+.documents {
+  h1 {
+    margin-bottom: var(--space-s);
+  }
+
+  > p {
+    max-width: $text-width;
+  }
+
+  ul {
+    list-style: none;
+  }
+
+  // the documents' titles: no underline until hovered (like the table of contents), a list of links on its own
+  a {
+    @include fading-underline;
+
+    @include hover {
+      text-decoration-color: var(--link-hover-color);
+    }
+  }
+}
+
+// a section: its title (with a chevron) opens and closes it, open by default
+.documents-section {
+  margin-top: var(--space-l);
+  @include smooth-details;
+
+  // after another section: its items (when open) already leave space below them (--space-m)
+  & + & {
+    margin-top: var(--space-m);
+  }
+
+  // a control (opens and closes the section), not a link: hover background like the other controls (theme switcher,
+  // navigation links), a pill around the chevron and the title, which stay aligned with the content (the padding only
+  // shows on hover)
+  summary {
+    width: fit-content;
+    margin: calc(-1 * var(--space-xs)) calc(-1 * var(--space-s));
+    padding: var(--space-xs) var(--space-s);
+    border-radius: var(--radius-round);
+    list-style: none;
+    cursor: pointer;
+    transition: background-color var(--animation-speed-fast) var(--animation-type);
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    @include hover {
+      background-color: var(--bg-hover-color);
+    }
+  }
+
+  // points down when open, right when closed
+  .icon-chevron {
+    margin-right: var(--space-s);
+    transition: rotate var(--animation-speed) var(--animation-type);
+  }
+
+  &:not([open]) .icon-chevron {
+    rotate: -90deg;
+  }
+}
+
+// the section's content (projects, semester groups) in as many columns as fit, packed top to bottom (no gaps below the
+// short items, same reading order in every section), an item never split between two columns
+.documents-columns {
+  // padding (not margin): stays inside the section's animated content (see smooth-details)
+  padding-top: var(--space-sm);
+  columns: $column-min-width;
+  column-gap: var(--space-l);
+
+  > * {
+    break-inside: avoid;
+    // the spacing between items (below each one, columns have no row gap)
+    padding-bottom: var(--space-m);
+  }
+}
+
+// secondary information (date, context, kind of document)
+.documents-meta {
+  font-size: var(--font-size-s);
+  color: var(--muted-text-color);
+}
+
+// the kind next to a title wraps as a whole ("Cheat sheet" never split on two lines)
+span.documents-meta {
+  white-space: nowrap;
+}
+
+// a group of documents sharing a date (a semester): small muted title, one line per document
+.documents-group {
+  h3 {
+    margin-bottom: var(--space-xs);
+    font-size: var(--font-size-s);
+    color: var(--muted-text-color);
+  }
+
+  li + li {
+    margin-top: var(--space-xs);
+  }
+}

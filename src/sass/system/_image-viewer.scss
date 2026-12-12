@@ -118,7 +118,7 @@ html:has(.image-viewer[open]) {
   background-color: var(--bg-color);
   color: var(--text-color);
   cursor: pointer;
-  transition: background-color var(--animation-speed) var(--animation-type);
+  transition: background-color var(--animation-speed-fast) var(--animation-type);
 
   @include hover(":enabled") {
     background-color: var(--bg-hover-color);

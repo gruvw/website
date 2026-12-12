@@ -145,10 +145,9 @@ main {
       color: var(--primary-large-text-color);
     }
 
+    // always highlighted, like the hovered links of the rest of the site
     a {
-      text-decoration-color: var(--secondary-color);
-      text-decoration-thickness: var(--border-width-thin);
-      text-underline-offset: var(--space-2xs);
+      @include link-underline;
     }
 
     h5 {
