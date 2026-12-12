@@ -1,9 +1,9 @@
 // full screen image viewer
 // images inside an element with the data-image-viewer attribute open full screen when clicked (images inside links keep their link)
-// click on the image to zoom in and out (scroll to move around), previous / next image with the arrow buttons or keys,
-// close with the button, escape or a click outside the image
+// click on the image to zoom in (two levels, the next click zooms back out, scroll to move around), previous / next
+// image with the arrow buttons or keys, close with the button, escape or a click outside the image
 // the dialog element handles escape, focus and keeps the rest of the page inert
-const VIEWER_ZOOM = 2; // zoomed size: the image's full resolution, at least this times its size fitted to the screen
+const VIEWER_ZOOMS = [2, 4]; // zoom levels: times the image's size fitted to the screen
 
 const viewableImages = [...document.querySelectorAll("[data-image-viewer] img:not(a img)")];
 
@@ -27,14 +27,21 @@ if (viewableImages.length > 0) {
   // no navigation for a single image
   previousButton.hidden = nextButton.hidden = viewableImages.length === 1;
 
-  function zoomIn(event) {
-    const fitted = viewerImage.getBoundingClientRect();
-    // the clicked point (relative to the image) stays under the pointer after zooming
-    const x = (event.clientX - fitted.left) / fitted.width;
-    const y = (event.clientY - fitted.top) / fitted.height;
+  let zoomLevel = 0; // 0: fitted to the screen, then the index in VIEWER_ZOOMS + 1
+  let fittedWidth = 0;
 
+  function zoomIn(event) {
+    const current = viewerImage.getBoundingClientRect();
+    if (zoomLevel === 0) fittedWidth = current.width;
+    // the clicked point (relative to the image) stays under the pointer after zooming
+    const x = (event.clientX - current.left) / current.width;
+    const y = (event.clientY - current.top) / current.height;
+
+    zoomLevel++;
     viewer.classList.add("zoomed");
-    viewerImage.style.width = Math.max(viewerImage.naturalWidth, fitted.width * VIEWER_ZOOM) + "px";
+    // the last level: the next click zooms out (cursor)
+    viewer.classList.toggle("zoomed-max", zoomLevel === VIEWER_ZOOMS.length);
+    viewerImage.style.width = fittedWidth * VIEWER_ZOOMS[zoomLevel - 1] + "px";
 
     const zoomed = viewerImage.getBoundingClientRect();
     viewer.scrollLeft += zoomed.left + x * zoomed.width - event.clientX;
@@ -42,7 +49,8 @@ if (viewableImages.length > 0) {
   }
 
   function zoomOut() {
-    viewer.classList.remove("zoomed");
+    zoomLevel = 0;
+    viewer.classList.remove("zoomed", "zoomed-max");
     viewerImage.style.width = "";
   }
 
@@ -57,13 +65,8 @@ if (viewableImages.length > 0) {
   }
 
   // previous / next: cross-fade, a copy of the current image fades out on top of the new one fading in
-  // (same speed and easing as the other animations, see --animation-speed in _global.scss)
-  const rootStyle = getComputedStyle(document.documentElement);
-  const speed = rootStyle.getPropertyValue("--animation-speed").trim();
-  const fade = {
-    duration: speed.endsWith("ms") ? parseFloat(speed) : parseFloat(speed) * 1000,
-    easing: rootStyle.getPropertyValue("--animation-type").trim(),
-  };
+  // (same speed and easing as the other animations, see animationTiming in base.js)
+  const fade = animationTiming();
 
   function navigate(index) {
     if (index < 0 || index >= viewableImages.length) return;
@@ -84,7 +87,7 @@ if (viewableImages.length > 0) {
   }
 
   viewerImage.addEventListener("click", event => {
-    viewer.classList.contains("zoomed") ? zoomOut() : zoomIn(event);
+    zoomLevel < VIEWER_ZOOMS.length ? zoomIn(event) : zoomOut();
   });
 
   previousButton.addEventListener("click", () => navigate(currentIndex - 1));

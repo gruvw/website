@@ -83,9 +83,13 @@ html:has(.image-viewer[open]) {
     cursor: zoom-in;
   }
 
+  // zoomed: the size is set by js/image-viewer.js, zooms further until the last level (zoomed-max) which zooms out
   &.zoomed img {
     max-width: none;
     max-height: none;
+  }
+
+  &.zoomed-max img {
     cursor: zoom-out;
   }
 
@@ -120,10 +124,9 @@ html:has(.image-viewer[open]) {
     background-color: var(--bg-hover-color);
   }
 
-  // keyboard focus: discreet ring in the button's own colors, still visible on top of the dark backdrop
+  // keyboard focus: the shared ring, light in both themes (on the darkened backdrop)
   &:focus-visible {
-    outline: var(--border-width-thin) solid var(--bg-color);
-    outline-offset: var(--space-2xs);
+    @include focus-ring(var(--on-overlay-color));
   }
 
   // opaque, so the image behind doesn't show through

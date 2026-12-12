@@ -1,3 +1,5 @@
+@import "vars";
+
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -5,6 +7,9 @@
 * {
   margin: 0;
   padding: 0;
+  // every scrolling area (page, code blocks, side column, ...) has the same thin scrollbar
+  // (scrollbar-width isn't inherited, unlike the scrollbar colors)
+  scrollbar-width: thin;
 }
 
 html {
@@ -12,9 +17,8 @@ html {
 
   color-scheme: light dark;
 
-  // thin scrollbar in the page's colors (track: page background, discreet handle), blends in with the page
-  // (classic scrollbars only, overlay ones are drawn by the system)
-  scrollbar-width: thin;
+  // scrollbars in the page's colors (track: page background, discreet handle), blend in with the page, inherited by
+  // the other scrolling areas (classic scrollbars only, overlay ones are drawn by the system)
   scrollbar-color: var(--scrollbar-color) var(--bg-color);
 
   // shared design values: reuse these instead of hardcoding new ones
@@ -43,8 +47,21 @@ html {
   // horizontal space between the screen edges and the content
   --page-gutter: clamp(var(--space-m), 3%, 3rem);
 
+  // with a mouse (desktops: classic scrollbars, drawn over the page's right margin, see below), the margin is always
+  // wider than the scrollbar (thin: about 11px in Chromium, 8px in Firefox) plus what reaches into it: the hover
+  // background (--space-s: footer theme button, nav links) and the focus ring around it (2px at a 2.2px offset), 13px
+  // in all, with a little room to spare
+  // (phones keep the compact margin, their scrollbars don't take space)
+  @media (pointer: fine) {
+    --page-gutter: clamp(var(--space-l), 3%, 3rem);
+  }
+
+  // quote bars
+  --border-width-thick: 5px;
   --border-width: 3px;
   --border-width-thin: 2px;
+  // discreet outlines (code blocks)
+  --border-width-hairline: 1px;
   // corners: tags, buttons and cards / code blocks (images stay square)
   --radius-round: 1rem;
   --radius-small: 0.5rem;
@@ -57,6 +74,7 @@ html {
   // colors, from the Material Design color palette (https://m2.material.io/design/color/the-color-system.html)
   // palette: the raw colors, only used to define the semantic colors below
   --grey-100: #F5F5F5;
+  --grey-300: #E0E0E0;
   --grey-400: #BDBDBD;
   --grey-900: #212121;
   --blue-300: #64B5F6;
@@ -65,13 +83,16 @@ html {
   --amber-a400: #FFC400;
 
   // semantic colors: use these in the styles
-  // the dark theme swaps the light theme's background and text colors, the other neutrals are mixed from them,
-  // so both themes stay consistent (contrast: text 14.8:1, muted text 5.7:1 light and 7.9:1 dark)
+  // the dark theme swaps the light theme's background and text colors, with a softer text (light text on a dark
+  // background looks brighter, Material's dark theme text), the other neutrals are mixed from them, so both themes
+  // stay consistent (contrast: text 14.8:1 light and 12.2:1 dark, muted text 5.7:1 light and 6.7:1 dark)
   --bg-color: light-dark(var(--grey-100), var(--grey-900));
-  --text-color: light-dark(var(--grey-900), var(--grey-100));
+  --text-color: light-dark(var(--grey-900), var(--grey-300));
   // secondary information (dates, meta data, labels)
   --muted-text-color: color-mix(in srgb, var(--text-color) 70%, var(--bg-color));
   --bg-hover-color: color-mix(in srgb, var(--text-color) 10%, var(--bg-color));
+  // blocks set apart from the text around them (quotes), lighter than the hover background
+  --bg-subtle-color: color-mix(in srgb, var(--text-color) 7%, var(--bg-color));
   // discreet lines separating blocks of content (and quote bars)
   --separator-color: color-mix(in srgb, var(--text-color) 25%, var(--bg-color));
   // scrollbar handle, a bit more visible than the separators
@@ -97,6 +118,8 @@ html {
   --on-inactive-text-color: var(--grey-900);
   // darkens the page behind full screen elements (same in both themes)
   --overlay-color: rgb(0 0 0 / 80%);
+  // light marks directly on that darkened backdrop (focus rings of the image viewer buttons)
+  --on-overlay-color: var(--grey-100);
 }
 
 [hidden] {
@@ -116,6 +139,42 @@ img, picture, video, canvas, svg {
   color-scheme: dark;
 }
 
+// the page background is on the root element itself (not on body): it's then always the canvas behind everything,
+// a background only on body is carried over to the canvas by the browser, which view transitions (theme switch)
+// don't always do: the canvas showed its default color (light, from the system's theme) for an instant
+html {
+  background-color: var(--bg-color);
+}
+
+// the page is always laid out at the window's full width, with or without a (classic) scrollbar: the scrollbar draws
+// over the right edge of the page's side margin (--page-gutter, wider than the thin scrollbar), like overlay
+// scrollbars, so nothing changes width when it appears or disappears (filtering projects, opening the image viewer, ...)
+// body: 100vw (includes the scrollbar, as long as the root doesn't reserve its space: no `overflow-y: scroll` or
+// `scrollbar-gutter` here), the part under the scrollbar is clipped (no horizontal scrolling)
+// rejected: reserving the scrollbar's space (empty strip without a scrollbar), keeping pages taller than their content
+// (scrolling into empty space), hiding the scrollbar
+html {
+  overflow-x: clip;
+}
+
+// style changes that don't animate (window resize, see js/base.js)
+.no-transitions *,
+.no-transitions *::before,
+.no-transitions *::after {
+  transition: none !important;
+}
+
+// keyboard focus, the same everywhere (image viewer buttons excepted: they sit on the dark backdrop)
+// the ring follows the element's corners: elements without their own (links, the home link) get rounded ones
+// while focused, at zero specificity (:where) so that elements with their own corners (buttons, tags) keep them
+:focus-visible {
+  @include focus-ring;
+}
+
+:where(:focus-visible) {
+  border-radius: var(--radius-small);
+}
+
 // in-page links (e.g. table of contents) glide to their target, except for visitors who asked for reduced motion
 @media (prefers-reduced-motion: no-preference) {
   html {
@@ -123,7 +182,8 @@ img, picture, video, canvas, svg {
   }
 }
 
-// view transitions (theme switch, image viewer, projects filter): quick, like the other animations
+// view transitions, only for whole page cross-fades (theme switch): quick, like the other animations
+// (parts of a page are animated with the Web Animations API instead, see js/projects-filter.js)
 ::view-transition-group(*),
 ::view-transition-old(*),
 ::view-transition-new(*) {
@@ -131,13 +191,21 @@ img, picture, video, canvas, svg {
   animation-timing-function: var(--animation-type);
 }
 
+// the old and new snapshots of an element cross-fade with normal blending: by default they're added together
+// (`plus-lighter`), and Chromium sometimes added them to what's behind too, flashing the animated elements white
+// for a frame in dark theme (invisible in light theme, adding to white stays white)
+::view-transition-old(*),
+::view-transition-new(*) {
+  mix-blend-mode: normal;
+}
+
 body {
   display: flex;
   flex-direction: column;
 
+  // the window's full width, under the scrollbar too (see html above)
+  width: 100vw;
   min-height: 100vh;
-
-  background-color: var(--bg-color);
 
   font-size: var(--font-size-m);
   font-family: var(--font-family);
@@ -147,6 +215,11 @@ body {
 
 input, button, textarea, select {
   font: inherit;
+}
+
+// controls' labels aren't selectable: clicking them quickly (double click) doesn't select their text
+button, .button, .tag {
+  user-select: none;
 }
 
 p, h1, h2, h3, h4, h5, h6 {
@@ -179,6 +252,20 @@ h3 {
 
 a {
   color: inherit;
+}
+
+// links in the content: their underline turns amber and a bit thicker on hover (fading), like the card titles and
+// the table of contents; the resume's links already have an amber underline, links without underline (buttons,
+// tags, cards) don't change, navigation links (outside main) have their own hover
+main a {
+  transition:
+    text-decoration-color var(--animation-speed) var(--animation-type),
+    text-decoration-thickness var(--animation-speed) var(--animation-type);
+
+  @include hover {
+    text-decoration-color: var(--secondary-color);
+    text-decoration-thickness: var(--border-width-thin);
+  }
 }
 
 main {

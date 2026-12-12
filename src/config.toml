@@ -22,7 +22,9 @@ render_emoji = true
 external_links_target_blank = true
 
 [markdown.highlighting]
-theme = "one-dark-pro"
+# one per site theme: the code blocks get light-dark() colors (made to follow the site's theme switch in project.scss)
+light_theme = "github-light"
+dark_theme = "github-dark"
 error_on_missing_language = true
 
 [link_checker]

@@ -213,10 +213,10 @@ main {
     }
   }
 
+  // same style as the articles' quotes
   q {
     display: block;
-    padding-left: 0.5rem;
-    border-left: var(--border-width) solid var(--separator-color);
+    @include quote;
     font-style: italic;
   }
 

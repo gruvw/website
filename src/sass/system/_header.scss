@@ -22,8 +22,6 @@ body > header {
   position: sticky;
   top: 0;
   z-index: 100;
-  // its own layer during view transitions (projects filter), so the animated cards stay below it
-  view-transition-name: site-header;
 
   display: flex;
   justify-content: space-between;

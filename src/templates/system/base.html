@@ -81,10 +81,11 @@
     </button>
   </footer>
 
+  {#- before the pages' scripts: they use its shared helpers #}
+  <script src="{{ get_url(path="js/base.js") }}"></script>
+
   {% block script %}
   {% endblock script %}
-
-  <script src="{{ get_url(path="js/base.js") }}"></script>
 </body>
 
 </html>

@@ -10,24 +10,72 @@ const projectCards = document.querySelectorAll(".project-card");
 const archivedSection = document.getElementById("archived");
 const noMatch = document.getElementById("no-match");
 
-// animated changes (filter clicks, "+N more"): view transitions, the browser animates each named element (cards,
-// filter tags) from its old place to its new one, appearing and disappearing ones fade in and out (see projects.scss)
-// instant without view transitions support, for visitors who asked for reduced motion, and on page load and resize
-// the elements are named only during these animations: other view transitions (page changes, theme switch)
-// must not animate them on their own
-// also named: the elements that move because of the change, so they slide instead of cross-fading (navigation links
-// when the scrollbar appears or disappears, the archived title and the footer when the list gets longer or shorter)
-const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-function animate(change) {
-  if (!document.startViewTransition || reducedMotion.matches) return change();
+// animated changes (filter clicks, "+N more"): the elements themselves are animated (Web Animations API): their place
+// is measured before and after the change, then each one moves from its old place to its new one ("FLIP")
+// cards that appear fade in and grow, the ones that disappear shrink and fade out (a copy stays at their old place
+// for the time of the animation), filter tags slide in and out from the left
+// also animated: the elements moved by the change (archived title and footer when the list gets longer or shorter),
+// nothing else moves (the scrollbar appearing or disappearing doesn't change the page's width, see _global.scss)
+// instant for visitors who asked for reduced motion, and on page load and resize
+// (view transitions were used before: in Chromium, their snapshots sometimes flashed white for a frame)
+const CARD_APPEAR = { opacity: 0, scale: 0.96 };
+const TAG_APPEAR = { opacity: 0, translate: "calc(-1 * var(--space-s)) 0" };
+const ANIMATION_ID = "filter";
 
-  const elements = [
-    ...projectCards,
-    ...document.querySelectorAll("#tag-filter .tag, .tag-more, #menu, #archived > h2, body > footer"),
-  ];
-  const setNames = named => elements.forEach((element, i) => element.style.viewTransitionName = named ? `filter-${i}` : "");
-  setNames(true);
-  document.startViewTransition(change).finished.finally(() => setNames(false));
+const animatedElements = () =>
+  [...projectCards, ...document.querySelectorAll("#tag-filter .tag, .tag-more, #archived > h2, body > footer")];
+const isShown = element => element.getClientRects().length > 0;
+
+// how an element looks when it starts to appear (or ends disappearing)
+function appearing(element) {
+  if (element.classList.contains("project-card")) return CARD_APPEAR;
+  if (element.matches("#tag-filter .tag, .tag-more")) return TAG_APPEAR;
+  return { opacity: 0 };
+}
+
+function animate(change) {
+  if (reducedMotion.matches) return change();
+
+  // where the shown elements are, including the running animations (a quick next click continues from there)
+  const elements = animatedElements();
+  const before = new Map(elements.filter(isShown).map(element => [element, element.getBoundingClientRect()]));
+  elements.forEach(element => element.getAnimations().filter(a => a.id === ANIMATION_ID).forEach(a => a.cancel()));
+
+  change();
+
+  const timing = { ...animationTiming(), id: ANIMATION_ID };
+  for (const element of elements) {
+    const old = before.get(element);
+    if (old && isShown(element)) {
+      const now = element.getBoundingClientRect();
+      const [x, y] = [old.left - now.left, old.top - now.top];
+      if (x || y) element.animate([{ translate: `${x}px ${y}px` }, { translate: "0 0" }], timing);
+    } else if (isShown(element)) {
+      element.animate([appearing(element), { opacity: 1, scale: 1, translate: "0 0" }], timing);
+    } else if (old) {
+      disappear(element, old, timing);
+    }
+  }
+}
+
+// a hidden element disappears through a copy at its old place (inert, removed at the end)
+// placed at the start of the page: drawn below the real cards and tags (stacked in page order), the elements that stay
+// cover the ones leaving (the header stays above everything)
+function disappear(element, place, timing) {
+  const copy = element.cloneNode(true);
+  copy.hidden = false;
+  copy.inert = true;
+  copy.setAttribute("aria-hidden", "true");
+  Object.assign(copy.style, {
+    position: "absolute",
+    left: place.left + window.scrollX + "px",
+    top: place.top + window.scrollY + "px",
+    width: place.width + "px",
+    height: place.height + "px",
+    margin: "0",
+  });
+  document.body.prepend(copy);
+  copy.animate([{ opacity: 1, scale: 1, translate: "0 0" }, appearing(element)], timing).finished.finally(() => copy.remove());
 }
 
 function cardMatches(card) {

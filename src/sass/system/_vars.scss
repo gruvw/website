@@ -31,8 +31,28 @@ $text-width: 45rem;
   }
 }
 
-// underline that fades in on hover: always there but transparent, shown with `text-decoration-color: currentColor`
+// keyboard focus ring, the same everywhere (see :focus-visible in _global.scss): discreet ring in the text color,
+// slightly apart from the element (follows its rounded corners)
+// $color: another color where the text color wouldn't show (e.g. light ring on the image viewer's dark backdrop)
+@mixin focus-ring($color: var(--text-color)) {
+  outline: var(--border-width-thin) solid $color;
+  outline-offset: var(--space-2xs);
+}
+
+// quotes (articles' blockquotes, resume's quotes): amber bar on a subtle background, rounded on the other side
+@mixin quote {
+  // as wide as their text (up to the full width)
+  width: fit-content;
+  padding: var(--space-s) var(--space-m);
+  border-left: var(--border-width-thick) solid var(--secondary-color);
+  border-radius: 0 var(--radius-small) var(--radius-small) 0;
+  background-color: var(--bg-subtle-color);
+}
+
+// underline that fades in on hover: always there but transparent, shown with
+// `text-decoration-color: var(--secondary-color)` (amber, like the hover of the links in the content)
 @mixin fading-underline {
   text-decoration: underline transparent;
+  text-decoration-thickness: var(--border-width-thin);
   transition: text-decoration-color var(--animation-speed) var(--animation-type);
 }

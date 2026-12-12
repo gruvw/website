@@ -1,3 +1,29 @@
+// shared helpers for the pages' scripts (loaded before them)
+
+// timing of the animations done in JS (Web Animations API): the same as the CSS ones (--animation-speed and
+// --animation-type in _global.scss)
+function animationTiming() {
+  const style = getComputedStyle(document.documentElement);
+  const speed = style.getPropertyValue("--animation-speed").trim();
+  return {
+    duration: speed.endsWith("ms") ? parseFloat(speed) : parseFloat(speed) * 1000,
+    easing: style.getPropertyValue("--animation-type").trim(),
+  };
+}
+
+// visitors who asked for reduced motion: no moving animations
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+// resizing the window never animates: transitions are for interactions, but styles changing at a breakpoint would run
+// them too (e.g. the navigation bar becoming the closed menu played the menu's closing fade)
+// the new styles are computed once without transitions (`no-transitions`, see _global.scss), before the browser
+// renders the new size
+window.addEventListener("resize", () => {
+  document.documentElement.classList.add("no-transitions");
+  document.body.offsetWidth; // computes the styles now
+  document.documentElement.classList.remove("no-transitions");
+});
+
 // external links in new tab (web pages only, not mailto: etc.)
 document.querySelectorAll("a[href]").forEach(link => {
   const url = new URL(link.href, window.location.href);

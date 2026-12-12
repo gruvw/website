@@ -36,6 +36,9 @@
     - [x] Don't use full white background, even for light theme, because it's too aggressive on the eyes
     - [x] Fix light mode contrast (WCAG target 4.5:1 for text): accent `#00bc4f` on white is 2.5:1 (resume links), yellow `#f1c40f` on white is 1.7:1 (resume section titles, quote border), grey `#95a5a6` on white is 2.6:1 (resume prefixes); this should be fixed by the new palette anyway.
     - [x] Make sure the accessibily selected ring is visible on filled colored chips
+- [ ] Documents page
+    - [ ] Today I have my documents on a separate site (docs.gruvw.com) hosted on github at https://github.com/gruvw/documents, I want them on the regular site now, in the documents tab, the documents should live in the src/static/docs directory
+    - [ ] Like the previous website, I still want the two main collapsible sections (Projects and EPFL courses), however apart from that the style shouldn't be the same as the old site, the style should be the one from this new site; so think about it first how to show them properly
 - [ ] Resume page (maybe rework?)
     - [ ] Printable resume
     - [ ] Rework UI
@@ -44,13 +47,14 @@
     - [ ] Compact view details only expand on hover: not usable on touch screens or with the keyboard
     - [ ] Use the shared design values (spacings, font sizes) in `resume.scss` instead of hardcoded ones
     - [ ] Laser gun project link points to the old website URL (`gruvw.com/2020/09/01/...`)
-    - [ ] Animate the Detailed / Compact toggle: the content morphs smoothly between both layouts (e.g. view transitions, like the projects filter)
-- [ ] Documents page
+    - [ ] Use the site's medium weight (500) instead of full bold (role titles like "Student Assistant" and the `<b>` in the compact intro)
+    - [ ] Animate the Detailed / Compact toggle: the content morphs smoothly between both layouts (e.g. Web Animations FLIP, like the projects filter, not view transitions: they flashed white in Chromium)
 - [x] Remove slides page
 - [ ] Find me page (contact/socials, stub at `content/find-me/`)
     - [ ] GitHub
     - [ ] Thingyverse
     - [ ] E-mail
+    - [ ] Youtube
     - [ ] Linkedin
 - [ ] How to handle project main picture?
 - [ ] About me page
@@ -63,19 +67,9 @@
 - [ ] SEO
 - [ ] Analytics (goatcounter)
 - [ ] 404 page
-- [ ] Static favion (not svg)
+- [ ] Static favion (not svg, not color theme dependant, might need to use a colored blue icon so it shows good on light and dark themed browser bars)
 
 ## Notes
-
-- [x] "Source GitHub ↗" is not emphasized enough currently. Put it as a button under the tags list. (on the project page)
-- [x] The nav bar should be "Home" "Projects" "Resume" "Document" "About me" "Find me".
-- [x] Mention of the about me page should go at the end of the home page description, in the same paragraph and right after documents (same order as nav bar)
-- [x] Clicking on tags on the home page's featured project's card should go to filtered projects page directly instead of opening that project
-- [x] Maybe thinking the project card being square are clashing a bit with the rest which is mostly rounded (tags and outlined buttons). Not sure what to do. (cards rounded like the buttons, 1rem)
-- [x] Don't darken the project cards on hover, underlining the title along with the pointer cursor should be enough, because the cards are so big darkening it feels a bit too much. Also don't underline tags on hover because that feels weird, find other solutions for hover effect on tags. (tags: halo in their own color)
-- [x] Any other things that should be very slightly animated like the tag hovel halo? (hover fades, underline fades, mobile menu, image viewer, projects filter view transitions)
-- [x] The nav hover effect on targets aren't rounded but they should be.
-- [x] The nav hover effect on targets is now rounded which is good, however on narrow layout nav the hover effect probably shouldn't apply to the whole containing div because that's too large, have something comparable to the wide screen layouts hover effect rounded background size.
 
 ## Later
 
