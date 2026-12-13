@@ -37,3 +37,9 @@
   fill: currentColor;
   stroke: none;
 }
+
+// logos drawn with lines (e.g. the email envelope), at the logos' size
+.icon-logo-line {
+  fill: none;
+  stroke: currentColor;
+}

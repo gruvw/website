@@ -18,6 +18,8 @@ $card-compact-width: $card-min-width - 3rem;
 
 // maximum width of long texts (articles, home page intro), keeps lines readable
 $text-width: 45rem;
+// lists laid out in as many columns as fit (documents, find me profiles): each column at least this wide
+$column-min-width: 18rem;
 
 // mixins
 

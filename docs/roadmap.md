@@ -41,6 +41,11 @@
     - [x] Like the previous website, I still want the two main collapsible sections (Projects and EPFL courses), however apart from that the style shouldn't be the same as the old site, the style should be the one from this new site; so think about it first how to show them properly
 - [x] Remove slides page
 - [x] Light/Dark theme
+- [x] Find me page (contact/socials, stub at `content/find-me/`)
+    - [x] GitHub
+    - [x] Thingyverse
+    - [x] E-mail
+    - [x] Youtube
 - [ ] Resume page (maybe rework?)
     - [ ] Printable resume (both on A4 and US pages should work)
     - [ ] Rework UI
@@ -51,12 +56,6 @@
     - [ ] Laser gun project link points to the old website URL (`gruvw.com/2020/09/01/...`)
     - [ ] Use the site's medium weight (500) instead of full bold (role titles like "Student Assistant" and the `<b>` in the compact intro)
     - [ ] Animate the Detailed / Compact toggle: the content morphs smoothly between both layouts (e.g. Web Animations FLIP, like the projects filter, not view transitions: they flashed white in Chromium)
-- [ ] Find me page (contact/socials, stub at `content/find-me/`)
-    - [ ] GitHub
-    - [ ] Thingyverse
-    - [ ] E-mail
-    - [ ] Youtube
-    - [ ] (Linkedin)
 - [ ] About me page
 - [ ] Search feature accross all pages of website
 - [ ] SEO

@@ -1,0 +1,36 @@
+{% extends "system/base.html" %}
+
+{#- find me page: the profiles listed in the page's front matter (extra.profiles), each a link with the site's logo
+   (when known, see icon.logo), its handle and a short description
+   url "email": the contact email from config.toml, its address as handle #}
+
+{%- block style -%}
+<link rel="stylesheet" href="{{ get_url(path="find-me/find-me.css") }}">
+{%- endblock style -%}
+
+{% block content %}
+<article class="find-me">
+  <h1>{{ page.title }}</h1>
+  {{ page.content | safe }}
+
+  <ul>
+    {%- for profile in page.extra.profiles %}
+    {%- if profile.url == "email" %}
+    {%- set url = "mailto:" ~ config.extra.email %}
+    {%- set handle = config.extra.email %}
+    {%- else %}
+    {%- set url = profile.url %}
+    {%- set handle = profile?.handle %}
+    {%- endif %}
+    <li>
+      {#- the link covers the whole profile (see find-me.scss), only the name is underlined (not the logo and handle) #}
+      <a href="{{ url }}">{{<icon.logo url={url}/>}}{{ profile.name }}
+        {%- if handle %}<span class="find-me-meta find-me-handle">{{ handle }}</span>{% endif %}</a>
+      {%- if profile?.description %}
+      <p class="find-me-meta">{{ profile.description }}</p>
+      {%- endif %}
+    </li>
+    {%- endfor %}
+  </ul>
+</article>
+{% endblock content %}
