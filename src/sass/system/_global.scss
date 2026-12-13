@@ -270,6 +270,12 @@ h1 {
   font-size: var(--font-size-3xl);
 }
 
+// a short muted line right under a page title (home page: "Also known as gruvw", 404 page: "Error 404")
+.tagline {
+  font-size: var(--font-size-l);
+  color: var(--muted-text-color);
+}
+
 h2 {
   font-size: var(--font-size-xl);
 }

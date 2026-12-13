@@ -41,3 +41,11 @@
   {% endif %}
 </article>
 {% endcomponent project.card %}
+
+{# the featured projects' cards (featured and not archived, newest first), e.g. the home page and the 404 page #}
+{% component project.featured() %}
+{%- set projects_section = get_section(path="projects/_index.md") %}
+<div class="project-grid">
+  {% for page in projects_section.pages %}{% if page.extra.featured and not page.extra.archived %}{{<project.card page={page} />}}{% endif %}{% endfor %}
+</div>
+{%- endcomponent project.featured %}

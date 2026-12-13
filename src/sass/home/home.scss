@@ -1,20 +1,7 @@
 @import "../system/vars";
 
-// home page: intro text (content/_index.md) and featured projects
-// small screens: stacked, large screens: intro on the left, featured projects on the right
-// (the intro grows up to its readable width first, the featured projects take the rest, at least one card wide)
-
-.home {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-xl);
-
-  @media (min-width: $wide-breakpoint) {
-    display: grid;
-    grid-template-columns: minmax(0, $text-width) minmax($card-min-width, 1fr);
-    align-items: start;
-  }
-}
+// home page: intro text (content/_index.md, its tagline: .tagline in _global.scss), the featured projects beside it
+// (layout: .with-featured, _featured.scss)
 
 .home-intro {
   display: flex;
@@ -22,15 +9,4 @@
   gap: var(--space-m);
 
   max-width: $text-width;
-}
-
-.home-tagline {
-  font-size: var(--font-size-l);
-  color: var(--muted-text-color);
-}
-
-.home-featured {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-m);
 }

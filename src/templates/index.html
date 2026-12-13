@@ -29,13 +29,13 @@
 {%- endblock head -%}
 
 {% block content %}
-{#- small screens: intro then featured projects, large screens: side by side (see home.scss) #}
-<div class="home">
+{#- small screens: intro then featured projects, large screens: side by side (see _featured.scss) #}
+<div class="with-featured">
 {#- intro text in content/_index.md #}
 <section class="home-intro">
   <header>
     <h1>{{ section.title }}</h1>
-    <p class="home-tagline">{{ section.extra.tagline }}</p>
+    <p class="tagline">{{ section.extra.tagline }}</p>
   </header>
 
   {{ section.content | safe }}
@@ -48,12 +48,9 @@
   </ul>
 </section>
 
-{% set projects_section = get_section(path="projects/_index.md") %}
-<section class="home-featured">
+<section class="featured-projects">
   <h2>Featured projects</h2>
-  <div class="project-grid">
-    {% for page in projects_section.pages %}{% if page.extra.featured and not page.extra.archived %}{{<project.card page={page} />}}{% endif %}{% endfor %}
-  </div>
+  {{<project.featured/>}}
   <a class="button" href="{{ get_url(path="@/projects/_index.md") }}">All projects {{<icon.arrow/>}}</a>
 </section>
 </div>

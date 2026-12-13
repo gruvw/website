@@ -1,0 +1,24 @@
+@import "vars";
+
+// a page's text with the featured projects beside it when there is enough room (home page, 404 page)
+// small screens: stacked, large screens: the text on the left, the featured projects on the right
+// (the text grows up to its readable width first, the featured projects take the rest, at least one card wide)
+
+.with-featured {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xl);
+
+  @media (min-width: $wide-breakpoint) {
+    display: grid;
+    grid-template-columns: minmax(0, $text-width) minmax($card-min-width, 1fr);
+    align-items: start;
+  }
+}
+
+// the featured projects' section: title, cards (project.featured component), and an optional button below
+.featured-projects {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+}
