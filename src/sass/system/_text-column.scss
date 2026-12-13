@@ -1,0 +1,11 @@
+@import "vars";
+
+// a column of text blocks one below the other, at a readable width (about page, 404 page's text)
+
+.text-column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+
+  max-width: $text-width;
+}

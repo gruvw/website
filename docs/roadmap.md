@@ -49,7 +49,7 @@
 - [x] Analytics (goatcounter)
 - [x] 404 page
 - [x] /gh redirect
-- [ ] SEO
+- [x] SEO (titles, descriptions, canonical, sitemap, robots.txt, link previews, structured data; left: the resume's two `h1`s, Search Console after the domain switch)
 - [ ] Resume page (maybe rework?)
     - [ ] Printable resume (both on A4 and US pages should work)
     - [ ] Rework UI
@@ -69,10 +69,6 @@
 ## Notes
 
 - [x] Name the folder EPFL instead of having EPFL/courses
-- [x] I though we didn't enable animations while resizing a window. That's not true everywhere? What do you think?
-- [x] Note what would I need to change at more than one place if it were to change today, things like my GitHub handle. Don't adapt them yet, just list them along with if it would be easy to make it only changed at a single place.
-- [x] in src/templates, what's the difference between system standard and standalone? should we merge any of those or re-structure the directory structure of anything in src/ ?
-- [ ] could your retrieve all my previously used profile pictures from the old site's github history (https://github.com/gruvw/portfolio), and name my profile picture with the year before in the assets/img? So like 2022-lucas_jung, 2019-lucas_jung etc (retrieve them both in min and full size if possible, 2 files per version/year)
 
 ## Later
 
