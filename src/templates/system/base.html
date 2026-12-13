@@ -34,6 +34,12 @@
   <script src="{{ get_url(path="js/theme-switcher.js") }}"></script>
   {#- the theme switcher does nothing without JS #}
   <noscript><style>#theme-switcher { display: none; }</style></noscript>
+
+  {#- GoatCounter analytics (https://www.goatcounter.com/help/start): async, doesn't delay the page, local visits
+      (zola serve) aren't counted, add #toggle-goatcounter to a page's URL to stop counting your own browser #}
+  {%- if config.extra?.goatcounter %}
+  <script data-goatcounter="{{ config.extra.goatcounter }}" async src="//gc.zgo.at/count.js"></script>
+  {%- endif %}
 </head>
 
 <body>

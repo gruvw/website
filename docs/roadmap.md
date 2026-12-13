@@ -46,6 +46,7 @@
     - [x] Thingyverse
     - [x] E-mail
     - [x] Youtube
+- [x] Analytics (goatcounter)
 - [ ] Resume page (maybe rework?)
     - [ ] Printable resume (both on A4 and US pages should work)
     - [ ] Rework UI
@@ -59,7 +60,6 @@
 - [ ] About me page
 - [ ] Search feature accross all pages of website
 - [ ] SEO
-- [ ] Analytics (goatcounter)
 - [ ] 404 page
 - [ ] Static favion (not svg, not color theme dependant, might need to use a colored blue icon so it shows good on light and dark themed browser bars)
 - [ ] Check and fix lighthouse score https://pagespeed.web.dev/
