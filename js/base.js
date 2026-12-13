@@ -16,12 +16,14 @@ const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 // resizing the window never animates: transitions are for interactions, but styles changing at a breakpoint would run
 // them too (e.g. the navigation bar becoming the closed menu played the menu's closing fade)
-// the new styles are computed once without transitions (`no-transitions`, see _global.scss), before the browser
-// renders the new size
+// no animations (`resizing`, see _global.scss) during the whole resize and a moment after it (changes made later by
+// scripts reacting to the new size, browsers computing the new styles before firing the event)
+// the class only changes at the start and the end of a resize (each change restyles the whole page)
+let resizeEnd = null;
 window.addEventListener("resize", () => {
-  document.documentElement.classList.add("no-transitions");
-  document.body.offsetWidth; // computes the styles now
-  document.documentElement.classList.remove("no-transitions");
+  document.documentElement.classList.add("resizing");
+  clearTimeout(resizeEnd);
+  resizeEnd = setTimeout(() => document.documentElement.classList.remove("resizing"), animationTiming().duration);
 });
 
 // external links in new tab (web pages only, not mailto: etc.)

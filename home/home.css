@@ -1,1 +1,1 @@
-.home{display:flex;flex-direction:column;gap:var(--space-xl)}@media (min-width: 64rem){.home{display:grid;grid-template-columns:minmax(0, 45rem) minmax(26rem, 1fr);align-items:start}}.home-intro{display:flex;flex-direction:column;gap:var(--space-m);max-width:45rem}.home-tagline{font-size:var(--font-size-l);color:var(--muted-text-color)}.home-featured{display:flex;flex-direction:column;gap:var(--space-m)}
+.home-intro{display:flex;flex-direction:column;gap:var(--space-m);max-width:45rem}
