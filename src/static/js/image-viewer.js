@@ -65,13 +65,15 @@ if (viewableImages.length > 0) {
   }
 
   // previous / next: cross-fade, a copy of the current image fades out on top of the new one fading in
-  // (same speed and easing as the other animations, see animationTiming in base.js)
+  // (same speed and easing as the other animations, see animationTiming in base.js), instant with reduced motion
   const fade = animationTiming();
 
   function navigate(index) {
     if (index < 0 || index >= viewableImages.length) return;
 
     zoomOut();
+    if (reducedMotion.matches) return show(index);
+
     const bounds = viewerImage.getBoundingClientRect();
     const previousImage = viewerImage.cloneNode();
     previousImage.classList.add("image-viewer-previous-image");

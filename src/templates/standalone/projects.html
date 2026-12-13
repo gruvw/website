@@ -51,6 +51,10 @@
 {% endif %}
 {% endblock content %}
 
-{% block script %}
-<script src="{{ get_url(path="js/projects-filter.js") }}"></script>
-{% endblock script %}
+{#- the filter (from the URL) is applied and the tag rows collapsed before the page is first shown, so nothing jumps:
+    run right after parsing (defer), browsers supporting blocking="render" wait for it before showing the page
+    without JS: the rows show all their tags (they stay on one line until the script lays them out, see projects.scss) #}
+{% block head %}
+<script src="{{ get_url(path="js/projects-filter.js") }}" defer blocking="render"></script>
+<noscript><style>#tag-filter .tags { flex-wrap: wrap; overflow: visible; }</style></noscript>
+{% endblock head %}

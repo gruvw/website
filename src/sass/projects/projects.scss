@@ -11,6 +11,18 @@ h1 {
   align-items: baseline;
   gap: var(--space-s) var(--space-m);
   margin-bottom: var(--space-l);
+
+  // one line until js/projects-filter.js lays the rows out (one line plus "+N more"): the page doesn't jump when it
+  // does, if the page shows before (without JS, they wrap: see projects.html)
+  .tags {
+    flex-wrap: nowrap;
+    overflow: hidden;
+  }
+
+  &.laid-out .tags {
+    flex-wrap: wrap;
+    overflow: visible;
+  }
 }
 
 .tag-filter-label {

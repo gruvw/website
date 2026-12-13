@@ -34,6 +34,11 @@ body > footer {
     background-color: var(--bg-hover-color);
   }
 
+  // the label says what clicking does: only the one for the other theme than the current one is shown (see below)
+  .theme-switcher-to-light {
+    display: none;
+  }
+
   // half filled circle
   svg {
     width: var(--font-size-m);
@@ -45,5 +50,29 @@ body > footer {
     circle {
       fill: none;
     }
+  }
+}
+
+// current theme dark (chosen: data-theme on the root, see js/theme-switcher.js, otherwise the system's): the label
+// offers the light theme (set by the styles, so it's right from the first paint and follows system changes)
+@mixin theme-switcher-dark-labels {
+  #theme-switcher {
+    .theme-switcher-to-dark {
+      display: none;
+    }
+
+    .theme-switcher-to-light {
+      display: inline;
+    }
+  }
+}
+
+:root[data-theme="dark"] {
+  @include theme-switcher-dark-labels;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    @include theme-switcher-dark-labels;
   }
 }

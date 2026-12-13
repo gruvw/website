@@ -129,6 +129,8 @@ function updateFilter() {
 // filter rows at the top: only the tags that fit on one line (the most used, see projects.html),
 // the others behind a "+N more" button, a row opens when one of its hidden tags gets selected
 // without JS: all the tags are shown
+// the rows stay on one line until laid out here (see projects.scss): wrapping again, to measure what fits
+document.getElementById("tag-filter").classList.add("laid-out");
 const tagRows = [...document.querySelectorAll("#tag-filter .tags")].map(row => {
   const tags = [...row.querySelectorAll("button.tag")];
   const more = document.createElement("button");

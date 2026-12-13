@@ -138,11 +138,6 @@ body > header:has(#menu:popover-open) #menu-button {
     }
   }
 
-  // no movement for visitors who asked for reduced motion, only the fade
-  @media (prefers-reduced-motion: reduce) {
-    transition: opacity $open, display $open allow-discrete, overlay $open allow-discrete;
-  }
-
   // the column counts divide the number of links (6) so that rows are always full
   ul {
     display: grid;

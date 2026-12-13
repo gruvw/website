@@ -52,6 +52,12 @@ $focus-ring-reach: calc(var(--border-width-thin) + var(--space-2xs));
   background-color: var(--bg-subtle-color);
 }
 
+// turns off every transition and animation (reduced motion, window resize: see _global.scss)
+@mixin no-animations {
+  transition: none !important;
+  animation: none !important;
+}
+
 // the underline of a highlighted link: hovered links in the content, the resume's links (always)
 @mixin link-underline {
   text-decoration-color: var(--link-hover-color);
@@ -66,25 +72,24 @@ $focus-ring-reach: calc(var(--border-width-thin) + var(--space-2xs));
   transition: text-decoration-color var(--animation-speed-fast) var(--animation-type);
 }
 
-// collapsible <details> opening and closing smoothly (browsers that can animate to a height: auto, others just snap),
-// no animation for visitors who asked for reduced motion (table of contents, documents sections)
+// collapsible <details> opening and closing smoothly (browsers that can animate to a height: auto, others just snap)
+// (table of contents, documents sections)
 // spacing inside the content is padding, never a margin at its top or bottom: such a margin goes through the animated
 // box (margin collapsing), it would jump at the end of the closing (or the start of the opening) instead of animating
 @mixin smooth-details {
   interpolate-size: allow-keywords;
 
   // the content is clipped while its height changes, with room around it for the focus rings of the elements at its
-  // edges: clip-path (painting only) instead of overflow: clip, whose overflow-clip-margin Chromium ignored here
+  // edges: the clip edge (padding box) is moved out by the padding, the negative margin keeps the content in place
+  // (overflow-clip-margin was ignored by Chromium here, clip-path doesn't remove the hidden content's scroll area)
   &::details-content {
     height: 0;
-    clip-path: inset(calc(-1 * #{$focus-ring-reach}));
+    overflow: clip;
+    padding: $focus-ring-reach;
+    margin: calc(-1 * #{$focus-ring-reach});
     transition:
       height var(--animation-speed) var(--animation-type),
       content-visibility var(--animation-speed) allow-discrete;
-
-    @media (prefers-reduced-motion: reduce) {
-      transition: none;
-    }
   }
 
   &[open]::details-content {

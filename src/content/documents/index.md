@@ -27,85 +27,85 @@ extra:
           documents:
             - title: Computer Security & Privacy
               kind: Cheat sheet
-              file: docs/courses/EPFL/2024_01-EPFL-BA5-CSP-Cheat_sheet.pdf
+              file: docs/EPFL/2024_01-EPFL-BA5-CSP-Cheat_sheet.pdf
             - title: Operating Systems
               kind: Cheat sheet
-              file: docs/courses/EPFL/2024_01-EPFL-BA5-IOS-Cheat_sheet.pdf
+              file: docs/EPFL/2024_01-EPFL-BA5-IOS-Cheat_sheet.pdf
             - title: Embedded Microprogrammed Systems
               kind: Essentials
-              file: docs/courses/EPFL/2024_01-EPFL-BA5-EMS-Essentials.pdf
+              file: docs/EPFL/2024_01-EPFL-BA5-EMS-Essentials.pdf
         - title: BA4
           date: 2023-06-01
           documents:
             - title: Machine Learning
               kind: Cheat sheet
-              file: docs/courses/EPFL/2023_06-EPFL-BA4-ML-Cheat_sheet.pdf
+              file: docs/EPFL/2023_06-EPFL-BA4-ML-Cheat_sheet.pdf
             - title: Probability & Statistics
               kind: Cheat sheet
-              file: docs/courses/EPFL/2023_06-EPFL-BA4-PS-Cheat_sheet.pdf
+              file: docs/EPFL/2023_06-EPFL-BA4-PS-Cheat_sheet.pdf
             - title: Theory of Computation
               kind: Cheat sheet
-              file: docs/courses/EPFL/2023_06-EPFL-BA4-TOC-Cheat_sheet.pdf
+              file: docs/EPFL/2023_06-EPFL-BA4-TOC-Cheat_sheet.pdf
         - title: BA3
           date: 2023-01-01
           documents:
             - title: Numerical Methods for Visual Computing & Machine Learning
               kind: Cheat sheet
-              file: docs/courses/EPFL/2023_01-EPFL-BA3-NM-Cheat_sheet.pdf
+              file: docs/EPFL/2023_01-EPFL-BA3-NM-Cheat_sheet.pdf
             - title: Computer Networks
               kind: Cheat sheet
-              file: docs/courses/EPFL/2023_01-EPFL-BA3-CN-Cheat_sheet.pdf
+              file: docs/EPFL/2023_01-EPFL-BA3-CN-Cheat_sheet.pdf
             - title: Computer Architecture 1
               kind: Cheat sheet
-              file: docs/courses/EPFL/2023_01-EPFL-BA3-CA1-Cheat_sheet.pdf
+              file: docs/EPFL/2023_01-EPFL-BA3-CA1-Cheat_sheet.pdf
             - title: Analysis 3
               kind: Cheat sheet
-              file: docs/courses/EPFL/2023_01-EPFL-BA3-A3-Cheat_sheet.pdf
+              file: docs/EPFL/2023_01-EPFL-BA3-A3-Cheat_sheet.pdf
             - title: Algorithms
               kind: Cheat sheet
-              file: docs/courses/EPFL/2023_01-EPFL-BA3-ALGO-Cheat_sheet.pdf
+              file: docs/EPFL/2023_01-EPFL-BA3-ALGO-Cheat_sheet.pdf
             - title: Electromagnetism
               kind: Cheat sheet
-              file: docs/courses/EPFL/2023_01-EPFL-BA3-PH-Cheat_sheet.pdf
+              file: docs/EPFL/2023_01-EPFL-BA3-PH-Cheat_sheet.pdf
         - title: BA2
           date: 2022-06-01
           documents:
             - title: Advanced Information, Computation & Communication 2
               kind: Cheat sheet
-              file: docs/courses/EPFL/2022_06-EPFL-BA2-AICC2-Cheat_sheet.pdf
+              file: docs/EPFL/2022_06-EPFL-BA2-AICC2-Cheat_sheet.pdf
             - title: Analysis 2
               kind: Cheat sheet
-              file: docs/courses/EPFL/2022_06-EPFL-BA2-A2-Cheat_sheet.pdf
+              file: docs/EPFL/2022_06-EPFL-BA2-A2-Cheat_sheet.pdf
             - title: Digital Systems Design
               kind: Cheat sheet
-              file: docs/courses/EPFL/2022_06-EPFL-BA2-DSD-Cheat_sheet.pdf
+              file: docs/EPFL/2022_06-EPFL-BA2-DSD-Cheat_sheet.pdf
         - title: BA1
           date: 2022-01-01
           documents:
             - title: Analysis 1
               kind: Course notes
-              file: docs/courses/EPFL/2022_01-EPFL-BA1-A1-Course.pdf
+              file: docs/EPFL/2022_01-EPFL-BA1-A1-Course.pdf
         - title: CMS
           date: 2021-06-01
           documents:
             - title: Linear Algebra
               kind: Cheat sheet
-              file: docs/courses/EPFL/2021_06-EPFL-CMS-AL-Cheat_sheet.pdf
+              file: docs/EPFL/2021_06-EPFL-CMS-AL-Cheat_sheet.pdf
             - title: Analysis 1
               kind: Cheat sheet
-              file: docs/courses/EPFL/2021_06-EPFL-CMS-A1-Cheat_sheet.pdf
+              file: docs/EPFL/2021_06-EPFL-CMS-A1-Cheat_sheet.pdf
             - title: Analysis 2
               kind: Cheat sheet
-              file: docs/courses/EPFL/2021_06-EPFL-CMS-A2-Cheat_sheet.pdf
+              file: docs/EPFL/2021_06-EPFL-CMS-A2-Cheat_sheet.pdf
             - title: Computer Science
               kind: Cheat sheet
-              file: docs/courses/EPFL/2021_06-EPFL-CMS-ICS-Cheat_sheet.pdf
+              file: docs/EPFL/2021_06-EPFL-CMS-ICS-Cheat_sheet.pdf
             - title: Physics
               kind: Cheat sheet
-              file: docs/courses/EPFL/2021_06-EPFL-CMS-PH-Cheat_sheet.pdf
+              file: docs/EPFL/2021_06-EPFL-CMS-PH-Cheat_sheet.pdf
             - title: Geometric Calculus
               kind: Cheat sheet
-              file: docs/courses/EPFL/2021_06-EPFL-CMS-GA-Cheat_sheet.pdf
+              file: docs/EPFL/2021_06-EPFL-CMS-GA-Cheat_sheet.pdf
 ---
 
 Reports from my projects, along with some of the cheat sheets and lecture notes I made for my EPFL courses.

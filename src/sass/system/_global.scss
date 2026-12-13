@@ -136,6 +136,12 @@ img, picture, video, canvas, svg {
   max-width: 100%;
 }
 
+// images with width and height attributes: they only give the proportions, to reserve the image's place before it
+// loads (the content below doesn't jump), the size comes from the styles
+img {
+  height: auto;
+}
+
 [data-theme="light"] {
   color-scheme: light;
 }
@@ -162,11 +168,28 @@ html {
   overflow-x: clip;
 }
 
-// style changes that don't animate (window resize, see js/base.js)
-.no-transitions *,
-.no-transitions *::before,
-.no-transitions *::after {
-  transition: none !important;
+// no animations at all (CSS ones here, the JS ones check `reducedMotion` in js/base.js):
+// - for visitors who asked for reduced motion: not even fades, everything changes instantly
+// - while the window is resized (`resizing` class, see js/base.js): styles changing at a breakpoint apply instantly
+// (::details-content in its own rule: a browser without it would drop the whole selector list)
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after, ::backdrop {
+    @include no-animations;
+  }
+
+  ::details-content {
+    @include no-animations;
+  }
+}
+
+.resizing {
+  *, *::before, *::after, ::backdrop {
+    @include no-animations;
+  }
+
+  ::details-content {
+    @include no-animations;
+  }
 }
 
 // keyboard focus, the same everywhere (image viewer buttons excepted: they sit on the dark backdrop)

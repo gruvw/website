@@ -74,11 +74,20 @@ $side-gap: var(--space-s);
     top: calc(var(--header-height) + var(--space-l));
     max-height: calc(100vh - var(--header-height) - 2 * var(--space-l));
     overflow-y: auto;
+    // a scrolling element clips its content: room for the focus rings of the links, tags and button at its edges
+    // (and for the table of contents' own ring room, see smooth-details), its content stays aligned with the image
+    // (the bottom room is set with the other paddings below)
+    padding-inline: $focus-ring-reach;
+    margin-inline: calc(-1 * #{$focus-ring-reach});
   }
 
-  // the table of contents always stays open (browsers without ::details-content keep it collapsible)
+  // the table of contents always stays open (browsers without ::details-content keep it collapsible), even when it
+  // was closed on a small screen before the window got wider (its content would stay at height 0, with no way to
+  // open it again)
   @supports selector(::details-content) {
-    .project-toc details::details-content {
+    // more specific than the opening animation's height (smooth-details, below)
+    .project-side .project-toc details::details-content {
+      height: auto;
       content-visibility: visible;
     }
 
@@ -123,7 +132,8 @@ $separator: var(--border-width-thin) solid var(--separator-color);
   margin-bottom: var(--space-s);
 
   @media (min-width: $wide-breakpoint) {
-    padding-block: 0;
+    // room for the focus rings at the bottom of the scrolling column (see above)
+    padding-block: 0 $focus-ring-reach;
     border-block: none;
     margin-bottom: 0;
   }
@@ -247,10 +257,6 @@ $separator: var(--border-width-thin) solid var(--separator-color);
     padding: 0 var(--space-xs);
     background-color: var(--bg-hover-color);
     font-size: var(--font-size-s);
-  }
-
-  img {
-    height: auto;
   }
 }
 

@@ -42,7 +42,7 @@
 - [x] Remove slides page
 - [x] Light/Dark theme
 - [ ] Resume page (maybe rework?)
-    - [ ] Printable resume
+    - [ ] Printable resume (both on A4 and US pages should work)
     - [ ] Rework UI
     - [ ] Default on the non detailed view
     - [ ] Make a system where its easier for me to edit instead of changing the html with all the tags
@@ -51,7 +51,6 @@
     - [ ] Laser gun project link points to the old website URL (`gruvw.com/2020/09/01/...`)
     - [ ] Use the site's medium weight (500) instead of full bold (role titles like "Student Assistant" and the `<b>` in the compact intro)
     - [ ] Animate the Detailed / Compact toggle: the content morphs smoothly between both layouts (e.g. Web Animations FLIP, like the projects filter, not view transitions: they flashed white in Chromium)
-    - [ ] Find a way to integrate the yellow secondary color (currently mostly blue primary color used)
 - [ ] Find me page (contact/socials, stub at `content/find-me/`)
     - [ ] GitHub
     - [ ] Thingyverse
@@ -68,9 +67,11 @@
 
 ## Notes
 
-- [ ] XXX
+- [x] Name the folder EPFL instead of having EPFL/courses
+- [x] I though we didn't enable animations while resizing a window. That's not true everywhere? What do you think?
 
 ## Later
 
 - [ ] Publish: move old website to `old.gruvw.com` and move this from `beta.gruvw.com` to `gruvw.com`
 - [ ] Maybe a blog page where I could share thoughts that aren't projects (like prepping, opnions on things, or advice etc)
+- [ ] Layout shifts in articles: images and galleries have no size until they load (an image component reading the size at build time, `get_image_metadata`, the missing dimension computed from the given one; needs each image's full path from `content/` since components don't see the page; galleries could then lay out right away)

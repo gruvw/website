@@ -32,6 +32,8 @@
   {% block head %}{% endblock head %}
 
   <script src="{{ get_url(path="js/theme-switcher.js") }}"></script>
+  {#- the theme switcher does nothing without JS #}
+  <noscript><style>#theme-switcher { display: none; }</style></noscript>
 </head>
 
 <body>
@@ -73,11 +75,13 @@
 
   <footer>
     <p>© {{ now() | date(format="%Y") }} {{ config.extra.author }} (@{{ config.extra.github }}), All Rights Reserved.</p>
-    {#- shown and labeled by js/theme-switcher.js (does nothing without JS) #}
-    <button id="theme-switcher" type="button" hidden>
+    {#- js/theme-switcher.js (hidden without JS, see the <noscript> above), there from the start so the footer doesn't
+        change once the page is shown, the label for the current theme is shown by the styles (see _footer.scss) #}
+    <button id="theme-switcher" type="button">
       {#- half filled circle, its outline (stroke 2) stays inside the 16x16 box, not cut at the edges #}
       <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z"/></svg>
-      <span>Switch theme</span>
+      <span class="theme-switcher-to-dark">Switch to dark theme</span>
+      <span class="theme-switcher-to-light">Switch to light theme</span>
     </button>
   </footer>
 

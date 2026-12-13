@@ -18,17 +18,9 @@ function currentTheme() {
     ?? (window.matchMedia("(prefers-color-scheme: dark)").matches ? THEME_VALUE_DARK : THEME_VALUE_LIGHT);
 }
 
+// the button (shown from the start, its label set by the styles, see _footer.scss) switches the theme
 document.addEventListener("DOMContentLoaded", () => {
   const button = document.getElementById("theme-switcher");
-  const label = button.querySelector("span");
-
-  // the label says what clicking does
-  const update = () => {
-    const other = currentTheme() === THEME_VALUE_DARK ? THEME_VALUE_LIGHT : THEME_VALUE_DARK;
-    label.textContent = `Switch to ${other} theme`;
-  };
-  update();
-  button.hidden = false;
 
   const switchTheme = () => {
     const theme = currentTheme() === THEME_VALUE_DARK ? THEME_VALUE_LIGHT : THEME_VALUE_DARK;
@@ -36,15 +28,12 @@ document.addEventListener("DOMContentLoaded", () => {
     try {
       localStorage.setItem(THEME_STORAGE_KEY, theme);
     } catch {}
-    update();
   };
 
-  // the whole page cross-fades from one theme to the other (view transition), instant without support
+  // the whole page cross-fades from one theme to the other (view transition), instant without support or with reduced
+  // motion (reducedMotion: js/base.js, loaded by the time of a click)
   button.addEventListener("click", () => {
-    if (document.startViewTransition) document.startViewTransition(switchTheme);
+    if (document.startViewTransition && !reducedMotion.matches) document.startViewTransition(switchTheme);
     else switchTheme();
   });
-
-  // system theme changed while no theme was chosen
-  window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", update);
 });
