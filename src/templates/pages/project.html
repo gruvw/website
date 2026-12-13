@@ -1,8 +1,42 @@
-{% extends "system/base.html" %}
+{% extends "base.html" %}
 
 {%- block style -%}
 <link rel="stylesheet" href="{{ get_url(path="projects/project.css") }}">
 {%- endblock style -%}
+
+{#- for search engines and link previews: a project page is an article by me, with its dates (schema.org structured
+    data: title, description, dates, author, main image) #}
+{%- block og_type %}article{% endblock og_type -%}
+
+{%- block head -%}
+<meta property="article:published_time" content="{{ page.date }}">
+{%- if page.updated %}
+<meta property="article:modified_time" content="{{ page.updated }}">
+{%- endif %}
+{%- set_global main_image = "" %}
+{%- for asset in page.assets %}{% if "/images/main." in asset %}{% set_global main_image = get_url(path=asset) %}{% endif %}{% endfor %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": {{ page.title | json_encode | safe }},
+  "description": {{ page.description | json_encode | safe }},
+  "url": {{ page.permalink | json_encode | safe }},
+  "datePublished": "{{ page.date }}",
+  {%- if page.updated %}
+  "dateModified": "{{ page.updated }}",
+  {%- endif %}
+  {%- if main_image %}
+  "image": {{ main_image | json_encode | safe }},
+  {%- endif %}
+  "author": {
+    "@type": "Person",
+    "name": {{ config.extra.author | json_encode | safe }},
+    "url": {{ get_url(path="/", trailing_slash=true) | json_encode | safe }}
+  }
+}
+</script>
+{%- endblock head -%}
 
 {% block content %}
 {%- set tech = page.extra?.tech or [] -%}

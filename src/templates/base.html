@@ -19,12 +19,19 @@
   <meta name="description" content="{{ description }}">
   <link rel="canonical" href="{{ url }}">
 
-  {#- link previews when shared #}
-  <meta property="og:type" content="website">
+  {#- link previews when shared (Open Graph, also read by X/Twitter): a small card with the profile picture
+      (og_type: pages can say what they are, e.g. project articles) #}
+  {%- set preview_size = get_image_metadata(path=config.extra.picture) %}
+  <meta property="og:type" content="{% block og_type %}website{% endblock og_type %}">
   <meta property="og:site_name" content="{{ config.extra.title }}">
   <meta property="og:title" content="{{ author_handle if is_home else name }}">
   <meta property="og:description" content="{{ description }}">
   <meta property="og:url" content="{{ url }}">
+  <meta property="og:image" content="{{ get_url(path=config.extra.picture) }}">
+  <meta property="og:image:width" content="{{ preview_size.width }}">
+  <meta property="og:image:height" content="{{ preview_size.height }}">
+  <meta property="og:image:alt" content="{{ config.extra.author }} profile picture">
+  <meta name="twitter:card" content="summary">
 
   <link rel="icon" href="/favicon.svg">
   <link rel="stylesheet" href="{{ get_url(path="base.css") }}">
@@ -56,7 +63,7 @@
   {%- set page_url = current_url or "" %}
   <header>
     <a id="home-link" href="{{ home_url }}">
-      <img src="{{ get_url(path="assets/img/lucas_jung-min.jpg") }}" alt="{{ config.extra.author }} profile picture">
+      <img src="{{ get_url(path=config.extra.picture) }}" alt="{{ config.extra.author }} profile picture">
       <span>{{ config.extra.title }}</span>
     </a>
 

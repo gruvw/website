@@ -1,7 +1,7 @@
 ---
 title: Find me
 description: Where to find Lucas Jung, aka gruvw, online and how to get in touch.
-template: "standard/find-me.html"
+template: "pages/find-me.html"
 extra:
   # one entry per profile, in this order: name, url, handle (optional), description (optional)
   # url "email": the contact email from config.toml (extra.email)
@@ -20,7 +20,7 @@ extra:
       handle: gruvw
       description: 3D models I designed.
     - name: Email
-      url: email
+      url: email # special case, taken from config.toml
       description: To contact me directly.
 ---
 

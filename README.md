@@ -1,10 +1,8 @@
 # Website
 
-The new version of my website!
+My personal website: **https://gruvw.com**
 
-**Note** - you can access the beta on **https://beta.gruvw.com**
-
-The old version of my website is still available on the following repository: https://github.com/gruvw/portfolio
+Projects, resume, documents (cheat sheets, lecture notes, project reports) and where to find me online.
 
 Check out the project's [roadmap](docs/roadmap.md).
 

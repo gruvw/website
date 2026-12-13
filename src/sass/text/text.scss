@@ -1,0 +1,11 @@
+@import "../system/vars";
+
+// simple text page (templates/pages/text.html, also the 404 page's text): blocks one below the other, readable width
+
+.text-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-m);
+
+  max-width: $text-width;
+}

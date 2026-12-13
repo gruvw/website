@@ -48,6 +48,8 @@
     - [x] Youtube
 - [x] Analytics (goatcounter)
 - [x] 404 page
+- [x] /gh redirect
+- [ ] SEO
 - [ ] Resume page (maybe rework?)
     - [ ] Printable resume (both on A4 and US pages should work)
     - [ ] Rework UI
@@ -55,22 +57,27 @@
     - [ ] Make a system where its easier for me to edit instead of changing the html with all the tags
     - [ ] Compact view details only expand on hover: not usable on touch screens or with the keyboard
     - [ ] Use the shared design values (spacings, font sizes) in `resume.scss` instead of hardcoded ones
-    - [ ] Laser gun project link points to the old website URL (`gruvw.com/2020/09/01/...`)
+    - [x] Laser gun project link points to the old website URL (`gruvw.com/2020/09/01/...`)
+    - [ ] Only one `h1` on the page (SEO): the page title "Lucas Jung's Resume" and the intro's name "Lucas Jung" are both `h1`
     - [ ] Use the site's medium weight (500) instead of full bold (role titles like "Student Assistant" and the `<b>` in the compact intro)
     - [ ] Animate the Detailed / Compact toggle: the content morphs smoothly between both layouts (e.g. Web Animations FLIP, like the projects filter, not view transitions: they flashed white in Chromium)
 - [ ] About me page
-- [ ] Search feature accross all pages of website
-- [ ] SEO
 - [ ] Static favion (not svg, not color theme dependant, might need to use a colored blue icon so it shows good on light and dark themed browser bars)
+- [ ] Search feature accross all pages of website
 - [ ] Check and fix lighthouse score https://pagespeed.web.dev/
 
 ## Notes
 
 - [x] Name the folder EPFL instead of having EPFL/courses
 - [x] I though we didn't enable animations while resizing a window. That's not true everywhere? What do you think?
+- [x] Note what would I need to change at more than one place if it were to change today, things like my GitHub handle. Don't adapt them yet, just list them along with if it would be easy to make it only changed at a single place.
+- [x] in src/templates, what's the difference between system standard and standalone? should we merge any of those or re-structure the directory structure of anything in src/ ?
+- [ ] could your retrieve all my previously used profile pictures from the old site's github history (https://github.com/gruvw/portfolio), and name my profile picture with the year before in the assets/img? So like 2022-lucas_jung, 2019-lucas_jung etc (retrieve them both in min and full size if possible, 2 files per version/year)
 
 ## Later
 
 - [ ] Publish: move old website to `old.gruvw.com` and move this from `beta.gruvw.com` to `gruvw.com`
+    - [ ] Old website (https://github.com/gruvw/portfolio): rewrite its README (previous version, link to the new site) and change its domain to `old.gruvw.com`
+    - [ ] Retire the old documents site (docs.gruvw.com, https://github.com/gruvw/documents): its documents are now on the new site's documents page (`/docs/...`, note the EPFL folder moved from `docs/courses/EPFL/` to `docs/EPFL/`), point its README there and redirect or remove the domain
 - [ ] Maybe a blog page where I could share thoughts that aren't projects (like prepping, opnions on things, or advice etc)
 - [ ] Layout shifts in articles: images and galleries have no size until they load (an image component reading the size at build time, `get_image_metadata`, the missing dimension computed from the given one; needs each image's full path from `content/` since components don't see the page; galleries could then lay out right away)

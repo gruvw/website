@@ -13,7 +13,10 @@
 }
 
 html {
-  font-size: 1.1rem;
+  // every size (fonts, spacing, components) is in rem: this scales the whole site, slightly above the browser's
+  // default (16px), and follows the visitor's own text size setting
+  // (media queries don't follow it: their rem is always the browser's default)
+  font-size: 1.05rem;
 
   color-scheme: light dark;
 
@@ -30,7 +33,9 @@ html {
   --font-size-m: 1rem;
   --font-size-l: 1.1rem;
   --font-size-xl: 1.2rem;
-  --font-size-2xl: 1.4rem;
+  // large text (the brighter blue's contrast is only enough from 24px, see --primary-large-text-color): never below,
+  // whatever the root size (still grows with the visitor's text size setting)
+  --font-size-2xl: max(1.4rem, 24px);
   --font-size-3xl: 2rem;
 
   --font-weight-normal: 400;
@@ -49,8 +54,8 @@ html {
 
   // with a mouse (desktops: classic scrollbars, drawn over the page's right margin, see below), the margin is always
   // wider than the scrollbar (thin: about 11px in Chromium, 8px in Firefox) plus what reaches into it: the hover
-  // background (--space-s: footer theme button, nav links) and the focus ring around it (2px at a 2.2px offset), 13px
-  // in all, with a little room to spare
+  // background (--space-s: footer theme button, nav links) and the focus ring around it ($focus-ring-reach), about
+  // 24px in all at the default text size, --space-l is a bit more (check again if the root font size changes)
   // (phones keep the compact margin, their scrollbars don't take space)
   @media (pointer: fine) {
     --page-gutter: clamp(var(--space-l), 3%, 3rem);

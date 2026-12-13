@@ -1,4 +1,4 @@
-{% extends "system/base.html" %}
+{% extends "base.html" %}
 
 {%- block style -%}
 <link rel="stylesheet" href="{{ get_url(path="resume/resume.css") }}">
@@ -20,10 +20,10 @@
 
 <div id="cv-content">
   <section id="top-intro">
-    <img src="{{ get_url(path="assets/img/lucas_jung-min.jpg") }}" alt="Lucas Jung profile picture">
+    <img src="{{ get_url(path=config.extra.picture) }}" alt="{{ config.extra.author }} profile picture">
     <div id="intro-title">
       <h1>Lucas Jung</h1>
-      <p>@gruvw<span>(he/him)</span></p>
+      <p>@{{ config.extra.github }}<span>(he/him)</span></p>
       <h2>Software Engineer</h2>
     </div>
   </section>
@@ -37,11 +37,12 @@
       </div>
       <div>
         <h3>Website</h3>
-        <a href="https://gruvw.com">gruvw.com</a>
+        {#- the site's own domain (base_url in config.toml) #}
+        <a href="{{ get_url(path="/", trailing_slash=true) }}">{{ config.base_url | replace(from="https://", to="") }}</a>
       </div>
       <div>
         <h3>GitHub</h3>
-        <a href="https://github.com/{{ config.extra.github }}">{{ config.extra.github }}</a>
+        <a href="https://github.com/{{ config.extra.github }}">@{{ config.extra.github }}</a>
       </div>
     </div>
   </section>
@@ -111,7 +112,7 @@
         </div>
         <div>
           <span class="location">La Tour-de-Peilz, CH</span>
-          <a href="https://gruvw.com/2020/09/01/laser-gun-projected-target.html">gruvw.com/2020/09/01/laser-gun-projected-target</a>
+          <a href="{{ get_url(path="@/projects/laser-gun-projected-target/index.md") }}">Project page</a>
         </div>
         <h4 class="work">Software engineer</h4>
         <p class="compact-hidden">
@@ -223,7 +224,7 @@
         <div class="compact-hidden">
           <h5>Optional Courses</h5>
           <ul>
-            <li>CS-304: Research Project in Computer Science (<a href="https://docs.gruvw.com/docs/projects/2024_01-Open_Items.pdf">Bachelor's thesis</a>)</li>
+            <li>CS-304: Research Project in Computer Science (<a href="{{ get_url(path="docs/projects/2024_01-Open_Items.pdf") }}">Bachelor's thesis</a>)</li>
             <li>CS-358: Making Intelligent Things</li>
             <li>EE-310: Microprogrammed Embedded Systems</li>
             <li>EE-312: Matrix analysis</li>

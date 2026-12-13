@@ -1,7 +1,7 @@
 ---
 title: Documents
 description: "Documents written by Lucas Jung, aka gruvw: lecture notes, cheat sheets and project reports."
-template: "standard/documents.html"
+template: "pages/documents.html"
 extra:
   # files in static/docs/, newest first
   # a section lists its documents (each with a date and context), or groups of documents sharing a date (a semester)

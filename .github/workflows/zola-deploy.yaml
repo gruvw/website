@@ -46,7 +46,12 @@ jobs:
 
       - name: Build
         working-directory: src
-        run: zola build $DRAFTS
+        run: |
+          zola build $DRAFTS
+          # GitHub Pages' custom domain (CNAME file), from base_url in config.toml: the domain is only set there
+          sed -nE 's#^base_url *= *"https?://([^/"]+).*#\1#p' config.toml > public/CNAME
+          test -s public/CNAME
+          echo "Domain: $(cat public/CNAME)"
 
       - name: Upload build
         if: github.ref == 'refs/heads/main'

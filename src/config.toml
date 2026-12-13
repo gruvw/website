@@ -40,4 +40,5 @@ title = "gruvw" # website pages title and subtitle suffix, site name
 author = "Lucas Jung" # full name of the website owner
 email = "gruvw.dev@gmail.com" # contact email
 github = "gruvw" # GitHub username
+picture = "assets/img/lucas_jung-min.jpg" # profile picture, in static/ (header, link previews, resume)
 goatcounter = "https://gruvw.goatcounter.com/count" # GoatCounter analytics endpoint (remove to disable analytics)

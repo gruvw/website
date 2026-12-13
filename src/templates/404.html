@@ -1,16 +1,16 @@
-{% extends "system/base.html" %}
+{% extends "base.html" %}
 
 {#- page not found: rendered by Zola as 404.html, shown by GitHub Pages for any unknown URL (its title and description
-    come from system/base.html): a way back, and the featured projects beside it when there is enough room (like the
+    come from base.html): a way back, and the featured projects beside it when there is enough room (like the
     home page, see _featured.scss), the text laid out like the simple text pages #}
 
 {%- block style -%}
-<link rel="stylesheet" href="{{ get_url(path="page/page.css") }}">
+<link rel="stylesheet" href="{{ get_url(path="text/text.css") }}">
 {%- endblock style -%}
 
 {% block content %}
 <div class="with-featured">
-  <article class="page">
+  <article class="text-page">
     <header>
       <h1>Page not found</h1>
       <p class="tagline">Error 404</p>

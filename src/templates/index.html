@@ -1,4 +1,4 @@
-{% extends "system/base.html" %}
+{% extends "base.html" %}
 
 {%- block style -%}
 <link rel="stylesheet" href="{{ get_url(path="home/home.css") }}">
@@ -21,7 +21,9 @@
       "name": "{{ config.extra.author }}",
       "alternateName": "{{ config.extra.github }}",
       "url": "{{ get_url(path="/", trailing_slash=true) | safe }}",
-      "sameAs": ["https://github.com/{{ config.extra.github }}"]
+      {#- every profile from the find me page (content/find-me/index.md), not the email #}
+      {%- set find_me = get_page(path="find-me/index.md") %}
+      "sameAs": {{ [profile.url for profile in find_me.extra.profiles if profile.url != "email"] | json_encode | safe }}
     }
   ]
 }
