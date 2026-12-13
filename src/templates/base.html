@@ -33,7 +33,12 @@
   <meta property="og:image:alt" content="{{ config.extra.author }} profile picture">
   <meta name="twitter:card" content="summary">
 
-  <link rel="icon" href="/favicon.svg">
+  {#- fixed favicon, the same in every theme (generated from src/favicon/favicon.svg, see generate.sh there), favicon.ico
+      at the root for the browsers and tools asking for it by default #}
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ get_url(path="favicon-32.png") }}">
+  <link rel="apple-touch-icon" href="{{ get_url(path="apple-touch-icon.png") }}">
+  {#- Android home screen: name and icons, including a maskable one (static/manifest.json) #}
+  <link rel="manifest" href="{{ get_url(path="manifest.json") }}">
   <link rel="stylesheet" href="{{ get_url(path="base.css") }}">
   {% block style %}{% endblock style %}
   {% block head %}{% endblock head %}

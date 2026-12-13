@@ -50,6 +50,7 @@
 - [x] 404 page
 - [x] /gh redirect
 - [x] SEO (titles, descriptions, canonical, sitemap, robots.txt, link previews, structured data; left: the resume's two `h1`s, Search Console after the domain switch)
+- [x] Static favion (not svg, not color theme dependant, might need to use a colored blue icon so it shows good on light and dark themed browser bars)
 - [ ] Resume page (maybe rework?)
     - [ ] Printable resume (both on A4 and US pages should work)
     - [ ] Rework UI
@@ -62,7 +63,6 @@
     - [ ] Use the site's medium weight (500) instead of full bold (role titles like "Student Assistant" and the `<b>` in the compact intro)
     - [ ] Animate the Detailed / Compact toggle: the content morphs smoothly between both layouts (e.g. Web Animations FLIP, like the projects filter, not view transitions: they flashed white in Chromium)
 - [ ] About me page
-- [ ] Static favion (not svg, not color theme dependant, might need to use a colored blue icon so it shows good on light and dark themed browser bars)
 - [ ] Search feature accross all pages of website
 - [ ] Check and fix lighthouse score https://pagespeed.web.dev/
 

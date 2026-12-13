@@ -1,0 +1,12 @@
+<!-- favicon source (not published, see generate.sh): the site's logo (three dots joined by a line), light (Grey 100)
+     on a blue (Blue 800, the topic tags' blue) rounded square, the same in every theme (readable on light and dark
+     browser bars) -->
+<svg viewBox="0 0 444 444" xmlns="http://www.w3.org/2000/svg">
+  <rect width="444" height="444" rx="96" fill="#1565C0"/>
+  <g transform="translate(76 76) scale(0.66)">
+    <circle cx="368" cy="287" r="75" fill="#F5F5F5"/>
+    <circle cx="75" cy="369" r="75" fill="#F5F5F5"/>
+    <circle cx="150" cy="75" r="75" fill="#F5F5F5"/>
+    <path d="M370 287 75 368l74-292" stroke-width="50" stroke="#F5F5F5" fill="none"/>
+  </g>
+</svg>
