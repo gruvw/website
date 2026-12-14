@@ -5,8 +5,8 @@ date: 2024-07-10
 updated: 2025-04-01
 extra:
   emoji: 🎮
-  repository: https://github.com/gruvw/tic-tac-tile
-  repository_redirect: true
+  project_link: https://github.com/gruvw/tic-tac-tile
+  project_link_redirect: true
   tech:
     - C
   topics:

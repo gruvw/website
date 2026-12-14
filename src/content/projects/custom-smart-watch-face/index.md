@@ -5,7 +5,7 @@ date: 2019-07-31
 updated: 2021-02-28
 extra:
   emoji: ⌚
-  repository: https://github.com/gruvw/rainbow-watch-face
+  project_link: https://github.com/gruvw/rainbow-watch-face
   topics:
     - Side project
 ---

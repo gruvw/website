@@ -45,4 +45,4 @@
 - Inspiration from the `<` tag opening programming character
 - Inspiration from a network or graph like structure with vertices (circles) and edges (lines)
 - Orientation, from bottom, oriented 45 degree's upward, sharing, duplicate, expend
-- Looks like a sharing icon as the website is made to share thoughts and projects
+- Looks like a share icon, the goal is to share things and thoughts with others

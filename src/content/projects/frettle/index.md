@@ -5,8 +5,8 @@ date: 2026-12-01
 extra:
   emoji: 🎸
   featured: true
-  repository: https://github.com/gruvw/frettle
-  repository_redirect: true
+  project_link: https://github.com/gruvw/frettle
+  project_link_redirect: true
   topics:
     - Web
     - Tool

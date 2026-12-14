@@ -9,15 +9,15 @@
 {%- endif -%}
 {% endcomponent project.tag %}
 
-{# a project card, links to the article or directly to the repository #}
+{# a project card, links to the article or directly to the project's link (project_link_redirect) #}
 {% component project.card(page, interactive: bool = false, pinned: bool = false) %}
 {%- set tech = page.extra?.tech or [] -%}
 {%- set topics = page.extra?.topics or [] -%}
-{%- set external = page.extra?.repository_redirect and page.extra?.repository -%}
+{%- set external = page.extra?.project_link_redirect and page.extra?.project_link -%}
 <article class="project-card" data-tech="{{ tech | join(sep='|') }}" data-topic="{{ topics | join(sep='|') }}">
   <div class="project-card-head">
     <h3>
-      <a class="project-card-link" href="{{ page.extra.repository if external else page.permalink }}">
+      <a class="project-card-link" href="{{ page.extra.project_link if external else page.permalink }}">
         {%- if page.extra?.emoji %}<span aria-hidden="true">{{ page.extra.emoji }}</span> {% endif -%}
         <span class="project-card-title">{{ page.title }}</span>
         {#- arrow only, no site logo: it would be repeated on many cards #}

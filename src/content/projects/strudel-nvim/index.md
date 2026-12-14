@@ -5,8 +5,8 @@ date: 2025-09-08
 extra:
   emoji: 🎛️
   featured: true
-  repository: https://github.com/gruvw/strudel.nvim
-  repository_redirect: true
+  project_link: https://github.com/gruvw/strudel.nvim
+  project_link_redirect: true
   tech:
     - JavaScript
   topics:

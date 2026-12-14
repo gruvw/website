@@ -5,7 +5,7 @@ date: 2021-05-05 # check date
 draft: true
 extra:
   emoji: 🏠
-  repository: https://github.com/gruvw/maison-jung
+  project_link: https://github.com/gruvw/maison-jung
   tech:
     - Python
   topics:

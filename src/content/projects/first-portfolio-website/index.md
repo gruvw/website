@@ -4,7 +4,7 @@ description: The creation of my first website, built with Jekyll, used to share 
 date: 2020-07-01
 extra:
   emoji: 💻
-  repository: https://github.com/gruvw/portfolio
+  project_link: https://github.com/gruvw/portfolio
   archived: true
   topics:
     - Web

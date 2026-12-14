@@ -79,8 +79,12 @@
       {%- endif %}
     </dl>
 
-    {%- if page.extra?.repository %}
-    <a class="button" href="{{ page.extra.repository }}">View {{ "on GitHub" if "github.com" in page.extra.repository else "repository" }} {{<icon.external url={page.extra.repository}/>}}</a>
+    {#- the project's external link: a GitHub repository is detected ("View on GitHub"), any other link is labeled by
+        project_link_label (default "Project link"), the site's logo when known (icon.logo) #}
+    {%- if page.extra?.project_link %}
+    {%- set link = page.extra.project_link %}
+    {%- set label = "View on GitHub" if "github.com" in link else (page.extra?.project_link_label or "Project link") %}
+    <a class="button" href="{{ link }}">{{ label }} {{<icon.external url={link}/>}}</a>
     {%- endif %}
 
     {%- if page.toc %}

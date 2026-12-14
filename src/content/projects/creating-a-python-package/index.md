@@ -4,7 +4,7 @@ description: The creation of my first python package called PrintBetter.
 date: 2020-04-10
 extra:
   emoji: 📦
-  repository: https://github.com/gruvw/printbetter
+  project_link: https://github.com/gruvw/printbetter
   archived: true
   tech:
     - Python

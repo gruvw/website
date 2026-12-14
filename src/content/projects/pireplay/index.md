@@ -4,8 +4,8 @@ description: Capture and instantly replay the last moments by using a web applic
 date: 2025-03-31
 extra:
   emoji: ⏪
-  repository: https://github.com/gruvw/pireplay
-  repository_redirect: true
+  project_link: https://github.com/gruvw/pireplay
+  project_link_redirect: true
   tech:
     - Python
   topics:

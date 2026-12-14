@@ -5,7 +5,7 @@ date: 2021-05-17
 updated: 2023-09-01
 extra:
   emoji: 📝
-  repository: https://github.com/gruvw/latex-setup
+  project_link: https://github.com/gruvw/latex-setup
   topics:
     - Side project
 ---

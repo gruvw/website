@@ -4,7 +4,7 @@ description: Building a robot that can draw shapes on paper using a regular pen.
 date: 2024-04-01
 extra:
   emoji: ✏️
-  repository: https://github.com/gruvw/2d_plotter
+  project_link: https://github.com/gruvw/2d_plotter
   tech:
     - C
   topics:

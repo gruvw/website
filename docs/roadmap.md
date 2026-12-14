@@ -51,19 +51,23 @@
 - [x] /gh redirect
 - [x] SEO (titles, descriptions, canonical, sitemap, robots.txt, link previews, structured data; left: the resume's two `h1`s, Search Console after the domain switch)
 - [x] Static favion (not svg, not color theme dependant, might need to use a colored blue icon so it shows good on light and dark themed browser bars)
+- [x] Projects' external link can point to any site, not only GitHub: `project_link` (GitHub detected: "View on GitHub" + logo), `project_link_label` for the button's text of other links (default "Project link", logo shown for known sites: YouTube, Thingiverse, LinkedIn, PyPI, itch.io, Printables, npm, GitLab, Codeberg, see `icon.logo` in `templates/components/icons.html` to add more), `project_link_redirect` to make the card link straight to it. Use it for projects hosted elsewhere (Thingiverse models, YouTube videos, live demos)
 - [ ] Resume page (maybe rework?)
-    - [ ] Printable resume (both on A4 and US pages should work)
     - [ ] Rework UI
+    - [ ] Have both a detailed and non-detailed view
     - [ ] Default on the non detailed view
-    - [ ] Make a system where its easier for me to edit instead of changing the html with all the tags
-    - [ ] Compact view details only expand on hover: not usable on touch screens or with the keyboard
+    - [ ] Make a system where its easier for me to edit instead of changing the html with all the tags, a resume.md file custom markdown-like format with an easy way to format and edit my resume (both the detailed an non-detailed view version), something general that can easily be adapted and changed for specifics, future proof and very easy to understand
+    - [ ] Compact view details only expand on hover: not usable on touch screens or with the keyboard, maybe think of a different way to still be able to show the detailed view of a particular section in the compact view if that's interesting.
     - [ ] Use the shared design values (spacings, font sizes) in `resume.scss` instead of hardcoded ones
-    - [x] Laser gun project link points to the old website URL (`gruvw.com/2020/09/01/...`)
     - [ ] Only one `h1` on the page (SEO): the page title "Lucas Jung's Resume" and the intro's name "Lucas Jung" are both `h1`
     - [ ] Use the site's medium weight (500) instead of full bold (role titles like "Student Assistant" and the `<b>` in the compact intro)
     - [ ] Animate the Detailed / Compact toggle: the content morphs smoothly between both layouts (e.g. Web Animations FLIP, like the projects filter, not view transitions: they flashed white in Chromium)
+    - [ ] Printable (ctrl-p on the resume page) resume should look (both on A4 and US pages should work) with a paper print-ready styling/layout (no actual resume content changes) on both the compact and detailed view.
+    - [ ] Really follow the rules written in claude md regarding the overal website
 - [ ] About me page
-- [ ] Search feature accross all pages of website
+- [ ] Search feature accross all pages and all of the content of website
+    - [ ] Search terms should be forgiving and shouldn't only be word specific (meaning "speed" should still match words like "pagespeed" even if not the start of the word)
+    - [ ] Needs to show a list of results on type (with matching text in bold)
 - [ ] Check and fix lighthouse score https://pagespeed.web.dev/
 
 ## Notes

@@ -5,8 +5,8 @@ date: 2026-05-25
 extra:
   emoji: 👆
   featured: true
-  repository: https://github.com/gruvw/helping-hand
-  repository_redirect: true
+  project_link: https://github.com/gruvw/helping-hand
+  project_link_redirect: true
   tech:
     - Flutter
     - Rust
