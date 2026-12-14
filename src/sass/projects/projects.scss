@@ -51,10 +51,14 @@ h1 {
   }
 }
 
-// while filtering, unselected tags are greyed out
+// while filtering, the unselected tags fade (muted text, grey dot, opaque colors): the selected ones stand out
+// (their hover halo keeps their color)
 .filtering .tag[aria-pressed="false"] {
-  --tag-color: var(--inactive-color);
-  color: var(--on-inactive-text-color);
+  color: var(--muted-text-color);
+
+  &::before {
+    background-color: var(--inactive-color);
+  }
 }
 
 #archived {

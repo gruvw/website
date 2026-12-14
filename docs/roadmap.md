@@ -52,7 +52,7 @@
 - [x] SEO (titles, descriptions, canonical, sitemap, robots.txt, link previews, structured data; left: the resume's two `h1`s, Search Console after the domain switch)
 - [x] Static favion (not svg, not color theme dependant, might need to use a colored blue icon so it shows good on light and dark themed browser bars)
 - [x] Projects' external link can point to any site, not only GitHub: `project_link` (GitHub detected: "View on GitHub" + logo), `project_link_label` for the button's text of other links (default "Project link", logo shown for known sites: YouTube, Thingiverse, LinkedIn, PyPI, itch.io, Printables, npm, GitLab, Codeberg, see `icon.logo` in `templates/components/icons.html` to add more), `project_link_redirect` to make the card link straight to it. Use it for projects hosted elsewhere (Thingiverse models, YouTube videos, live demos)
-- [ ] Resume page (maybe rework?)
+- [ ] Resume page (rework a little)
     - [ ] Rework UI
     - [ ] Have both a detailed and non-detailed view
     - [ ] Default on the non detailed view
@@ -63,9 +63,9 @@
     - [ ] Use the site's medium weight (500) instead of full bold (role titles like "Student Assistant" and the `<b>` in the compact intro)
     - [ ] Animate the Detailed / Compact toggle: the content morphs smoothly between both layouts (e.g. Web Animations FLIP, like the projects filter, not view transitions: they flashed white in Chromium)
     - [ ] Printable (ctrl-p on the resume page) resume should look (both on A4 and US pages should work) with a paper print-ready styling/layout (no actual resume content changes) on both the compact and detailed view.
-    - [ ] Really follow the rules written in claude md regarding the overal website
+    - [ ] Really follow the rules written in claude md regarding the overall website
 - [ ] About me page
-- [ ] Search feature accross all pages and all of the content of website
+- [ ] Search feature across all pages and all of the content of website
     - [ ] Search terms should be forgiving and shouldn't only be word specific (meaning "speed" should still match words like "pagespeed" even if not the start of the word)
     - [ ] Needs to show a list of results on type (with matching text in bold)
 - [ ] Check and fix lighthouse score https://pagespeed.web.dev/
@@ -73,6 +73,7 @@
 ## Notes
 
 - [x] Name the folder EPFL instead of having EPFL/courses
+- [x] On the projects page, the color causes to draw the attention on the tags too much, and therefore not enough on the project titles
 
 ## Later
 

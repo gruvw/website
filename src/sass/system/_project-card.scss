@@ -117,37 +117,61 @@
   gap: var(--space-s);
 }
 
-// the fill color comes from --tag-color (set by the kind, or greyed out while filtering, see projects.scss)
+// tags: a discreet grey chip with a dot in the tag's color (--tag-color, set by the kind), the project titles stay
+// what catches the eye; the same shape in every state: selected tags get a ring in their color, while filtering the
+// others fade (see projects.scss)
+$tag-dot-size: 0.55em;
+$tag-ring: inset 0 0 0 var(--border-width-thin) var(--tag-color);
+$tag-halo: 0 0 0 var(--space-2xs) var(--bg-color), 0 0 0 calc(var(--space-2xs) + var(--border-width-thin)) var(--tag-color);
+
 .tag {
   padding: var(--space-2xs) var(--space-s);
   border: none;
   border-radius: var(--radius-round);
-  background-color: var(--tag-color);
+  background-color: var(--bg-hover-color);
 
   font-size: var(--font-size-xs);
+  color: var(--text-color);
   text-decoration: none;
 
-  // only the hover halo fades in: the fill and text switch instantly when greyed out while filtering (like a toggle, the
-  // cards' animation already shows the change), fading them glitched for a frame in Chromium (Brave)
+  // only the hover halo fades in: the ring and the fading switch instantly (like a toggle, the cards' animation already
+  // shows the change), fading them glitched for a frame in Chromium (Brave)
   transition: box-shadow var(--animation-speed-fast) var(--animation-type);
+
+  // the dot before the name, centered on the middle of capital letters (like .icon, see _icons.scss)
+  &::before {
+    content: "";
+    display: inline-block;
+    width: $tag-dot-size;
+    height: $tag-dot-size;
+    vertical-align: calc(0.35em - #{$tag-dot-size} / 2);
+    margin-right: var(--space-xs);
+    border-radius: 50%;
+    background-color: var(--tag-color);
+  }
 
   // hover: a halo in the tag's own color, apart from it (like the focus ring, which is in the text color and shows
   // whatever the chip's color)
   @include hover {
-    box-shadow:
-      0 0 0 var(--space-2xs) var(--bg-color),
-      0 0 0 calc(var(--space-2xs) + var(--border-width-thin)) var(--tag-color);
+    box-shadow: $tag-halo;
+  }
+
+  // selected (filter toggles, projects page): a ring in its color on its edge (distinct from the halo, which has a gap)
+  &[aria-pressed="true"] {
+    box-shadow: $tag-ring;
+
+    @include hover {
+      box-shadow: $tag-ring, $tag-halo;
+    }
   }
 }
 
 .tag-topic {
   --tag-color: var(--primary-color);
-  color: var(--on-primary-text-color);
 }
 
 .tag-tech {
   --tag-color: var(--secondary-color);
-  color: var(--on-secondary-text-color);
 }
 
 // tags in cards (filter buttons or links to the filtered projects page) stay clickable above the card link

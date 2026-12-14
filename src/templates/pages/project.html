@@ -43,10 +43,11 @@
 {%- set topics = page.extra?.topics or [] -%}
 {#- small screens: everything stacked in this order, large screens: see the grid in project.scss #}
 <article class="project" data-image-viewer>
-  {#- its size (read at build time) reserves its place before it loads: the content below doesn't jump #}
+  {#- its size (read at build time) reserves its place before it loads: the content below doesn't jump
+      fetchpriority: the largest element at the top of the page, downloaded first (shows sooner) #}
   {%- for asset in page.assets %}{% if "/images/main." in asset %}
   {%- set size = get_image_metadata(path=asset) %}
-  <img class="project-main-image" src="{{ get_url(path=asset) }}" width="{{ size.width }}" height="{{ size.height }}" alt="">
+  <img class="project-main-image" src="{{ get_url(path=asset) }}" width="{{ size.width }}" height="{{ size.height }}" fetchpriority="high" alt="">
   {%- endif %}{% endfor %}
 
   <header class="project-header">
