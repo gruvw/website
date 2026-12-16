@@ -1,0 +1,35 @@
+{# An entry behind "+N more" has the same heading and notes as any other entry. #}
+{% component resume.label(item) %}
+{%- set extras = [line for line in (item?.list or []) if line?.detailed] %}
+{%- if item?.detailed or item?.compact or extras -%}
+<button type="button" class="resume-toggle" aria-expanded="false"
+  {%- if item?.role %} aria-label="{{ item.title }}, {{ item.role }}"{% endif %}>{{<icon.chevron/>}}{{ item.title }}</button>
+<span class="resume-plain">{{ item.title }}</span>
+{%- else -%}
+{{ item.title }}
+{%- endif -%}
+{% endcomponent resume.label %}
+
+{# Keep the path in the label. Markdown links can supply their own label. #}
+{% component resume.link(url: string) %}
+{%- if url is starting_with(pat="https://") or url is starting_with(pat="http://") -%}
+<a href="{{ url }}">{{ url | regex_replace(pattern="^https?://(www[.])?|/$", rep="") }}</a>
+{%- else -%}
+{{ url | markdown(inline=true) | safe }}
+{%- endif -%}
+{% endcomponent resume.link %}
+
+{# A section and an individual entry can both have shared text, variants and a list. #}
+{% component resume.body(item, expanded: bool) %}
+{%- set state = " expanded" if expanded else "" %}
+{%- if item?.text %}<div class="resume-text">{{ item.text | markdown | safe }}</div>{% endif %}
+{%- if item?.compact %}<div class="resume-text resume-short{{ state }}">{{ item.compact | markdown | safe }}</div>{% endif %}
+{%- if item?.detailed %}<div class="resume-text resume-extra{{ state }}">{{ item.detailed | markdown | safe }}</div>{% endif %}
+{%- if item?.list %}
+<ul>
+  {%- for line in item.list %}
+  <li{% if line?.detailed %} class="resume-extra{{ state }}"{% endif %}>{{ (line?.detailed or line) | markdown(inline=true) | safe }}</li>
+  {%- endfor %}
+</ul>
+{%- endif %}
+{% endcomponent resume.body %}

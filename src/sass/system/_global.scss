@@ -40,6 +40,7 @@ html {
 
   --font-weight-normal: 400;
   --font-weight-medium: 500;
+  --line-height-tight: 1.25;
 
   --space-2xs: 0.125rem;
   --space-xs: 0.25rem;
@@ -98,6 +99,8 @@ html {
   // secondary information (dates, meta data, labels)
   --muted-text-color: color-mix(in srgb, var(--text-color) 70%, var(--bg-color));
   --bg-hover-color: color-mix(in srgb, var(--text-color) 10%, var(--bg-color));
+  // hover on an element already on a --bg-hover-color surface (e.g. the resume's view switcher)
+  --bg-hover-strong-color: color-mix(in srgb, var(--text-color) 18%, var(--bg-color));
   // blocks set apart from the text around them (quotes), lighter than the hover background
   --bg-subtle-color: color-mix(in srgb, var(--text-color) 7%, var(--bg-color));
   // discreet lines separating blocks of content (and quote bars)
@@ -116,6 +119,8 @@ html {
   // as large text (24px or more, e.g. --font-size-2xl) and icons only, where 3:1 is enough: a brighter shade in light
   // theme (contrast 4.2:1, a deeper one would look dull), a lighter tint in dark theme (7.3:1)
   --primary-large-text-color: light-dark(var(--blue-700), var(--blue-300));
+  // blue text that also meets the contrast target at small sizes (e.g. resume headings on paper)
+  --primary-text-color: light-dark(var(--blue-800), var(--blue-300));
   // second color, amber: tech tags, quote bars, resume link underlines, link underlines on hover
   // fill: the same in both themes, with dark text on it (contrast 10.1:1), never used as text (1.5:1 on light background)
   --secondary-color: var(--amber-a400);

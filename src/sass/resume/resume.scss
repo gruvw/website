@@ -1,334 +1,487 @@
 @import "../system/vars";
 
-main {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+// the photo beside the name, its own size (independent of the header's picture)
+$resume-photo-size: 6rem;
+$resume-photo-size-small: 5rem;
+// the title's size relative to the screen width, small enough for "Lucas Jung's Resume" on one line down to 320px
+$resume-title-fit: 8vw;
 
-  h1 {
-    text-align: center;
-  }
-}
+// A single reading column. Only short values and lists share a row.
+.resume {
+  max-width: $text-width;
+  margin-inline: auto;
+  // only words too long for the line break (long links on narrow screens)
+  overflow-wrap: break-word;
 
-#action-bar {
-  display: flex;
-  align-items: center;
-  flex-direction: column;
-  gap: 1rem 2rem;
-  margin-top: 1rem;
-  margin-bottom: 2rem;
-
-  @media (min-width: $breakpoint) {
-    flex-direction: row;
+  a {
+    @include link-underline;
   }
 
-  .toggle-container {
-    display: flex;
-    align-items: center;
-    gap: 0 0.4rem;
-
-    .toggle {
-      position: relative;
-      display: inline-block;
-      width: 3.5rem;
-      height: 1.8rem;
-    }
-
-    .toggle input {
-      opacity: 0;
-      width: 0;
-      height: 0;
-    }
-
-    .slider {
-      position: absolute;
-      cursor: pointer;
-      top: 0;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background-color: var(--inactive-color);
-      transition: var(--animation-speed) var(--animation-type);
-      border-radius: var(--radius-round);
-    }
-
-    .slider:before {
-      position: absolute;
-      content: "";
-      aspect-ratio: 1;
-      left: 0.3rem;
-      top: 0.3rem;
-      bottom: 0.3rem;
-      background-color: var(--bg-color);
-      transition: var(--animation-speed) var(--animation-type);
-      border-radius: 50%;
-    }
-
-    input:checked+.slider {
-      background-color: var(--primary-color);
-    }
-
-    input:checked+.slider:before {
-      transform: translateX(1.6rem);
-    }
-  }
-}
-
-#cv-content {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1.2rem 0rem;
-
-  max-width: 50rem;
-
-  // Do not manually set position inside #cv-content
-  // used to hide or show elements
-  .compact-visible {
-    position: absolute;
-    visibility: hidden;
-    right: 0;
-    bottom: 0;
+  h2, .resume-name {
+    font-size: var(--font-size-2xl);
   }
 
-  #top-intro {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 0.8rem 4rem;
-
-    img {
-      width: 8rem;
-      height: 8rem;
-      border-radius: 2rem;
-    }
-
-    #intro-title {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-
-      h1 {
-        font-size: var(--font-size-2xl);
-      }
-
-      p {
-        span {
-          margin-left: 1rem;
-        }
-      }
-
-      h2 {
-        margin-top: 0.6rem;
-        font-weight: var(--font-weight-normal);
-      }
-    }
+  // large text on screen: the brighter blue (see --primary-large-text-color), smaller on paper (see print below)
+  h2 {
+    color: var(--primary-large-text-color);
+    font-weight: var(--font-weight-normal);
   }
 
-  .cv-section {
-    display: flex;
-    flex-direction: column;
-    align-items: baseline;
-    width: 100%;
-
-    h2 {
-      // fix width to right align titles
-      // set to maximum length of titles
-      width: 12ch;
-
-      margin-right: 1.2rem;
-      // large text (24px or more): needed for the brighter blue below
-      font-size: var(--font-size-2xl);
-      font-weight: var(--font-weight-normal);
-      // section titles and icons in the main color group the content at a glance, links underlined in the
-      // second color (amber can't be text), the rest of the text stays neutral
-      color: var(--primary-large-text-color);
-    }
-
-    // always highlighted, like the hovered links of the rest of the site
-    a {
-      @include link-underline;
-    }
-
-    h5 {
-      font-weight: var(--font-weight-medium);
-      font-size: var(--font-size-m);
-    }
-
-    ul {
-      margin-left: 1.2rem;
-    }
-
-    div {
-      width: 100%;
-    }
-
-    &>div {
-      display: flex;
-      flex-direction: column;
-      align-items: start;
-      gap: 0.8rem 0;
-    }
-
-    .vert-list {
-      display: flex;
-      flex-direction: column;
-      gap: 0.5rem;
-    }
-
-    .cv-enum {
-      display: grid;
-      grid-gap: 0.5rem 1rem;
-
-      // set minmax size according to grid children maximum width
-      grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
-    }
-
-    .cv-grid-list {
-      display: grid;
-      grid-gap: 0.5rem 1rem;
-      grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
-    }
-
-    .cv-detailed {
-
-      // first two info lines
-      &>div:nth-child(-n + 2) {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        flex-wrap: wrap;
-        gap: 0 1rem;
-      }
-
-      &>h4 {
-        margin-top: 0.2rem;
-      }
-
-      // indent additional information
-      &>*:nth-child(n+3):not(h4) {
-        padding-left: 1.7rem;
-      }
-    }
+  strong, h4, .resume-role, .resume-name {
+    font-weight: var(--font-weight-medium);
   }
 
-  // same style as the articles' quotes
-  q {
-    display: block;
+  h4 {
+    font-size: var(--font-size-m);
+  }
+
+  ul, ol {
+    padding-left: var(--space-l);
+  }
+
+  blockquote {
     @include quote;
     font-style: italic;
   }
+}
 
-  .prefix {
-    padding-right: 0.6ch;
-    color: var(--muted-text-color);
+.resume-bar, .resume-intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-s) var(--space-m);
+}
+
+.resume-bar {
+  justify-content: space-between;
+
+  // the page title stays on one line on phones: its normal size where it fits, smaller with the screen below that
+  h1 {
+    font-size: min(var(--font-size-3xl), $resume-title-fit);
   }
+}
 
-  .edu::before {
-    mask: url("/assets/icons/edu.svg");
-  }
+.resume-intro {
+  margin-top: var(--space-m);
 
-  .location::before {
-    mask: url("/assets/icons/location.svg");
-  }
+  img {
+    width: $resume-photo-size-small;
+    border-radius: var(--radius-round);
 
-  .work::before {
-    mask: url("/assets/icons/work.svg");
-  }
-
-  .volunteer::before {
-    mask: url("/assets/icons/volunteer.svg");
-  }
-
-  .award::before {
-    mask: url("/assets/icons/award.svg");
-  }
-
-  .edu::before,
-  .location::before,
-  .work::before,
-  .volunteer::before,
-  .award::before {
-    display: inline-block;
-    min-width: 1.2rem;
-    height: 1.2rem;
-    vertical-align: text-top;
-
-    content: "";
-    background-color: var(--primary-large-text-color);
-    mask-size: cover;
-    mask-repeat: no-repeat;
-
-    margin-right: 0.5rem;
-  }
-
-
-  @media (min-width: $breakpoint) {
-    #top-intro {
-      flex-direction: row;
+    @media (min-width: $breakpoint) {
+      width: $resume-photo-size;
     }
+  }
+}
 
-    .cv-section {
-      flex-direction: row;
+.resume-profession {
+  font-size: var(--font-size-l);
+}
 
-      h2 {
-        text-align: right;
+.resume-meta {
+  color: var(--muted-text-color);
+  font-size: var(--font-size-s);
+}
+
+.resume-heading, .resume-position, .resume-place {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--space-sm);
+}
+
+.resume-place {
+  width: 100%;
+}
+
+.resume-date {
+  font-variant-numeric: tabular-nums;
+}
+
+@media print, screen and (width < $resume-roles) {
+  .resume-position {
+    display: contents;
+  }
+}
+
+@media screen and (width < $small-breakpoint) {
+  .resume-place {
+    flex-direction: column;
+  }
+}
+
+// Dates move together. A role that can't fit beside its title starts at the left edge.
+@media screen {
+  // room under an entry's title for its hover background (disclosure-label reaches --space-xs below the text): it
+  // doesn't touch the next line (role or location), in both views so switching doesn't move anything
+  .resume-heading h3 {
+    margin-bottom: var(--space-xs);
+  }
+
+  .resume-heading:has(.resume-date, .resume-role) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+
+    @media (min-width: $resume-dates) {
+      grid-template-columns: minmax(0, 1fr) auto;
+
+      .resume-date {
+        grid-area: 1 / 2;
       }
 
-      ul.cols-2 {
-        columns: 2;
-        column-gap: 2rem;
+      .resume-role, .resume-place {
+        grid-column: 1 / -1;
       }
     }
   }
 }
 
-// Expand details on hover
-main:has(#compact-toggle:checked) {
-  #cv-content {
-    .cv-simple, .cv-detailed, .cv-enum, .cv-grid-list > * {
-      &:has(.compact-hidden) {
-        cursor: pointer;
+.icon-location, .icon-award {
+  --icon-size: var(--font-size-m);
+  fill: var(--primary-large-text-color);
+  stroke: none;
+  margin-right: var(--space-xs);
+}
 
-        &:hover {
-          .compact-hidden {
-            position: static !important;
-            visibility: visible !important;
-          }
+.resume-section {
+  margin-top: var(--space-m);
+  border-top: var(--border-width-hairline) solid var(--separator-color);
+  padding-top: var(--space-m);
 
-          .compact-visible {
-            position: absolute !important;
-            visibility: hidden !important;
-          }
-        }
+  > h2 {
+    margin-bottom: var(--space-s);
+  }
+}
+
+.resume-entry + .resume-entry, .resume-more {
+  margin-top: var(--space-m);
+
+  @media print {
+    margin-top: var(--space-s);
+  }
+}
+
+.resume-text > * + *, .resume-entry > .resume-extra {
+  margin-top: var(--space-s);
+}
+
+.resume-text > :is(h3, h4) + * {
+  margin-top: var(--space-xs);
+}
+
+.resume-row, .resume-columns {
+  .resume-entries {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-s) var(--space-m);
+  }
+
+  .resume-entry {
+    margin: 0;
+  }
+}
+
+.resume-columns {
+  .resume-entry {
+    flex: 1 1 $column-min-width;
+  }
+
+  .resume-text ul {
+    columns: 2 $column-min-width;
+    column-gap: var(--space-xl);
+
+    li {
+      break-inside: avoid;
+    }
+  }
+}
+
+// On narrow screens Profiles and Languages become aligned label/value pairs.
+@media screen and (width < $breakpoint) {
+  .resume-row .resume-entries {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+
+    :where(.resume-entry) {
+      display: grid;
+      grid-template-columns: subgrid;
+      grid-column: 1 / -1;
+      align-items: baseline;
+      justify-items: start;
+    }
+  }
+}
+
+// Native radio buttons also work without JS. The label is the visible control.
+// Two equal halves on a grey track, the selected one marked by a single blue pill sliding between them (pure CSS,
+// follows the checked radio button: also without JS, instant with reduced motion)
+.resume-views {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  // apart like the track's padding: the hover background doesn't touch the selected pill
+  gap: var(--space-2xs);
+  padding: var(--space-2xs);
+  background-color: var(--bg-hover-color);
+  border-radius: var(--radius-round);
+
+  // one half: the track minus its padding and the gap, the second half one width plus the gap further
+  &::before {
+    content: "";
+    position: absolute;
+    inset: var(--space-2xs) auto var(--space-2xs) var(--space-2xs);
+    width: calc((100% - 3 * var(--space-2xs)) / 2);
+    border-radius: var(--radius-round);
+    background-color: var(--primary-color);
+    transition: translate var(--animation-speed) var(--animation-type);
+  }
+
+  &:has(#detailed:checked)::before {
+    translate: calc(100% + var(--space-2xs)) 0;
+  }
+
+  // phones: under the title, the full width (bigger halves to tap, nothing to align), wider screens keep its own width
+  @media (width < $small-breakpoint) {
+    flex: 1 1 100%;
+  }
+
+  input {
+    position: absolute;
+    opacity: 0;
+  }
+
+  label {
+    position: relative;
+    padding: var(--space-xs) var(--space-sm);
+    border-radius: var(--radius-round);
+    text-align: center;
+    cursor: pointer;
+    user-select: none;
+    // the text turns light as the pill arrives (and back)
+    transition:
+      color var(--animation-speed) var(--animation-type),
+      background-color var(--animation-speed-fast) var(--animation-type);
+
+    &:has(:focus-visible) {
+      @include focus-ring;
+    }
+
+    // its hover background goes at once when selected: the blue pill slides in clean, not under a fading grey
+    &:has(:checked) {
+      color: var(--on-primary-text-color);
+      transition: color var(--animation-speed) var(--animation-type);
+    }
+
+    // a darker grey than the track (the same grey wouldn't show)
+    &:not(:has(:checked)) {
+      @include hover {
+        background-color: var(--bg-hover-strong-color);
       }
     }
   }
+}
+
+:is(h2, h3) .resume-toggle {
+  display: inline-flex;
+  align-items: center;
+  text-align: left;
+  border: none;
+  background: none;
+  color: inherit;
+  @include disclosure-label;
+
+  .icon-chevron {
+    flex: none;
+  }
+
+  &[aria-expanded="false"] .icon-chevron {
+    rotate: -90deg;
+  }
+}
+
+.resume-more {
+  font-size: var(--font-size-s);
+}
+
+// Only Compact has interactive headings. The plain text also prints without controls.
+@media screen {
+  .resume:not(:has(#detailed:checked)) .resume-plain {
+    display: none;
+  }
+}
+
+// Zola renders the initial view. js/resume.js switches just the affected parts of each entry.
+.resume-extra:not(.expanded), .resume-short.expanded,
+.resume:has(#detailed:checked) :is(h2, h3) .resume-toggle,
+.resume-more[aria-expanded="false"] span:last-child,
+.resume-more[aria-expanded="true"] span:first-child {
+  display: none;
+}
+
+@page {
+  margin: $paper-margin;
 }
 
 @media print {
-  main>h1,
-  body > header,
-  body > footer,
-  #action-bar {
-    display: none !important;
-  }
-
-  :root {
-    font-size: 16px;
-  }
-
-  [data-theme="dark"] {
+  // Keep the current selection and print the resume alone, on the printer's paper size.
+  html:root {
     color-scheme: light;
+    background: none;
+    font-size: $paper-font-size;
   }
 
-  #cv-content {
-    .cv-section {
-      flex-direction: column;
+  body {
+    display: block;
+    width: auto;
+    min-height: 0;
+    line-height: var(--line-height-tight);
+  }
 
-      h2 {
-        text-align: left !important;
-      }
+  main {
+    margin: 0;
+  }
+
+  body > header, body > footer, .resume-bar, .resume .resume-toggle, .resume .icon {
+    display: none;
+  }
+
+  .resume {
+    max-width: none;
+
+    // smaller than on screen: the blue that meets the contrast target at that size
+    h2 {
+      color: var(--primary-text-color);
+      font-size: var(--font-size-xl);
+      font-weight: var(--font-weight-medium);
+      margin-bottom: calc(var(--space-xs) + var(--space-2xs));
+    }
+
+    h2, h3, h4 {
+      break-after: avoid;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    blockquote {
+      padding: var(--space-xs) var(--space-s);
+    }
+  }
+
+  .resume-intro {
+    margin: 0;
+
+    img {
+      width: calc(2 * var(--space-xl));
+      border-radius: var(--radius-small);
+    }
+  }
+
+  .resume-section {
+    margin-top: var(--space-s);
+    padding-top: var(--space-xs);
+  }
+
+  // Use the space beside the photo and name for Profiles when it comes first.
+  .resume-intro:has(+ .resume-row) {
+    float: left;
+    flex-wrap: nowrap;
+    margin-right: calc(2 * var(--space-xl));
+  }
+
+  .resume-intro + .resume-row {
+    display: flow-root;
+    margin: 0;
+    padding: var(--space-2xs) 0 var(--space-2xs) var(--space-xl);
+    border-top: none;
+    border-left: var(--border-width-hairline) solid var(--separator-color);
+
+    & + .resume-section {
+      clear: both;
+    }
+  }
+
+  // Keep short sections together, but allow long lists of jobs or degrees to span pages.
+  .resume-section:has(.resume-entry:nth-child(2):last-child),
+  .resume-entry, .resume-row, .resume-columns, li {
+    break-inside: avoid;
+  }
+
+  // Mark the first line only in sections with multiline entries (see resume.js).
+  // A border still prints when background graphics are turned off.
+  .resume-entries.multiline .resume-entry {
+    padding-left: var(--space-m);
+
+    .resume-heading::before {
+      content: "";
+      flex: none;
+      width: var(--space-s);
+      height: var(--space-m);
+      margin-left: calc(-1 * var(--space-m));
+      border-left: var(--border-width) solid var(--primary-text-color);
+      translate: 0 var(--space-2xs);
+    }
+  }
+
+  // Fit the organization, role, place and date on one line where possible.
+  .resume-heading {
+    column-gap: var(--space-s);
+  }
+
+  .resume-place {
+    width: auto;
+    column-gap: var(--space-xs);
+    font-size: var(--font-size-s);
+    color: var(--muted-text-color);
+
+    &:has(a) .resume-meta::after {
+      content: " -";
+    }
+  }
+
+  .resume-role {
+    padding-left: var(--space-s);
+    border-left: var(--border-width-hairline) solid var(--muted-text-color);
+  }
+
+  .resume-date {
+    margin-left: auto;
+    order: 1;
+  }
+
+  .resume-text > * + *, .resume-entry > .resume-text {
+    margin-top: var(--space-2xs);
+  }
+
+  .resume-entry > ul {
+    margin-top: var(--space-xs);
+  }
+
+  .resume li + li {
+    margin-top: calc(var(--space-2xs) / 2);
+  }
+
+  .resume-entry .resume-text ul, .resume-columns .resume-text h3 + ul {
+    columns: 2;
+    column-gap: var(--space-xl);
+    font-size: var(--font-size-s);
+  }
+
+  // Line up the category names and both columns of bullets across groups (Interests).
+  .resume-columns :where(.resume-text:has(> h3 + ul)) {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: var(--space-s) var(--space-m);
+    align-items: baseline;
+
+    > h3, > h3 + ul {
+      margin: 0;
+    }
+
+    ul {
+      padding-left: var(--space-m);
     }
   }
 }

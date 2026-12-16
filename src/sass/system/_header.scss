@@ -145,7 +145,7 @@ body > header:has(#menu:popover-open) #menu-button {
     list-style: none;
     text-align: center;
 
-    @media (min-width: $menu-three-columns) {
+    @media (min-width: $small-breakpoint) {
       grid-template-columns: repeat(3, 1fr);
     }
   }

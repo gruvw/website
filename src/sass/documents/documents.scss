@@ -36,33 +36,17 @@
     margin-top: var(--space-m);
   }
 
-  // a control (opens and closes the section), not a link: hover background like the other controls (theme switcher,
-  // navigation links), a pill around the chevron and the title, which stay aligned with the content (the padding only
-  // shows on hover)
   summary {
     width: fit-content;
-    margin: calc(-1 * var(--space-xs)) calc(-1 * var(--space-s));
-    padding: var(--space-xs) var(--space-s);
-    border-radius: var(--radius-round);
     list-style: none;
-    cursor: pointer;
-    transition: background-color var(--animation-speed-fast) var(--animation-type);
+    @include disclosure-label;
 
     &::-webkit-details-marker {
       display: none;
     }
-
-    @include hover {
-      background-color: var(--bg-hover-color);
-    }
   }
 
   // points down when open, right when closed
-  .icon-chevron {
-    margin-right: var(--space-s);
-    transition: rotate var(--animation-speed) var(--animation-type);
-  }
-
   &:not([open]) .icon-chevron {
     rotate: -90deg;
   }

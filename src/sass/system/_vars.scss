@@ -4,8 +4,11 @@
 $breakpoint: 40rem;
 // navigation links are shown in the bar only above this width (they need more room than $breakpoint gives)
 $nav-breakpoint: 50rem;
-// the small screens navigation menu goes from 2 to 3 columns above this width
-$menu-three-columns: 28rem;
+// three columns in the navigation menu, side-by-side location and link on the resume
+$small-breakpoint: 28rem;
+// room beside a resume title for the date, then also a role if it fits
+$resume-dates: 31rem;
+$resume-roles: 36rem;
 // two columns layouts above this width (project articles' side column, home page featured projects)
 $wide-breakpoint: 64rem;
 // project cards are at least this wide, unless the screen is narrower
@@ -20,6 +23,10 @@ $card-compact-width: $card-min-width - 3rem;
 $text-width: 45rem;
 // lists laid out in as many columns as fit (documents, find me profiles): each column at least this wide
 $column-min-width: 18rem;
+
+// print sizes in physical units, the page itself follows the printer (A4, US Letter, ...)
+$paper-margin: 12mm;
+$paper-font-size: 9.5pt;
 
 // mixins
 
@@ -72,6 +79,25 @@ $focus-ring-reach: calc(var(--border-width-thin) + var(--space-2xs));
   text-decoration: underline transparent;
   text-decoration-thickness: var(--border-width-thin);
   transition: text-decoration-color var(--animation-speed-fast) var(--animation-type);
+}
+
+// A disclosure's chevron and title stay aligned with the content. The padding shows on hover
+// and around the focus ring (documents sections and resume entries).
+@mixin disclosure-label {
+  margin: calc(-1 * var(--space-xs)) calc(-1 * var(--space-s));
+  padding: var(--space-xs) var(--space-s);
+  border-radius: var(--radius-round);
+  cursor: pointer;
+  transition: background-color var(--animation-speed-fast) var(--animation-type);
+
+  @include hover {
+    background-color: var(--bg-hover-color);
+  }
+
+  .icon-chevron {
+    margin-right: var(--space-s);
+    transition: rotate var(--animation-speed) var(--animation-type);
+  }
 }
 
 // collapsible <details> opening and closing smoothly (browsers that can animate to a height: auto, others just snap)
