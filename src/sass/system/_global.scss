@@ -33,10 +33,11 @@ html {
   --font-size-m: 1rem;
   --font-size-l: 1.1rem;
   --font-size-xl: 1.2rem;
-  // large text (the brighter blue's contrast is only enough from 24px, see --primary-large-text-color): never below,
-  // whatever the root size (still grows with the visitor's text size setting)
-  --font-size-2xl: max(1.4rem, 24px);
+  --font-size-2xl: 1.4rem;
   --font-size-3xl: 2rem;
+  // text in the brighter blue (--primary-large-text-color): its contrast is only enough as large text, from 24px, never
+  // below whatever the root size (1.4rem is just under it; still grows with the visitor's text size setting)
+  --font-size-large-text: max(var(--font-size-2xl), 24px);
 
   --font-weight-normal: 400;
   --font-weight-medium: 500;
@@ -118,7 +119,7 @@ html {
   // fill: the same deep shade in both themes, with light text on it (contrast 5.3:1)
   --primary-color: var(--blue-800);
   --on-primary-text-color: var(--grey-100);
-  // as large text (24px or more, e.g. --font-size-2xl) and icons only, where 3:1 is enough: a brighter shade in light
+  // as large text (24px or more, --font-size-large-text) and icons only, where 3:1 is enough: a brighter shade in light
   // theme (contrast 4.2:1, a deeper one would look dull), a lighter tint in dark theme (7.3:1)
   --primary-large-text-color: light-dark(var(--blue-700), var(--blue-300));
   // blue text that also meets the contrast target at small sizes (e.g. resume headings on paper)

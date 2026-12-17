@@ -14,7 +14,8 @@
 // offline.
 //
 // Writes static/search.json (generated, not committed, GitHub Pages compresses it when sending it): one entry per page
-// with its path (relative to the site's root), title, label (e.g. "Project"), headings and text blocks.
+// with its path (relative to the site's root), title, label (e.g. "Project"), text blocks and the positions of the
+// headings among them.
 
 import { spawn, spawnSync } from "node:child_process";
 import fs from "node:fs";
@@ -27,6 +28,8 @@ const OUTPUT = path.join(SRC, "static", "search.json");
 const BROWSERS = ["google-chrome", "google-chrome-stable", "chromium", "chromium-browser", "brave", "brave-browser"];
 // a page taking longer than this to load stops the script (ms)
 const PAGE_TIMEOUT = 15000;
+// a browser not closed after this long is killed (ms)
+const CLOSE_TIMEOUT = 5000;
 const TYPES = {
   ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".json": "application/json",
   ".svg": "image/svg+xml", ".png": "image/png", ".jpg": "image/jpeg", ".jpeg": "image/jpeg", ".gif": "image/gif",
@@ -108,9 +111,13 @@ class Browser {
     });
   }
 
+  // a normal shutdown: the browser ends its helper processes and finishes writing its profile before exiting (killed,
+  // they kept writing to it for a moment, the temporary folder couldn't be removed); killed if it doesn't exit
   async close() {
-    this.process.kill();
+    this.send("Browser.close").catch(() => {});
+    const timer = setTimeout(() => this.process.kill(), CLOSE_TIMEOUT);
     await this.exited;
+    clearTimeout(timer);
   }
 }
 
@@ -130,18 +137,20 @@ try {
   const { sessionId } = await browser.send("Target.attachToTarget", { targetId, flatten: true });
   const send = (method, params) => browser.send(method, params, sessionId);
 
-  // every request: answered from the built site when it's on base_url, refused otherwise
+  // every request: answered from the built site when it's on base_url, refused otherwise (an answer can fail when
+  // the page is gone, e.g. a request still pending as the browser closes: nothing waits for it)
+  const answer = (method, params) => send(method, params).catch(() => {});
   browser.listeners.add(({ method, params, sessionId: from }) => {
     if (method !== "Fetch.requestPaused" || from !== sessionId) return;
     const url = new URL(params.request.url);
     if (url.origin !== baseUrl.origin || !url.pathname.startsWith(baseUrl.pathname)) {
-      send("Fetch.failRequest", { requestId: params.requestId, errorReason: "BlockedByClient" });
+      answer("Fetch.failRequest", { requestId: params.requestId, errorReason: "BlockedByClient" });
       return;
     }
     let file = path.join(site, decodeURIComponent(url.pathname.slice(baseUrl.pathname.length)));
     if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, "index.html");
     const found = fs.existsSync(file);
-    send("Fetch.fulfillRequest", {
+    answer("Fetch.fulfillRequest", {
       requestId: params.requestId,
       responseCode: found ? 200 : 404,
       responseHeaders: [{ name: "Content-Type", value: TYPES[path.extname(file)] ?? "application/octet-stream" }],
@@ -179,7 +188,13 @@ try {
   process.exitCode = 1;
 } finally {
   await browser?.close();
-  fs.rmSync(tmp, { recursive: true, force: true });
+  // (in case the browser still writes to its profile, in tmp: retried, a leftover temporary folder only warns, the
+  // index is written)
+  try {
+    fs.rmSync(tmp, { recursive: true, force: true, maxRetries: 10, retryDelay: 100 });
+  } catch (error) {
+    console.warn(`search index: couldn't remove ${tmp} (${error.code})`);
+  }
   // timers (a page's timeout) don't keep it waiting
   process.exit();
 }

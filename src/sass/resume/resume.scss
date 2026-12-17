@@ -3,6 +3,8 @@
 // the photo beside the name, its own size (independent of the header's picture)
 $resume-photo-size: 6rem;
 $resume-photo-size-small: 5rem;
+// printed (in rem: follows $paper-font-size, like the text beside it)
+$resume-photo-size-paper: 5rem;
 // the title's size relative to the screen width, small enough for "Lucas Jung's Resume" on one line down to 320px
 $resume-title-fit: 8vw;
 
@@ -17,12 +19,13 @@ $resume-title-fit: 8vw;
     @include link-underline;
   }
 
-  h2, .resume-name {
+  .resume-name {
     font-size: var(--font-size-2xl);
   }
 
   // large text on screen: the brighter blue (see --primary-large-text-color), smaller on paper (see print below)
   h2 {
+    font-size: var(--font-size-large-text);
     color: var(--primary-large-text-color);
     font-weight: var(--font-weight-normal);
   }
@@ -375,9 +378,20 @@ $resume-title-fit: 8vw;
   .resume-intro {
     margin: 0;
 
+    // the page's heading on paper: a step larger than on screen, where the page title sits above it
+    .resume-name {
+      font-size: var(--font-size-3xl);
+    }
+
     img {
-      width: calc(2 * var(--space-xl));
+      width: $resume-photo-size-paper;
       border-radius: var(--radius-small);
+    }
+
+    // the text centered beside the photo by its letters, from the top of the name's capitals to the handle's baseline
+    // (not the empty space lines keep above and below them; browsers without text-box center the lines)
+    > div {
+      text-box: trim-both cap alphabetic;
     }
   }
 
@@ -386,19 +400,30 @@ $resume-title-fit: 8vw;
     padding-top: var(--space-xs);
   }
 
-  // Use the space beside the photo and name for Profiles when it comes first.
+  // Use the space beside the photo and name for Profiles when it comes first: the photo and name on the left, Profiles
+  // and its line on the right, the free space between them.
+  // (the space under it: a bit more than above the other sections' lines, the page's heading stands apart; on the
+  // float, the next section's margin is lost when it clears it)
   .resume-intro:has(+ .resume-row) {
     float: left;
     flex-wrap: nowrap;
-    margin-right: calc(2 * var(--space-xl));
+    // the smallest gap to Profiles (usually more: Profiles is on the right)
+    margin-right: var(--space-xl);
+    margin-bottom: var(--space-sm);
   }
 
   .resume-intro + .resume-row {
-    display: flow-root;
+    float: right;
     margin: 0;
     padding: var(--space-2xs) 0 var(--space-2xs) var(--space-xl);
     border-top: none;
     border-left: var(--border-width-hairline) solid var(--separator-color);
+
+    // the profiles side by side, a set gap apart (spread over the whole width they sat far apart)
+    .resume-entries {
+      justify-content: flex-start;
+      column-gap: calc(2 * var(--space-xl) + var(--space-m));
+    }
 
     & + .resume-section {
       clear: both;

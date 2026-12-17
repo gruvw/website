@@ -5,6 +5,8 @@
 // - a result is one place of a page containing all the words: its title, a heading or a block of text; everything
 //   comes from the first occurrence of each word there: the ranking, the words in bold and the text highlighted on
 //   the page
+// - a page containing all the words only spread over several places is a result too, after all the others: its place
+//   with the most of them (only those in bold and highlighted)
 // - ranked by that place, the cleanest first: the words as typed, whole words before word starts before inside words,
 //   the title before headings before text; how often the words appear on the page only breaks ties
 // - each result shows its label (e.g. "Project") and the place (a title match: the page's first sentence), and links
@@ -50,14 +52,12 @@ function findTerm(normalized, term, from = 0) {
   return -1;
 }
 
-// a place's match: the first occurrence of each term ([start, end) in the normalized text, sorted), null if a term is
-// missing
+// a place's match: the first occurrence of each term it contains ([start, end) in the normalized text, sorted)
 function matchPlace(normalized, terms) {
   const found = [];
   for (const term of terms) {
     const at = findTerm(normalized, term);
-    if (at === -1) return null;
-    found.push([at, at + term.length]);
+    if (at !== -1) found.push([at, at + term.length]);
   }
   return found.sort((a, b) => a[0] - b[0]);
 }
@@ -136,26 +136,33 @@ function search(query) {
   const terms = [...new Set(phrase.split(" "))];
   const matches = [];
   for (const page of pages) {
-    // the best place: the title, else the highest scored block, the first one on equality but a sentence before a few
-    // words (e.g. a tag: less context)
+    // the best place: the one with the most terms (all of them, unless they're spread over the page), the highest
+    // scored, the first one on equality but a sentence before a few words (e.g. a tag: less context)
     let best = null;
+    // the terms found anywhere on the page
+    const seen = new Set();
     for (const place of [page.title, ...page.blocks]) {
       const found = matchPlace(place.normalized, terms);
-      if (!found) continue;
+      if (!found.length) continue;
+      found.forEach(([start, end]) => seen.add(place.normalized.slice(start, end)));
       const weight = place === page.title ? TITLE_WEIGHT : place.heading ? HEADING_WEIGHT : TEXT_WEIGHT;
       const score = weight * matchScore(place.normalized, found, phrase);
       const sentence = place.text.length >= MIN_SENTENCE_LENGTH;
-      if (!best || score > best.score || (score === best.score && sentence && !best.sentence)) {
+      const more = found.length - (best?.found.length ?? 0);
+      const better = score > best?.score || (score === best?.score && sentence && !best.sentence);
+      if (!best || more > 0 || (more === 0 && better)) {
         best = { place, found, score, sentence };
       }
     }
-    if (!best) continue;
+    if (seen.size < terms.length) continue;
     const occurrences = terms.reduce((total, term) => total + Math.min(MAX_COUNTED,
       page.blocks.reduce((sum, block) => sum + countTerm(block.normalized, term, MAX_COUNTED), 0)), 0);
-    matches.push({ page, ...best, score: best.score + occurrences / (MAX_COUNTED * terms.length + 1) });
+    const spread = best.found.length < terms.length;
+    matches.push({ page, ...best, spread, score: best.score + occurrences / (MAX_COUNTED * terms.length + 1) });
   }
-  // the most relevant first, otherwise in the index's order
-  matches.sort((a, b) => b.score - a.score);
+  // the words in one place before the words spread over a page, then the most relevant first, otherwise in the
+  // index's order
+  matches.sort((a, b) => a.spread - b.spread || b.score - a.score);
   return matches;
 }
 
@@ -175,7 +182,19 @@ function showResult({ page, place, found }) {
   const excerpt = document.createElement("p");
   item.append(excerpt);
 
-  // a title match: the page's first sentence (no bold, the page opens at its top, where its title is)
+  // the page opens at the place's matches, highlighted from the first to the last (e.g. "asp pi": "aspberry pi"), sent
+  // as that text (normalized) and which occurrence of it it is in the page's searched text (the title, then the blocks
+  // in order): `#highlight=aspberry+pi&n=2` (see showSearchMatch in js/base.js)
+  const [start, end] = [found[0][0], Math.max(...found.map(([, end]) => end))];
+  const highlight = place.normalized.slice(start, end);
+  const places = [page.title, ...page.blocks];
+  let occurrence = countBefore(place.normalized, highlight, start);
+  for (const previous of places.slice(0, places.indexOf(place))) {
+    occurrence += countBefore(previous.normalized, highlight);
+  }
+  link.hash = new URLSearchParams({ highlight, n: occurrence }).toString();
+
+  // a title match: the page's first sentence (no bold: the match is in the title)
   if (inTitle) {
     const sentence = page.blocks.find(block => block.text.length >= MIN_SENTENCE_LENGTH) ?? page.blocks[0];
     excerpt.append(truncate(sentence.text, EXCERPT_LENGTH));
@@ -211,17 +230,6 @@ function showResult({ page, place, found }) {
   if (place.heading && next) {
     excerpt.append(document.createElement("br"), truncate(next.text, Math.max(0, EXCERPT_LENGTH - shown)));
   }
-
-  // the page opens at the place's matches, highlighted from the first to the last (e.g. "asp pi": "aspberry pi"), sent
-  // as that text (normalized) and which occurrence of it it is in the page's searched text (the blocks in order):
-  // `#highlight=aspberry+pi&n=2` (see showSearchMatch in js/base.js)
-  const [start, end] = [found[0][0], Math.max(...found.map(([, end]) => end))];
-  const highlight = place.normalized.slice(start, end);
-  let occurrence = countBefore(place.normalized, highlight, start);
-  for (const previous of page.blocks.slice(0, page.blocks.indexOf(place))) {
-    occurrence += countBefore(previous.normalized, highlight);
-  }
-  link.hash = new URLSearchParams({ highlight, n: occurrence }).toString();
   return item;
 }
 
@@ -272,7 +280,7 @@ fetch(form.dataset.index)
         url: new URL(page.path, form.dataset.root).href,
         label: page.label,
         title: prepare(page.title),
-        blocks: page.blocks.map(text => ({ ...prepare(text), heading: headings.has(text) })),
+        blocks: page.blocks.map((text, i) => ({ ...prepare(text), heading: headings.has(i) })),
       };
     });
     update();

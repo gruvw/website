@@ -84,8 +84,9 @@ const SEARCH_SKIPPED = "button, noscript, script, select, style, svg, template, 
 const SEARCH_BLOCKS = "address, article, aside, blockquote, dd, details, div, dl, dt, figcaption, figure, footer, "
   + "h1, h2, h3, h4, h5, h6, header, li, main, nav, ol, p, pre, section, summary, table, td, th, tr, ul";
 
-// a page's searched text (null: left out with <main data-search-skip>): its title (its first h1, not a block) and the
-// blocks of <main> in order, each with its text and its text nodes (where each one starts in the text: to highlight)
+// a page's searched text (null: left out with <main data-search-skip>): its title (its first h1, else its first block)
+// and its other blocks of <main> in order, each with its text and its text nodes (where each one starts in the text:
+// to highlight)
 // in a block, elements side by side (laid out apart by the styles, without a space in the HTML) get a space between
 // them ("Lausanne, CH" + "epfl.ch"), not inside punctuation ("a <a>link</a>.") nor inside code (its text is exact:
 // syntax highlighting splits words)
@@ -117,19 +118,19 @@ function searchText() {
     block.text += node.data;
   }
   const filled = blocks.filter(({ text }) => text.trim());
-  const title = filled.find(({ element }) => element.localName === "h1");
-  return { title: title?.text, label: main.dataset.searchLabel, blocks: filled.filter(other => other !== title) };
+  const title = filled.find(({ element }) => element.localName === "h1") ?? filled[0];
+  return { title, label: main.dataset.searchLabel, blocks: filled.filter(other => other !== title) };
 }
 
-// a page's entry in the search index (see src/search/generate.mjs): title, label, headings and blocks, with single
-// spaces (null: left out, or no text)
+// a page's entry in the search index (see src/search/generate.mjs): title, label, blocks with single spaces and which
+// of them are headings (their positions: a paragraph with a heading's text isn't one) (null: left out, or no text)
 function searchIndexEntry() {
   const page = searchText();
   if (!page?.blocks.length) return null;
   const single = text => text.replace(/\s+/g, " ").trim();
   const blocks = page.blocks.map(block => single(block.text));
-  const headings = page.blocks.filter(({ element }) => /^h[2-6]$/.test(element.localName)).map(b => single(b.text));
-  return { title: page.title ? single(page.title) : blocks[0], label: page.label, headings, blocks };
+  const headings = page.blocks.flatMap(({ element }, i) => /^h[2-6]$/.test(element.localName) ? [i] : []);
+  return { title: single(page.title.text), label: page.label, headings, blocks };
 }
 
 // how long a match opened from the search results stays highlighted (ms), unless the visitor clicks before
@@ -139,7 +140,7 @@ const SEARCH_HIGHLIGHT_DURATION = 8000;
 // matched in the result's excerpt and highlights it (::highlight(search) in _global.scss), then removes the hash from
 // the URL
 // the text (normalized, see prepare) is its n-th occurrence (from 0) in the page's searched text, counted block by
-// block like js/search.js does in the index
+// block from the title like js/search.js does in the index
 function showSearchMatch() {
   const params = new URLSearchParams(window.location.hash.slice(1));
   const highlight = params.get("highlight");
@@ -148,7 +149,8 @@ function showSearchMatch() {
 
   let n = Number(params.get("n"));
   let found = null;
-  for (const block of searchText()?.blocks ?? []) {
+  const page = searchText();
+  for (const block of page?.title ? [page.title, ...page.blocks] : []) {
     const { normalized, positions } = prepare(block.text);
     for (let at = normalized.indexOf(highlight); at !== -1; at = normalized.indexOf(highlight, at + 1)) {
       if (n-- === 0) {
