@@ -3,6 +3,7 @@ title: Lucas Jung
 description: Explore the website of Lucas Jung, aka gruvw, a passionate software engineer and avid learner. Discover projects from web apps and tools to robots and electronics, alongside documents like lecture notes, cheat sheets and project reports.
 extra:
   tagline: Also known as gruvw
+  search: false # not in the search results (a short intro to the other pages)
 ---
 
 Hi and welcome to my website!

@@ -32,7 +32,7 @@
     <div class="documents-columns">
     {%- for group in section.groups %}
     <section class="documents-group">
-      <h3>{{ group.title }}, <time datetime="{{ group.date }}">{{ group.date | date(format="%b %Y") }}</time></h3>
+      <h3>{{ group.title }} <time class="documents-meta" datetime="{{ group.date }}">{{ group.date | date(format="%b %Y") }}</time></h3>
       <ul>
         {%- for document in group.documents %}
         <li><a href="{{ get_url(path=document.file) }}" target="_blank">{{ document.title }}</a> <span class="documents-meta">{{ document.kind }}</span></li>

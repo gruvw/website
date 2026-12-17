@@ -23,9 +23,9 @@ function measurePart(part) {
   };
 }
 
-function setDetails(controls, isExpanded) {
+function setDetails(controls, isExpanded, instant = false) {
   const parts = controls.flatMap(control => control.parts);
-  const animate = !reducedMotion.matches && !document.documentElement.classList.contains("resizing");
+  const animate = !instant && !reducedMotion.matches && !document.documentElement.classList.contains("resizing");
   const before = animate && parts.map(measurePart);
 
   parts.forEach(part => part.getAnimations().forEach(animation => animation.cancel()));
@@ -63,9 +63,25 @@ disclosures.forEach(control => {
 });
 
 // Clicking the current view again also clears any individual changes.
-resume.querySelectorAll(".resume-views input").forEach(input => {
-  input.addEventListener("click", () => setDetails(disclosures, control => detailed.checked && !control.more));
-});
+const views = [...resume.querySelectorAll(".resume-views input")];
+const showView = instant => setDetails(disclosures, control => detailed.checked && !control.more, instant);
+views.forEach(input => input.addEventListener("click", () => showView()));
+
+// The chosen view is remembered (across reloads and visits, in this browser) and shown before the page is first drawn
+// (this script runs from the <head> with blocking="render"): no animation, nothing moves.
+const VIEW_STORAGE_KEY = "resume-view";
+try {
+  const saved = views.find(input => input.value === localStorage.getItem(VIEW_STORAGE_KEY));
+  if (saved && !saved.checked) {
+    saved.checked = true;
+    showView(true);
+  }
+} catch {}
+views.forEach(input => input.addEventListener("change", () => {
+  try {
+    localStorage.setItem(VIEW_STORAGE_KEY, input.value);
+  } catch {}
+}));
 
 // Print the selected state even if the print dialog opens halfway through a change.
 function finishResumeAnimations() {

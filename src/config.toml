@@ -8,14 +8,11 @@ description = "Explore the website of Lucas Jung, aka gruvw, a passionate softwa
 
 compile_sass = true
 minify_html = true
-build_search_index = false # TODO search box
+# Zola's search index only has the pages' Markdown text: the site's own index has the text visitors see on each page
+# (static/search.json, built by search/generate.mjs)
+build_search_index = false
 
 default_language = "en"
-
-[search]
-include_title = true
-include_description = false
-include_content = true
 
 [markdown]
 render_emoji = true

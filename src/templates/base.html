@@ -72,6 +72,12 @@
       <span>{{ config.extra.title }}</span>
     </a>
 
+    {#- always in the bar (beside the menu button on small screens, after the links on large ones), also opened with
+        the "/" key (js/base.js) #}
+    {%- set search_url = get_url(path="@/search/index.md") %}
+    <a id="search-link" href="{{ search_url }}" aria-label="Search" title="Search (/)" aria-keyshortcuts="/"
+      {%- if page_url == search_url %} aria-current="page"{% endif %}>{{<icon.search/>}}</a>
+
     <button id="menu-button" type="button" popovertarget="menu" aria-label="Menu">
       <span></span>
     </button>
@@ -86,7 +92,18 @@
     </nav>
   </header>
 
-  <main>
+  {#- search index (src/search/generate.mjs, searchText in js/base.js), from the front matter's extra: `search: false` leaves the page out,
+      `search_label` labels its results (the page's own, else its section's: e.g. "Project" for every project) #}
+  {%- set search_skip = false %}
+  {%- set search_label = "" %}
+  {%- if page is defined %}
+    {%- set parent = get_section(path=page.ancestors | last, metadata_only=true) %}
+    {%- set search_skip = page.extra?.search == false %}
+    {%- set search_label = page.extra?.search_label or parent.extra?.search_label or "" %}
+  {%- elif section is defined %}
+    {%- set search_skip = section.extra?.search == false %}
+  {%- endif %}
+  <main{% if search_skip %} data-search-skip{% endif %}{% if search_label %} data-search-label="{{ search_label }}"{% endif %}>
     {% block content %}
     {% endblock content %}
   </main>

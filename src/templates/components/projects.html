@@ -9,12 +9,13 @@
 {%- endif -%}
 {% endcomponent project.tag %}
 
-{# a project card, links to the article or directly to the project's link (project_link_redirect) #}
+{# a project card, links to the article or directly to the project's link (project_link_redirect)
+   left out of the search index (data-search-skip, see searchText in js/base.js): the project's own page has the same text #}
 {% component project.card(page, interactive: bool = false, pinned: bool = false) %}
 {%- set tech = page.extra?.tech or [] -%}
 {%- set topics = page.extra?.topics or [] -%}
 {%- set external = page.extra?.project_link_redirect and page.extra?.project_link -%}
-<article class="project-card" data-tech="{{ tech | join(sep='|') }}" data-topic="{{ topics | join(sep='|') }}">
+<article class="project-card" data-search-skip data-tech="{{ tech | join(sep='|') }}" data-topic="{{ topics | join(sep='|') }}">
   <div class="project-card-head">
     <h3>
       <a class="project-card-link" href="{{ page.extra.project_link if external else page.permalink }}">

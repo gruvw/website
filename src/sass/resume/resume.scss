@@ -258,6 +258,8 @@ $resume-title-fit: 8vw;
     text-align: center;
     cursor: pointer;
     user-select: none;
+    // no tap flash on phones (a grey or blue box over the label while the pill slides): the pill is the feedback
+    -webkit-tap-highlight-color: transparent;
     // the text turns light as the pill arrives (and back)
     transition:
       color var(--animation-speed) var(--animation-type),

@@ -6,6 +6,9 @@
 {%- endblock style -%}
 
 {% block head %}
+{#- js/resume.js shows the view remembered from a previous visit before the page is first shown: run right after
+    parsing (defer, after js/base.js which it uses), browsers supporting blocking="render" wait for it #}
+<script src="{{ get_url(path="js/resume.js") }}" defer blocking="render"></script>
 {#- Without JS the radio buttons still switch the whole resume. #}
 <noscript><style>
   .resume .resume-toggle { display: none !important; }
@@ -22,7 +25,7 @@
 <article class="resume">
   <header class="resume-bar">
     <h1>{{ config.extra.author }}'s {{ page.title }}</h1>
-    <div class="resume-views" role="group" aria-label="Resume view">
+    <div class="resume-views" role="group" aria-label="Resume view" data-search-skip>
       <label><input type="radio" name="view" value="compact" id="compact" {% if not detailed %}checked {% endif %}autocomplete="off">Compact</label>
       <label><input type="radio" name="view" value="detailed" id="detailed" {% if detailed %}checked {% endif %}autocomplete="off">Detailed</label>
     </div>
@@ -88,7 +91,3 @@
   {%- endfor %}
 </article>
 {% endblock content %}
-
-{% block script %}
-<script src="{{ get_url(path="js/resume.js") }}"></script>
-{% endblock script %}

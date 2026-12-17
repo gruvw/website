@@ -47,7 +47,11 @@ jobs:
       - name: Build
         working-directory: src
         run: |
+          # search index (static/search.json): the text of the built pages, read in headless Chrome (installed on the
+          # runner), copied to public/ by the build after it
+          node search/generate.mjs $DRAFTS
           zola build $DRAFTS
+          test -s public/search.json
           # GitHub Pages' custom domain (CNAME file), from base_url in config.toml: the domain is only set there
           sed -nE 's#^base_url *= *"https?://([^/"]+).*#\1#p' config.toml > public/CNAME
           test -s public/CNAME

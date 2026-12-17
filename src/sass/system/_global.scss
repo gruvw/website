@@ -40,6 +40,8 @@ html {
 
   --font-weight-normal: 400;
   --font-weight-medium: 500;
+  // matched text in search results (stands out from medium titles too)
+  --font-weight-bold: 700;
   --line-height-tight: 1.25;
 
   --space-2xs: 0.125rem;
@@ -211,6 +213,22 @@ html {
 
 :where(:focus-visible) {
   border-radius: var(--radius-small);
+}
+
+// a match opened from the search results (js/base.js): marked like with a highlighter, in the second color
+// --search-highlight: how strongly, animated to 0% to fade it out to the text's normal colors (registered: animatable)
+@property --search-highlight {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 100%;
+}
+
+// on screen only: a highlight without styles shows nothing, a page printed while it's there prints as usual
+@media screen {
+  ::highlight(search) {
+    background-color: color-mix(in srgb, var(--secondary-color) var(--search-highlight), transparent);
+    color: color-mix(in srgb, var(--on-secondary-text-color) var(--search-highlight), var(--text-color));
+  }
 }
 
 // in-page links (e.g. table of contents) glide to their target, except for visitors who asked for reduced motion

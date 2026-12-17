@@ -64,16 +64,17 @@
     - [x] Animate Compact and Detailed changes (Web Animations API, respecting reduced motion)
     - [x] Print the current view on A4 or US Letter with Ctrl+P
     - [x] Really follow the rules written in claude md regarding the overall website
+- [x] Search feature across all pages and all of the content of website (search page, header icon, `/` shortcut, index of the rendered pages built by `src/search/generate.mjs` in a headless browser)
+    - [x] Search terms should be forgiving and shouldn't only be word specific (meaning "speed" should still match words like "pagespeed" even if not the start of the word)
+    - [x] Needs to show a list of results on type (with matching text in bold)
 - [ ] About me page
-- [ ] Search feature across all pages and all of the content of website
-    - [ ] Search terms should be forgiving and shouldn't only be word specific (meaning "speed" should still match words like "pagespeed" even if not the start of the word)
-    - [ ] Needs to show a list of results on type (with matching text in bold)
 - [ ] Check and fix lighthouse score https://pagespeed.web.dev/
 
 ## Notes
 
 - [x] Name the folder EPFL instead of having EPFL/courses
 - [x] On the projects page, the color causes to draw the attention on the tags too much, and therefore not enough on the project titles
+- [x] Sould remember if the user viewed the compact or detailed version of the resume, and this should be kept across reloads and visits
 
 ## Later
 

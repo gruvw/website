@@ -5,6 +5,9 @@
 // the browser handles escape, clicking outside and keyboard focus)
 // large screens: the links are shown directly in the bar
 
+// the search link's icon: about as big as the menu button's lines, with as thick strokes
+$search-icon-size: 1.25rem;
+
 // the bar height follows the profile picture size, with the same space above and below it
 :root {
   --profile-picture-size: 2.5rem;
@@ -50,6 +53,35 @@ body > header {
 
   span {
     font-size: var(--font-size-xl);
+  }
+}
+
+// search link (templates/pages/search.html): an icon, always in the bar, right before the menu button on small screens,
+// after the links on large ones (as one more of them: same spacing and hover)
+#search-link {
+  position: relative;
+  display: flex;
+  margin-left: auto;
+  padding: var(--space-s);
+  border-radius: var(--radius-round);
+  transition: background-color var(--animation-speed-fast) var(--animation-type);
+
+  .icon {
+    --icon-size: #{$search-icon-size};
+  }
+
+  @include hover {
+    background-color: var(--bg-hover-color);
+  }
+
+  // on the search page: underlined like the current page's link (as wide as the icon, at about the same height as the
+  // links' underline, see #menu a[aria-current="page"] below)
+  &[aria-current="page"]::after {
+    content: "";
+    position: absolute;
+    inset: auto var(--space-s) 0;
+    height: var(--border-width);
+    background-color: var(--text-color);
   }
 }
 
@@ -181,25 +213,32 @@ body > header:has(#menu:popover-open) #menu-button {
     display: none;
   }
 
+  // after the links, as far from them as they are from each other, the icon lines up with the bar's edge
+  #search-link {
+    order: 1;
+    margin-left: calc(var(--space-xs) - var(--space-m));
+    margin-right: calc(-1 * var(--space-s));
+  }
+
   #menu {
-    // always visible, inline in the bar (no opening animation)
+    // always visible, inline in the bar (no opening animation), on the right (before the search link)
     display: block;
     position: static;
     width: auto;
     opacity: 1;
     translate: none;
     transition: none;
-    // the last link's text lines up with the bar's edge
-    margin-right: calc(-1 * var(--space-s));
+    margin-left: auto;
     border: none;
     background: none;
     // popovers scroll their content by default
     overflow: visible;
 
-    // menu left open while the window grew past the breakpoint: keep it where the links are
+    // menu left open while the window grew past the breakpoint: keep it where the links are (left of the search link:
+    // its icon, the padding on its left and the space between them)
     &:popover-open {
       position: fixed;
-      inset: 0 var(--page-gutter) auto auto;
+      inset: 0 calc(var(--page-gutter) + #{$search-icon-size} + var(--space-s) + var(--space-xs)) auto auto;
       height: calc(var(--header-height) - var(--border-width));
       align-content: center;
     }

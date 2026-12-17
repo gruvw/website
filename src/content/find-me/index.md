@@ -10,7 +10,7 @@ extra:
     - name: GitHub
       url: https://github.com/gruvw
       handle: "@gruvw"
-      description: The sourc code for my projects.
+      description: The source code for my projects.
     - name: YouTube
       url: https://www.youtube.com/@gruvw-dev
       handle: "@gruvw-dev"

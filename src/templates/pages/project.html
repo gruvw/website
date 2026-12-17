@@ -89,7 +89,8 @@
     {%- endif %}
 
     {%- if page.toc %}
-    <nav class="project-toc" aria-label="Table of contents">
+    {#- left out of the search index: the headings are already in the article #}
+    <nav class="project-toc" aria-label="Table of contents" data-search-skip>
       <details open>
         <summary>Contents</summary>
         <ul>
