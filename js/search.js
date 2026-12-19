@@ -1,6 +1,7 @@
 // search page (templates/pages/search.html): results as you type, from the index of the text visitors see on each page
 // (search.json, built by src/search/generate.mjs with searchIndexEntry in js/base.js)
-// - matches inside words ("speed" finds "pagespeed", one-letter words only as whole words), ignoring case and accents
+// - matches inside words ("speed" finds "pagespeed", one-letter words only as whole words, the last of several also as
+//   a word start: maybe still being typed), ignoring case and accents
 //   ("ecole" finds "École", see prepare in js/base.js)
 // - a result is one place of a page containing all the words: its title, a heading or a block of text; everything
 //   comes from the first occurrence of each word there: the ranking, the words in bold and the text highlighted on
@@ -43,11 +44,21 @@ function matchQuality(normalized, at, length) {
   return isWordChar(normalized[at + length]) ? 2 : 3;
 }
 
-// where a term is in a normalized text, from a position (-1: nowhere): also inside words ("speed" in "pagespeed"),
-// except one-letter terms: whole words only ("a" is inside nearly every word)
-function findTerm(normalized, term, from = 0) {
-  for (let at = normalized.indexOf(term, from); at !== -1; at = normalized.indexOf(term, at + 1)) {
-    if (term.length > 1 || matchQuality(normalized, at, term.length) === 3) return at;
+// a query's terms: its words, each with the lowest match quality it accepts (see matchQuality): also inside words
+// ("speed" in "pagespeed"), except one-letter words: whole words only ("a" is inside nearly every word), or also word
+// starts for the last of several words, maybe still being typed ("some r" finds "some research", "c" alone only "C")
+function queryTerms(phrase) {
+  const words = [...new Set(phrase.split(" "))];
+  return words.map((text, i) => {
+    const typing = words.length > 1 && i === words.length - 1;
+    return { text, minQuality: text.length > 1 ? 1 : typing ? 2 : 3 };
+  });
+}
+
+// where a term is in a normalized text, from a position (-1: nowhere)
+function findTerm(normalized, { text, minQuality }, from = 0) {
+  for (let at = normalized.indexOf(text, from); at !== -1; at = normalized.indexOf(text, at + 1)) {
+    if (matchQuality(normalized, at, text.length) >= minQuality) return at;
   }
   return -1;
 }
@@ -57,7 +68,7 @@ function matchPlace(normalized, terms) {
   const found = [];
   for (const term of terms) {
     const at = findTerm(normalized, term);
-    if (at !== -1) found.push([at, at + term.length]);
+    if (at !== -1) found.push([at, at + term.text.length]);
   }
   return found.sort((a, b) => a[0] - b[0]);
 }
@@ -133,7 +144,7 @@ let failed = false;
 
 function search(query) {
   const phrase = prepare(query).normalized.trim();
-  const terms = [...new Set(phrase.split(" "))];
+  const terms = queryTerms(phrase);
   const matches = [];
   for (const page of pages) {
     // the best place: the one with the most terms (all of them, unless they're spread over the page), the highest
@@ -175,7 +186,7 @@ function showResult({ page, place, found }) {
   item.append(link);
   if (page.label) {
     const label = document.createElement("span");
-    label.className = "search-label";
+    label.className = "meta search-label";
     label.textContent = page.label;
     item.append(label);
   }
@@ -242,7 +253,7 @@ function update() {
 
   results.replaceChildren();
   // the words searched, without quotes (a phrase typed as is already ranks first); a single letter works too
-  // (one-letter words only match whole words)
+  // (one-letter words: see queryTerms)
   const words = query.replace(/["“”„«»]/g, " ").trim();
   if (!words) {
     statusLine.textContent = "";
