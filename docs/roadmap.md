@@ -75,7 +75,7 @@
 - [x] Name the folder EPFL instead of having EPFL/courses
 - [x] On the projects page, the color causes to draw the attention on the tags too much, and therefore not enough on the project titles
 - [x] Sould remember if the user viewed the compact or detailed version of the resume, and this should be kept across reloads and visits
-- [ ] Manifest json: minimal-ui
+- [x] Manifest json: minimal-ui
 
 ## Later
 
