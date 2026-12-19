@@ -63,15 +63,10 @@ body > header {
   display: flex;
   margin-left: auto;
   padding: var(--space-s);
-  border-radius: var(--radius-round);
-  transition: background-color var(--animation-speed-fast) var(--animation-type);
+  @include hover-pill;
 
   .icon {
     --icon-size: #{$search-icon-size};
-  }
-
-  @include hover {
-    background-color: var(--bg-hover-color);
   }
 
   // on the search page: underlined like the current page's link (as wide as the icon, at about the same height as the
@@ -188,17 +183,11 @@ body > header:has(#menu:popover-open) #menu-button {
     padding: var(--space-s);
   }
 
-  // hover background rounded and fading in like the buttons
   a {
     display: inline-block;
     padding: var(--space-s);
-    border-radius: var(--radius-round);
     white-space: nowrap;
-    transition: background-color var(--animation-speed-fast) var(--animation-type);
-
-    @include hover {
-      background-color: var(--bg-hover-color);
-    }
+    @include hover-pill;
   }
 }
 

@@ -1,0 +1,17 @@
+@import "vars";
+
+// a page's title above the rest of its page (documents, find me, search and projects pages; pages laid out as a
+// .text-column get their spacing from its gap): a bit apart from controls (search field, tags filter), closer to an
+// intro text, which stays at a readable width
+
+.page-title {
+  margin-bottom: var(--space-m);
+
+  &:has(+ p) {
+    margin-bottom: var(--space-s);
+  }
+
+  ~ p {
+    max-width: $text-width;
+  }
+}

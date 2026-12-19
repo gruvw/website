@@ -61,6 +61,8 @@ html {
   // background (--space-s: footer theme button, nav links) and the focus ring around it ($focus-ring-reach), about
   // 24px in all at the default text size, --space-l is a bit more (check again if the root font size changes)
   // (phones keep the compact margin, their scrollbars don't take space)
+  // Chrome's device mode applies its touch emulation after the first frames: the page briefly has this wider margin
+  // there, never on real phones (coarse pointer from the start)
   @media (pointer: fine) {
     --page-gutter: clamp(var(--space-l), 3%, 3rem);
   }
@@ -303,6 +305,12 @@ h1 {
 .tagline {
   font-size: var(--font-size-l);
   color: var(--muted-text-color);
+}
+
+// secondary information (dates, handles, places, labels, kinds, counts), combined with the element's own class for
+// its layout, e.g. `class="meta documents-kind"` (meta-text in _vars.scss: where a class can't say it, e.g. print only)
+.meta {
+  @include meta-text;
 }
 
 h2 {

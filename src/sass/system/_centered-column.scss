@@ -1,0 +1,9 @@
+@import "vars";
+
+// a page's only column (no side content: about, resume and search pages): at a readable width, centered in the page
+// (its text left aligned)
+
+.centered-column {
+  max-width: $text-width;
+  margin-inline: auto;
+}

@@ -6,17 +6,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
 
   {#- title and description from the page or section front matter (no page or section: 404 page),
-      the home page title is the author's name and handle #}
+      the home page title is the author's name and handle
+      description: Markdown (inline, e.g. links), as plain text here (already escaped by the markdown filter: safe) #}
   {%- set author_handle = config.extra.author ~ " (@" ~ config.extra.github ~ ")" %}
   {%- set is_home = section is defined and section.path == "/" %}
   {%- set name = page.title if page is defined else (section.title if section is defined else "Page not found") %}
   {%- set title = author_handle if is_home else name ~ " - " ~ config.extra.title %}
   {%- set description = (page.description if page is defined else (section.description if section is defined else "")) or config.description %}
+  {%- set description = description | markdown(inline=true) | striptags | trim %}
   {%- set url = current_url if current_url is defined else get_url(path="404.html") %}
   <title>{{ title }}</title>
 
   <meta name="author" content="{{ author_handle }}">
-  <meta name="description" content="{{ description }}">
+  <meta name="description" content="{{ description | safe }}">
   <link rel="canonical" href="{{ url }}">
 
   {#- link previews when shared (Open Graph, also read by X/Twitter): a small card with the profile picture
@@ -25,7 +27,7 @@
   <meta property="og:type" content="{% block og_type %}website{% endblock og_type %}">
   <meta property="og:site_name" content="{{ config.extra.title }}">
   <meta property="og:title" content="{{ author_handle if is_home else name }}">
-  <meta property="og:description" content="{{ description }}">
+  <meta property="og:description" content="{{ description | safe }}">
   <meta property="og:url" content="{{ url }}">
   <meta property="og:image" content="{{ get_url(path=config.extra.picture) }}">
   <meta property="og:image:width" content="{{ preview_size.width }}">
@@ -113,8 +115,7 @@
     {#- js/theme-switcher.js (hidden without JS, see the <noscript> above), there from the start so the footer doesn't
         change once the page is shown, the label for the current theme is shown by the styles (see _footer.scss) #}
     <button id="theme-switcher" type="button">
-      {#- half filled circle, its outline (stroke 2) stays inside the 16x16 box, not cut at the edges #}
-      <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z"/></svg>
+      {{<icon.theme/>}}
       <span class="theme-switcher-to-dark">Switch to dark theme</span>
       <span class="theme-switcher-to-light">Switch to light theme</span>
     </button>

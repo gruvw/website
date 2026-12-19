@@ -20,7 +20,7 @@
   "@context": "https://schema.org",
   "@type": "Article",
   "headline": {{ page.title | json_encode | safe }},
-  "description": {{ page.description | json_encode | safe }},
+  "description": {{ page.description | markdown(inline=true) | striptags | trim | json_encode | safe }},
   "url": {{ page.permalink | json_encode | safe }},
   "datePublished": "{{ page.date }}",
   {%- if page.updated %}
@@ -55,16 +55,16 @@
       {%- if page.extra?.emoji %}<span aria-hidden="true">{{ page.extra.emoji }}</span> {% endif -%}
       {{ page.title }}
     </h1>
-    <p class="project-description">{{ page.description }}</p>
+    <p class="project-description">{{ page.description | markdown(inline=true) | safe }}</p>
   </header>
 
   <aside class="project-side">
     <dl class="project-info">
       <dt>Published</dt>
-      <dd><time datetime="{{ page.date }}">{{ page.date | date(format="%b %Y") }}</time></dd>
+      <dd><time datetime="{{ page.date }}">{{<date value={page.date}/>}}</time></dd>
       {%- if page.updated %}
       <dt>Updated</dt>
-      <dd><time datetime="{{ page.updated }}">{{ page.updated | date(format="%b %Y") }}</time></dd>
+      <dd><time datetime="{{ page.updated }}">{{<date value={page.updated}/>}}</time></dd>
       {%- endif %}
       {%- if page.extra?.archived %}
       <dt>Status</dt>

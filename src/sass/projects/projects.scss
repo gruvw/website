@@ -1,9 +1,5 @@
 @import "../system/vars";
 
-h1 {
-  margin-bottom: var(--space-m);
-}
-
 // label / tags rows (labels styled like the project page info labels)
 #tag-filter {
   display: grid;
@@ -25,15 +21,9 @@ h1 {
   }
 }
 
-.tag-filter-label {
-  font-size: var(--font-size-s);
-  color: var(--muted-text-color);
-}
-
 // "+N more" / "Show less" button at the end of a collapsed filter row (js/projects-filter.js):
 // same size as a tag, outlined (inset shadow: a border would make it taller than the tags)
 .tag-more {
-  border-radius: var(--radius-round);
   padding: var(--space-2xs) var(--space-s);
   border: none;
   box-shadow: inset 0 0 0 var(--border-width-thin) var(--text-color);
@@ -44,11 +34,7 @@ h1 {
   color: var(--text-color);
   white-space: nowrap;
   cursor: pointer;
-  transition: background-color var(--animation-speed-fast) var(--animation-type);
-
-  @include hover {
-    background-color: var(--bg-hover-color);
-  }
+  @include hover-pill;
 }
 
 // while filtering, the unselected tags fade (muted text, grey dot, opaque colors): the selected ones stand out

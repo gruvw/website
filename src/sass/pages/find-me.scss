@@ -1,0 +1,43 @@
+@import "../system/vars";
+
+// find me page (templates/pages/find-me.html): the profiles in a grid (as many columns as fit, read left to right,
+// all about the same height so rows don't leave gaps), the site's logo and name as a link, its handle and a short
+// description in the muted color
+
+.find-me {
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, #{$column-min-width}), 1fr));
+    gap: var(--space-m) var(--space-xl);
+    margin-top: var(--space-l);
+    list-style: none;
+  }
+
+  // the whole profile is clickable, like the project cards: the link covers it, hovering anywhere underlines the name
+  // (no underline until then, like the other lists of links), the focus ring goes around the whole profile
+  li {
+    @include covering-link("a");
+    // only as wide as its text (up to the column): the empty space next to it isn't clickable
+    width: fit-content;
+    // the focus ring's corners (nothing else shows them)
+    border-radius: var(--radius-small);
+  }
+
+  a {
+    font-weight: var(--font-weight-medium);
+  }
+
+  // the logo before the name (the icons are spaced for after a text by default)
+  .icon-logo {
+    margin-left: 0;
+    margin-right: var(--space-s);
+  }
+}
+
+// the handle (.meta, like the description), in the link but not underlined (like the logo): an inline-block doesn't
+// get its parent's underline, apart from the name by a margin (a space would be underlined), the normal weight
+.find-me-handle {
+  display: inline-block;
+  margin-left: var(--space-xs);
+  font-weight: var(--font-weight-normal);
+}

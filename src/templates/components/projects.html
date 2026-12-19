@@ -25,15 +25,15 @@
         {%- if external %} {{<icon.external/>}}{% endif -%}
       </a>
     </h3>
-    <div class="project-card-meta">
+    <div class="meta project-card-meta">
       {%- if pinned %}
-      <svg class="pin" viewBox="0 0 24 24" role="img" aria-label="Pinned"><title>Pinned</title><path d="M8 3h8l-1.5 6.5L18 13v1.5H6V13l3.5-3.5z M12 14.5V21"/></svg>
+      {{<icon.pin/>}}
       {%- endif %}
       {#- both formats, the short one is shown on narrow cards (see _project-card.scss) #}
-      <time datetime="{{ page.date }}"><span class="date-long">{{ page.date | date(format="%b %Y") }}</span><span class="date-short">{{ page.date | date(format="%m/%Y") }}</span></time>
+      <time datetime="{{ page.date }}"><span class="date-long">{{<date value={page.date}/>}}</span><span class="date-short">{{<date value={page.date} short={true}/>}}</span></time>
     </div>
   </div>
-  <p>{{ page.description }}</p>
+  <p>{{ page.description | markdown(inline=true) | safe }}</p>
   {% if tech or topics %}
   <div class="tags">
     {% for name in topics %}{{<project.tag name={name} kind="topic" interactive={interactive} />}}{% endfor %}

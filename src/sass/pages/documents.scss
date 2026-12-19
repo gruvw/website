@@ -4,14 +4,6 @@
 // page's width (projects, semester groups), one column on small screens
 
 .documents {
-  h1 {
-    margin-bottom: var(--space-s);
-  }
-
-  > p {
-    max-width: $text-width;
-  }
-
   ul {
     list-style: none;
   }
@@ -67,14 +59,9 @@
   }
 }
 
-// secondary information (date, context, kind of document)
-.documents-meta {
-  font-size: var(--font-size-s);
-  color: var(--muted-text-color);
-}
-
-// the kind next to a title wraps as a whole ("Cheat sheet" never split on two lines)
-span.documents-meta {
+// the kind next to a title (.meta, like the dates and contexts) wraps as a whole ("Cheat sheet" never split on two
+// lines)
+.documents-kind {
   white-space: nowrap;
 }
 

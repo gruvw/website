@@ -12,7 +12,11 @@
   // its content adapts to the card width (container queries)
   container-type: inline-size;
 
-  position: relative;
+  // the whole card is clickable: its link covers it, above the content (positioned elements would otherwise be painted
+  // on top of it), the focus ring goes around the card; hover anywhere on the card (tags included, so it doesn't flicker
+  // when the cursor moves between them): only the title underlined like a link (only the title text, not the emoji
+  // and the space before the arrow), no background: the cards are too big for it
+  @include covering-link(".project-card-link", ".project-card-title", 1);
   // its layers (link above the content, tags above the link) stay inside it: a card moving over another one
   // (projects filter animation) covers all of it, tags included (cards are stacked in page order, later ones on top)
   isolation: isolate;
@@ -28,28 +32,6 @@
   // opaque (the page's color, invisible at rest): a card moving over another one (projects filter animation) hides it
   background-color: var(--bg-color);
 
-  // hover (anywhere on the card, the link covers it: pointer cursor): only the title underlined like a link
-  // (only the title text, not the emoji and the space before the arrow), no background: the cards are too big for it
-  // on the whole card, tags included, so it doesn't flicker when the cursor moves between the tags
-  .project-card-title {
-    @include fading-underline;
-  }
-
-  @include hover {
-    .project-card-title {
-      text-decoration-color: var(--link-hover-color);
-    }
-  }
-
-  // keyboard focus on the card's link: the focus ring goes around the whole card (the link covers it)
-  &:has(.project-card-link:focus-visible) {
-    @include focus-ring;
-  }
-
-  .project-card-link:focus-visible {
-    outline: none;
-  }
-
   .project-card-head {
     display: flex;
     justify-content: space-between;
@@ -57,17 +39,9 @@
     gap: var(--space-m);
   }
 
-  // the whole card is clickable
+  // only the title is underlined (see covering-link above)
   .project-card-link {
     text-decoration: none;
-
-    // above the card content (positioned elements would otherwise be painted on top of it)
-    &::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-    }
   }
 
   .project-card-meta {
@@ -75,9 +49,6 @@
     align-items: center;
     gap: var(--space-s);
     flex-shrink: 0;
-
-    font-size: var(--font-size-s);
-    color: var(--muted-text-color);
   }
 
   // "Sep 2020", or "09/2020" on narrow cards
@@ -95,14 +66,8 @@
     }
   }
 
-  .pin {
-    width: var(--font-size-m);
-    height: var(--font-size-m);
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 2;
-    stroke-linejoin: round;
-    stroke-linecap: round;
+  .icon-pin {
+    --icon-size: var(--font-size-m);
   }
 
   // description vertically centered in the space left between the title and the tags
@@ -174,8 +139,10 @@ $tag-halo: 0 0 0 var(--space-2xs) var(--bg-color), 0 0 0 calc(var(--space-2xs) +
   --tag-color: var(--secondary-color);
 }
 
-// tags in cards (filter buttons or links to the filtered projects page) stay clickable above the card link
-.project-card .tag {
+// tags in cards (filter buttons or links to the filtered projects page) and links in the description (Markdown)
+// stay clickable above the card link
+.project-card .tag,
+.project-card p a {
   position: relative;
   z-index: 2;
 }

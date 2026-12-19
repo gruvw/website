@@ -14,7 +14,7 @@
 {%- endfor -%}
 {%- set has_archived = [page for page in section.pages if page.extra?.archived] | length > 0 -%}
 
-<h1>Projects</h1>
+<h1 class="page-title">Projects</h1>
 
 {#- one labeled row per kind, most used tags first (then alphabetically)
     js/projects-filter.js keeps each row on one line, the other tags behind a "+N more" button #}
@@ -26,7 +26,7 @@
     {%- for other in row.names %}{% if other == name %}{% set_global count = count + 1 %}{% endif %}{% endfor %}
     {%- set_global counted = [...counted, {"name": name, "order": 0 - count}] %}
   {%- endfor %}
-  <span class="tag-filter-label" id="tag-filter-{{ row.kind }}">{{ row.label }}</span>
+  <span class="meta" id="tag-filter-{{ row.kind }}">{{ row.label }}</span>
   <div class="tags" role="group" aria-labelledby="tag-filter-{{ row.kind }}">
     {% for tag in counted | sort(attribute="order") %}{{<project.tag name={tag.name} kind={row.kind} interactive={true} />}}{% endfor %}
   </div>

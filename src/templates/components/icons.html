@@ -54,6 +54,17 @@
 <svg class="icon icon-search" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M10.5 10.5l4 4"/></svg>
 {%- endcomponent icon.search %}
 
+{# pushpin, e.g. a pinned project card (not decorative: says "Pinned") #}
+{% component icon.pin() %}
+<svg class="icon icon-pin" viewBox="0 0 24 24" role="img" aria-label="Pinned"><title>Pinned</title><path d="M8 3h8l-1.5 6.5L18 13v1.5H6V13l3.5-3.5z M12 14.5V21"/></svg>
+{%- endcomponent icon.pin %}
+
+{# half filled circle (light and dark), e.g. the theme switcher (decorative, the button has its own label)
+   its outline (stroke 2) stays inside the 16x16 box, not cut at the edges #}
+{% component icon.theme() %}
+<svg class="icon icon-theme" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5"/><path d="M8 1.5a6.5 6.5 0 0 1 0 13z"/></svg>
+{%- endcomponent icon.theme %}
+
 {# arrow to another page of the website (decorative, the link text says where it goes) #}
 {% component icon.arrow() %}
 <svg class="icon icon-arrow" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg>

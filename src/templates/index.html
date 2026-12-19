@@ -1,9 +1,5 @@
 {% extends "base.html" %}
 
-{%- block style -%}
-<link rel="stylesheet" href="{{ get_url(path="home/home.css") }}">
-{%- endblock style -%}
-
 {#- tells search engines the site name and who it's about (schema.org structured data) #}
 {%- block head -%}
 <script type="application/ld+json">
@@ -33,8 +29,8 @@
 {% block content %}
 {#- small screens: intro then featured projects, large screens: side by side (see _featured.scss) #}
 <div class="with-featured">
-{#- intro text in content/_index.md #}
-<section class="home-intro">
+{#- intro text in content/_index.md, in a column like the about and 404 pages (_text-column.scss) #}
+<section class="text-column">
   <header>
     <h1>{{ section.title }}</h1>
     <p class="tagline">{{ section.extra.tagline }}</p>

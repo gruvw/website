@@ -23,33 +23,18 @@ body > footer {
   margin-inline: calc(-1 * var(--space-s));
   padding: var(--space-xs) var(--space-s);
   border: none;
-  // hover background rounded and fading in like the buttons
-  border-radius: var(--radius-round);
   background: none;
   color: inherit;
   cursor: pointer;
-  transition: background-color var(--animation-speed-fast) var(--animation-type);
-
-  @include hover {
-    background-color: var(--bg-hover-color);
-  }
+  @include hover-pill;
 
   // the label says what clicking does: only the one for the other theme than the current one is shown (see below)
   .theme-switcher-to-light {
     display: none;
   }
 
-  // half filled circle
-  svg {
-    width: var(--font-size-m);
-    height: var(--font-size-m);
-    fill: currentColor;
-    stroke: currentColor;
-    stroke-width: 2;
-
-    circle {
-      fill: none;
-    }
+  .icon-theme {
+    --icon-size: var(--font-size-m);
   }
 }
 

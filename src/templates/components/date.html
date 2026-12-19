@@ -1,0 +1,5 @@
+{# a date as shown on the site (YYYY-MM-DD in): month and year ("Dec 2026"), or in numbers where room is short ("12/2026")
+   the <time> element around it stays in the templates (some have a class) #}
+{% component date(value: string, short: bool = false) %}
+{{- value | date(format="%m/%Y" if short else "%b %Y") -}}
+{%- endcomponent date %}

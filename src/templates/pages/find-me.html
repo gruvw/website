@@ -5,12 +5,12 @@
    url "email": the contact email from config.toml, its address as handle #}
 
 {%- block style -%}
-<link rel="stylesheet" href="{{ get_url(path="find-me/find-me.css") }}">
+<link rel="stylesheet" href="{{ get_url(path="pages/find-me.css") }}">
 {%- endblock style -%}
 
 {% block content %}
-<article class="find-me">
-  <h1>{{ page.title }}</h1>
+<article class="centered-column find-me">
+  <h1 class="page-title">{{ page.title }}</h1>
   {{ page.content | safe }}
 
   <ul>
@@ -25,9 +25,9 @@
     <li>
       {#- the link covers the whole profile (see find-me.scss), only the name is underlined (not the logo and handle) #}
       <a href="{{ url }}">{{<icon.logo url={url}/>}}{{ profile.name }}
-        {%- if handle %}<span class="find-me-meta find-me-handle">{{ handle }}</span>{% endif %}</a>
+        {%- if handle %}<span class="meta find-me-handle">{{ handle }}</span>{% endif %}</a>
       {%- if profile?.description %}
-      <p class="find-me-meta">{{ profile.description }}</p>
+      <p class="meta">{{ profile.description }}</p>
       {%- endif %}
     </li>
     {%- endfor %}

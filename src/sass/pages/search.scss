@@ -1,16 +1,7 @@
 @import "../system/vars";
 
 // search page (templates/pages/search.html, js/search.js): the search field, then the results (title and excerpt,
-// matches in bold), one column at a readable width, centered like the resume (its text left aligned)
-
-.search {
-  max-width: $text-width;
-  margin-inline: auto;
-
-  h1 {
-    margin-bottom: var(--space-m);
-  }
-}
+// matches in bold), one column at a readable width, centered (.centered-column)
 
 // a rounded field like the buttons, on the page's background
 #search-input {
@@ -36,8 +27,6 @@
 
 #search-status {
   margin-top: var(--space-m);
-  color: var(--muted-text-color);
-  font-size: var(--font-size-s);
 
   &:empty {
     display: none;
@@ -62,11 +51,9 @@
     }
   }
 
-  // what the page is (e.g. "Project"), after its title, like the other meta texts (dates)
+  // what the page is (e.g. "Project", .meta like the dates), after its title
   .search-label {
     margin-left: var(--space-s);
-    color: var(--muted-text-color);
-    font-size: var(--font-size-s);
   }
 
   p {

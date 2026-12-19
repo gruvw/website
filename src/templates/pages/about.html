@@ -1,9 +1,9 @@
 {% extends "base.html" %}
 
-{#- about me page: its title and text (content/about/index.md), for now a "coming soon" note #}
+{#- about me page: its title and text (content/about/index.md) #}
 
 {% block content %}
-<article class="text-column">
+<article class="text-column centered-column">
   <h1>{{ page.title }}</h1>
   {{ page.content | safe }}
 </article>

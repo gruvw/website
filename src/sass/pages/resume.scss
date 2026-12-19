@@ -8,10 +8,8 @@ $resume-photo-size-paper: 5rem;
 // the title's size relative to the screen width, small enough for "Lucas Jung's Resume" on one line down to 320px
 $resume-title-fit: 8vw;
 
-// A single reading column. Only short values and lists share a row.
+// A single reading column (width and centering: .centered-column). Only short values and lists share a row.
 .resume {
-  max-width: $text-width;
-  margin-inline: auto;
   // only words too long for the line break (long links on narrow screens)
   overflow-wrap: break-word;
 
@@ -79,11 +77,6 @@ $resume-title-fit: 8vw;
 
 .resume-profession {
   font-size: var(--font-size-l);
-}
-
-.resume-meta {
-  color: var(--muted-text-color);
-  font-size: var(--font-size-s);
 }
 
 .resume-heading, .resume-position, .resume-place {
@@ -460,10 +453,10 @@ $resume-title-fit: 8vw;
   .resume-place {
     width: auto;
     column-gap: var(--space-xs);
-    font-size: var(--font-size-s);
-    color: var(--muted-text-color);
+    // the whole line secondary on paper, its link too (on screen only the location: .meta)
+    @include meta-text;
 
-    &:has(a) .resume-meta::after {
+    &:has(a) .meta::after {
       content: " -";
     }
   }

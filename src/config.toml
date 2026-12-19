@@ -1,6 +1,7 @@
 # gruvw Zola website config
 
 # run debug: zola serve --drafts
+# build search index: node search/generate.mjs
 
 base_url = "https://beta.gruvw.com"
 # default page description (pages and sections set their own in their front matter)

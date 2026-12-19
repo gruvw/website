@@ -9,18 +9,13 @@
 
   padding: var(--space-xs) var(--space-m);
   border: var(--border-width-thin) solid var(--text-color);
-  border-radius: var(--radius-round);
   background: none;
 
   color: var(--text-color);
   text-decoration: none;
   cursor: pointer;
 
-  transition: background-color var(--animation-speed-fast) var(--animation-type);
-
-  @include hover {
-    background-color: var(--bg-hover-color);
-  }
+  @include hover-pill;
 }
 
 // a row of buttons

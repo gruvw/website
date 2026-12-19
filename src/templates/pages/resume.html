@@ -2,7 +2,7 @@
 
 {#- Editing guide and resume content in content/resume/index.md. Both views share the same entries. #}
 {%- block style -%}
-<link rel="stylesheet" href="{{ get_url(path="resume/resume.css") }}">
+<link rel="stylesheet" href="{{ get_url(path="pages/resume.css") }}">
 {%- endblock style -%}
 
 {% block head %}
@@ -22,7 +22,7 @@
 
 {% block content %}
 {%- set detailed = page.extra?.default_view == "detailed" %}
-<article class="resume">
+<article class="resume centered-column">
   <header class="resume-bar">
     <h1>{{ config.extra.author }}'s {{ page.title }}</h1>
     <div class="resume-views" role="group" aria-label="Resume view" data-search-skip>
@@ -37,7 +37,7 @@
     <div>
       <p class="resume-name">{{ config.extra.author }}</p>
       <p class="resume-profession">{{ page.extra.role }}</p>
-      <p class="resume-meta">@{{ config.extra.github }}{% if page.extra?.pronouns %} ({{ page.extra.pronouns }}){% endif %}</p>
+      <p class="meta">@{{ config.extra.github }}{% if page.extra?.pronouns %} ({{ page.extra.pronouns }}){% endif %}</p>
     </div>
   </div>
 
@@ -55,10 +55,10 @@
             <h3>{{<resume.label item={entry}/>}}</h3>
             {%- if entry?.role %}<span class="resume-role">{{ entry.role }}</span>{% endif %}
           </div>
-          {%- if entry?.date %}<span class="resume-meta resume-date">{{ entry.date }}</span>{% endif %}
+          {%- if entry?.date %}<span class="meta resume-date">{{ entry.date }}</span>{% endif %}
           {%- if entry?.location or entry?.link %}
           <div class="resume-place">
-            {%- if entry?.location %}<span class="resume-meta">{{<icon.location/>}}{{ entry.location }}</span>{% endif %}
+            {%- if entry?.location %}<span class="meta">{{<icon.location/>}}{{ entry.location }}</span>{% endif %}
             {%- if entry?.link %}{{<resume.link url={entry.link}/>}}{% endif %}
           </div>
           {%- endif %}

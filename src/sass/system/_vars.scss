@@ -81,18 +81,67 @@ $focus-ring-reach: calc(var(--border-width-thin) + var(--space-2xs));
   transition: text-decoration-color var(--animation-speed-fast) var(--animation-type);
 }
 
-// A disclosure's chevron and title stay aligned with the content. The padding shows on hover
-// and around the focus ring (documents sections and resume entries).
-@mixin disclosure-label {
-  margin: calc(-1 * var(--space-xs)) calc(-1 * var(--space-s));
-  padding: var(--space-xs) var(--space-s);
+// secondary information (dates, handles, labels, kinds, counts): smaller and muted, discreet but readable
+// in the markup: the .meta class (_global.scss), this mixin only where a class can't say it (e.g. print only)
+@mixin meta-text {
+  font-size: var(--font-size-s);
+  color: var(--muted-text-color);
+}
+
+// hover feedback of controls and navigation links: a rounded grey pill behind them, fading in (buttons, nav links,
+// search link, theme switcher, disclosure titles, "+N more"), the element's padding gives its size
+@mixin hover-pill {
   border-radius: var(--radius-round);
-  cursor: pointer;
   transition: background-color var(--animation-speed-fast) var(--animation-type);
 
   @include hover {
     background-color: var(--bg-hover-color);
   }
+}
+
+// a link covering its whole item (project cards, find me profiles), included on the item: the link's ::after is
+// stretched over it (click anywhere), hovering anywhere underlines the label (fading in, no underline until then), the
+// keyboard focus ring goes around the whole item instead of the link
+// $link: the link's selector, $label: the underlined text's (the link by default),
+// $z-index: the overlay's, to be above positioned content (items with clickable parts above it: their own z-index)
+@mixin covering-link($link, $label: $link, $z-index: auto) {
+  position: relative;
+
+  #{$label} {
+    @include fading-underline;
+  }
+
+  @include hover {
+    #{$label} {
+      text-decoration-color: var(--link-hover-color);
+    }
+  }
+
+  &:has(#{$link}:focus-visible) {
+    @include focus-ring;
+  }
+
+  #{$link} {
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: $z-index;
+    }
+
+    &:focus-visible {
+      outline: none;
+    }
+  }
+}
+
+// A disclosure's chevron and title stay aligned with the content. The padding shows on hover
+// and around the focus ring (documents sections and resume entries).
+@mixin disclosure-label {
+  margin: calc(-1 * var(--space-xs)) calc(-1 * var(--space-s));
+  padding: var(--space-xs) var(--space-s);
+  cursor: pointer;
+  @include hover-pill;
 
   .icon-chevron {
     margin-right: var(--space-s);

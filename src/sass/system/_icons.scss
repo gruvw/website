@@ -38,6 +38,11 @@
   stroke: none;
 }
 
+// theme: a circle outline, its right half filled
+.icon-theme path {
+  fill: currentColor;
+}
+
 // logos drawn with lines (e.g. the email envelope), at the logos' size
 .icon-logo-line {
   fill: none;

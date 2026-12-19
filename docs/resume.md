@@ -78,4 +78,4 @@ If you need to change the layout, Zola builds both views into one page using
 [The script](../src/static/js/resume.js) handles the controls and animations.
 It also checks which sections need blue markers at the selected paper width.
 The print layout lives in the `@media print` rules in
-[resume.scss](../src/sass/resume/resume.scss).
+[resume.scss](../src/sass/pages/resume.scss).
